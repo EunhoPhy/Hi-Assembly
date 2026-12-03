@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+report/node_modules/
+results_*/
+figures_*/
+*.log
+
+# large raw data (re-downloadable, see docs)
+dataset/
+data/raw/
+# secrets
+.env
+.env.*

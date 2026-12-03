@@ -1,0 +1,12 @@
+{
+    // Anaconda env "ml_1.0" as the workspace interpreter
+    "python.defaultInterpreterPath": "C:\\Anaconda3\\envs\\ml_1.0\\python.exe",
+    "python.condaPath": "C:\\Anaconda3\\Scripts\\conda.exe",
+    // auto-activate the selected env in every new integrated terminal
+    "python.terminal.activateEnvironment": true,
+    "python.terminal.activateEnvInCurrentTerminal": true,
+    // logs/JSON contain Hanja (see CLAUDE.md)
+    "terminal.integrated.env.windows": {
+        "PYTHONUTF8": "1"
+    }
+}

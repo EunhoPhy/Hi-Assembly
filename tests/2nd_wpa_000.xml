@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<level1 id="wpa">
+ <front><biblioData type="B"><title><mainTitle>인조실록</mainTitle></title></biblioData></front>
+ <level2 id="wpa_114">
+  <front><biblioData type="D"><date><dateOccured type="서기" date="1636-12-14">1636년</dateOccured></date></biblioData></front>
+  <level5 id="wpa_11412014_001">
+   <front><biblioData type="T"><title><mainTitle>청나라 군대가 압록강을 건너다</mainTitle></title><subjectClass>군사</subjectClass></biblioData></front>
+   <text><content><paragraph>○<index type="이름" ref="x">淸</index>兵渡江,<annotation type="원주">【虜也。】</annotation>都元帥啓之。<annotation type="교감주">校勘</annotation></paragraph></content></text>
+  </level5>
+  <level5 id="wpa_11412014_002">
+   <front><biblioData type="T"><title><mainTitle>청렴한 관원</mainTitle></title></biblioData></front>
+   <text><content><paragraph>上曰: "爲官者當淸白守法。"</paragraph><postScript><paragraph>史臣曰: 云云。</paragraph></postScript></content></text>
+  </level5>
+ </level2>
+</level1>

@@ -1,0 +1,7 @@
+{
+  "name": "sillok-report",
+  "private": true,
+  "description": "Builds the group report (docx) from ../results/*.json",
+  "scripts": { "build": "node gen_report.js" },
+  "dependencies": { "docx": "^9.0.0" }
+}
