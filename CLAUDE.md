@@ -15,7 +15,7 @@ next phase is (1) the full NIKH XML corpus and (2) speed optimisation. Full hist
 - Must ship: README (how to run), group report **.docx**, test data (≥10 items), **a comparison/baseline
   model** to test our hypothesis, requirements.txt. Reasons for choosing out-of-syllabus models must be in the report.
 
-## Commands (Windows, from C:\InML\Sillok\Sillokrchive\sillok_v0)
+## Commands (Windows, from C:\InML\Sillok\Sillok\archive\sillok_v0)
 ```powershell
 .\setup_windows.ps1                       # venv + deps + quick smoke run
 python run_all.py --quick                 # ~3 min, all stages, small budget
