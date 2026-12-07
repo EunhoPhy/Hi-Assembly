@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
 .venv/
-report/node_modules/
+**/node_modules/
 results_*/
 figures_*/
 *.log
