@@ -24,6 +24,7 @@
 | `tests/` | 국회 | 단위 테스트(`python -m pytest tests -q`) | |
 | `report/sections/` | 국회 | 보고서 원고 절(마크다운). docx 생성기가 가져다 씀 | |
 | `archive/sillok_v0/` | 실록(보관) | 실록 v0 코드·결과·보고서 | [archive/README.md](archive/README.md) |
+| `연구 방향 재검토 - 장 반전과 사건 대칭.md` | 국회 | 원 설계(SSB·임계지수) 비판과 대안: 정권 교체 장 반전 실험, 사건 대칭 검정 | |
 | `CLAUDE.md` | 공용 | Claude Code용 작업 규칙(사람이 읽어도 됨) | |
 
 처음 보는 팀원은 이 README → `docs/DATA_SOURCES.md` → `scripts/README.md` 순서로 읽으면 됩니다.
