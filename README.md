@@ -19,6 +19,8 @@
 | `docs/MASKING.md` | 국회 | 정당명·여야 표현 마스킹 규칙과 판단 근거 | |
 | `docs/TOKENIZER.md` | 국회 | 토크나이저 비교 결과와 선택 근거, 사전 등록에서 정할 개념군 | |
 | `docs/GATE_COUNTS.md` | 국회 | 장 반전 설계 관문 집계 결과: 후보 개념어별 진영 × 정권 교체 전후 화자·용례 수, '공정' 2019 사건 연구, 거울 사건 후보 | |
+| `docs/PHYSICS_PRIMER.md` | 국회 | 비전공자용 물리 입문: 두 진영 이징 모델, 문턱·대칭 깨짐·히스테리시스 유도, 역문제 = 로지스틱 회귀 | |
+| `docs/physics_primer/` | 국회 | 입문서 그림(`make_figures.py`)과 팀 발표 자료(`물리_입문_발표.pptx`, `build_deck.js`) | |
 | `results/` | 국회 | 실험 결과 JSON(`tokenizers.json` 등) | [results/README.md](results/README.md) |
 | `src/core/` | 공용 | PPMI → SVD 임베딩, 시기 정렬, 비교 모델(B0–B3), 합성 주입 검증(`synthetic.py`) | [src/core/README.md](src/core/README.md) |
 | `src/assembly/` | 국회 | 정당명 마스킹(`masking.py`), 위원회 계보(`committees.py`), 발언자→의원→날짜별 정당(`parties.py`), 토크나이저(`tokenizer.py`) | 각 파일 머리 주석 |
