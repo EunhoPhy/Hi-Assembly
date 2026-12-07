@@ -10,7 +10,7 @@
 - Failed IDs go to logs/crawl_failed.txt (rewritten each run). A progress line is printed every 100 meetings,
   and a one-line summary at the end; nothing else, so the log stays small.
 """
-import argparse, csv, gzip, pathlib, sys, time, urllib.error, urllib.request
+import argparse, csv, gzip, os, pathlib, sys, time, urllib.error, urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 RAW = ROOT / "data/raw"
@@ -36,6 +36,29 @@ def fetch(cid, retries=4):
     raise err
 
 
+def single_instance(path):
+    """Exclusive lock for the life of the process; a second crawler exits instead of doubling the request rate."""
+    f = open(path, "a+")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sys.exit("another crawl_minutes.py is already running (lock: %s); not starting a second one" % path)
+    return f          # keep the handle open
+
+
+def keep_awake():
+    """Windows: stop the PC from sleeping while this process runs (released automatically on exit)."""
+    if os.name == "nt":
+        import ctypes
+        ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
+        ctypes.windll.kernel32.SetThreadExecutionState(ES_CONTINUOUS | ES_SYSTEM_REQUIRED)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
@@ -44,15 +67,18 @@ def main():
     a = ap.parse_args()
     RAW.mkdir(parents=True, exist_ok=True)
     (ROOT / "logs").mkdir(exist_ok=True)
+    _lock = single_instance(RAW / ".crawl.lock")  # noqa: F841
+    keep_awake()
 
     if a.ids:
         ids = a.ids.split(",")
     else:
         ids = [r["CONFER_NUM"] for r in csv.DictReader(open(ROOT / "data/api/meetings.csv", encoding="utf-8-sig"))]
     todo = [i for i in ids if not (RAW / f"{i}.html.gz").exists()]
+    n_saved, n_left = len(ids) - len(todo), len(todo)
     if a.limit:
         todo = todo[: a.limit]
-    print(f"{len(ids)} meetings, {len(ids) - len(todo)} already saved, {len(todo)} to fetch", flush=True)
+    print(f"{len(ids)} meetings, {n_saved} already saved, {n_left} left, fetching {len(todo)} now", flush=True)
 
     failed, ok, nbytes, t0 = [], 0, 0, time.time()
     for k, cid in enumerate(todo, 1):
@@ -73,7 +99,10 @@ def main():
             eta = el / k * (len(todo) - k)
             print(f"[{time.strftime('%H:%M:%S')}] {k}/{len(todo)} ok={ok} fail={len(failed)} "
                   f"{nbytes / 1e6:.0f} MB raw, elapsed {el / 3600:.2f} h, eta {eta / 3600:.2f} h", flush=True)
-        time.sleep(max(0.0, a.pause - (time.time() - t)) if a.pause else 0)
+        try:
+            time.sleep(max(0.0, a.pause - (time.time() - t)) if a.pause else 0)
+        except KeyboardInterrupt:
+            print("interrupted; rerun to resume", flush=True); break
 
     (ROOT / "logs/crawl_failed.txt").write_text("\n".join(failed), encoding="utf-8")
     print(f"DONE ok={ok} fail={len(failed)} raw={nbytes / 1e6:.0f} MB "

@@ -32,6 +32,9 @@ python scripts/p1_collect/crawl_minutes.py --limit 10      # 시험: 아직 안 
 python scripts/p1_collect/crawl_minutes.py                 # 전체 (중단 후 재실행하면 이어서 받음)
 python scripts/p1_collect/crawl_minutes.py --ids 45039,48055
 ```
+**전체 크롤링은 VS Code 밖에서:** 탐색기에서 `scripts\p1_collect\start_crawl.bat`을 더블클릭하면 별도 PowerShell 창이 열려 실행됩니다
+(VS Code·Claude Code를 닫아도 계속 실행). 로그는 `logs\crawl.log`(UTF-8), 중단 후 다시 더블클릭하면 이어받습니다.
+중복 실행은 잠금 파일(`data/raw/.crawl.lock`)로 막히고, 실행 중에는 Windows 절전이 해제됩니다. 약 6시간, 압축 저장 약 1 GB.
 
 - 요청 간격은 기본 1.5초입니다. 서버 예절을 위해 줄이지 말고, **여러 사람이 동시에 돌리지 마세요.**
 - 텍스트 보기가 없는 회의(PDF/HWP만 있는 경우 등)는 `logs/crawl_failed.txt`에 남습니다.
