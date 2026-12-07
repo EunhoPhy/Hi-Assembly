@@ -10,6 +10,7 @@ numpy/scipy만 쓰며, 시드를 주면 결과가 항상 같습니다.
 | | **M2** `TemporalReferencing`: 중심어에 시기 꼬리표(`공정@2017`)를 붙여 한 번의 SVD로 같은 공간에 놓음 (Dubossarsky et al. 2019) |
 | | **M3** `local_neighbourhood`: 최근접 이웃 구성의 변화 |
 | `baselines.py` | 비교 모델. **B0** 무작위, **B1** 빈도 변화, **B2** 정렬하지 않은 SVD, **B3** PPMI 원시 문맥벡터 |
+| `synthetic.py` | 합성 주입 검증(실록 v0에서 이식). 집단 B에서만 목표어 일부를 다른 단어의 뜻으로 바꿔 넣고(양성), 손대지 않은 단어(음성)·빈도만 줄인 단어(빈도 대조)와 섞어 방법별 AUC를 잼. 집단은 시기·진영·진영×시기 무엇이든 됨 |
 
 국회 프로젝트에서는 "시기" 자리에 진영×시기(예: `공정@보수@2019`)를 넣어 같은 방식으로 비교하는 것이 기본 구상입니다.
 
@@ -20,6 +21,9 @@ import sys; sys.path.insert(0, "src")          # 저장소 루트에서
 from core.embed import build_vocab, encode, TemporalReferencing
 from core.baselines import freq_scores
 ```
+
+`synthetic.py`의 `inject_ids`는 실록 v0의 `_inject_ids`와 같은 난수에서 똑같이 편집합니다(`tests/test_synthetic.py`가 확인).
+실록 v0는 자기 복사본(`archive/sillok_v0/src/experiments.py`)을 그대로 씁니다.
 
 ## 이 폴더를 고칠 때
 

@@ -2,7 +2,9 @@
 
 > **Layout since 2026-12-07:** the Sillok v0 project lives in `archive/sillok_v0/` (run its commands from there);
 > the corpus-agnostic engine (embed + baselines) is `src/core/`, shared by the archive and the Assembly project.
-> Assembly-minutes work: `scripts/p0_feasibility/` (Phase 0), `scripts/p1_collect/` (Phase 1), `data/`, `docs/DATA_SOURCES.md`, `docs/api_specs/`.
+> Assembly-minutes work: `scripts/p0_feasibility/` (Phase 0), `scripts/p1_collect/` (Phase 1), `data/`, `docs/DATA_SOURCES.md`, `docs/api_specs/`,
+> `src/assembly/` (masking, committee lineage), `src/core/synthetic.py` (injection with positive/negative controls), `tests/` (`python -m pytest tests -q`),
+> `report/sections/` (report prose in Markdown). `data/party_lineage.csv` camp column stays empty until the team agrees.
 > Each top-level folder has a README.md for teammates (repo is shared publicly) — keep them in step when you add or move files.
 > Any change to `src/core/` must keep `archive/sillok_v0` passing `scripts/check_regression.py`.
 

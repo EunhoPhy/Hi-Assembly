@@ -15,7 +15,10 @@
 | `data/` | 국회 | 회의 목록, API 카탈로그, 발언 표본(테스트 데이터) | [data/README.md](data/README.md) |
 | `docs/DATA_SOURCES.md` | 국회 | 데이터 출처 조사 결과, 이용 조건, 규모 추정 | |
 | `docs/api_specs/` | 국회 | 열린국회정보 Open API 명세서(xls) | |
-| `src/core/` | 공용 | PPMI → SVD 임베딩, 시기 정렬, 비교 모델(B0–B3) | [src/core/README.md](src/core/README.md) |
+| `src/core/` | 공용 | PPMI → SVD 임베딩, 시기 정렬, 비교 모델(B0–B3), 합성 주입 검증(`synthetic.py`) | [src/core/README.md](src/core/README.md) |
+| `src/assembly/` | 국회 | 정당명 마스킹(`masking.py`), 위원회 계보(`committees.py`) | 각 파일 머리 주석 |
+| `tests/` | 국회 | 단위 테스트(`python -m pytest tests -q`) | |
+| `report/sections/` | 국회 | 보고서 원고 절(마크다운). docx 생성기가 가져다 씀 | |
 | `archive/sillok_v0/` | 실록(보관) | 실록 v0 코드·결과·보고서 | [archive/README.md](archive/README.md) |
 | `CLAUDE.md` | 공용 | Claude Code용 작업 규칙(사람이 읽어도 됨) | |
 
@@ -26,8 +29,13 @@
 - [x] Phase 0: 데이터 경로 조사. 국회회의록시스템 HTML에 발언이 이미 분절돼 있고, 발언자 → 정당 조인이 99.6% 성공함
 - [x] Phase 1: 20·21대 회의 목록 7,293개 확보(`data/api/meetings.csv`), 크롤러·파서 완성(회의 유형별 9개로 검증)
 - [ ] 전체 크롤링 (1회의당 1.5초 이상 간격, 약 3시간 이상)
-- [ ] 날짜별 당적표 `data/party_lineage.csv` (어떤 API도 임기 중 탈당·입당 날짜를 주지 않아 직접 만들어야 함)
-- [ ] 정당명 마스킹 → 진영×시기 임베딩 → 비교 모델 대비 검증 → 보고서
+- [x] 정당명 마스킹 모듈 + 단위 테스트 (`src/assembly/masking.py`)
+- [x] 위원회 계보표 `data/committee_lineage.csv` (7,293회의 전부 층위에 배정됨)
+- [x] 정당 계보표 `data/party_lineage.csv` (**진영 열은 비어 있음: 팀 합의 후 채움**, `verified=check`인 날짜는 확인 필요)
+- [x] 합성 주입 검증 틀을 공용 엔진으로 이식 (`src/core/synthetic.py`, 양성·음성 대조)
+- [x] 보고서 절 "LLM을 택하지 않은 이유" (`report/sections/why_not_llm.md`)
+- [ ] 의원별 당적 변경 이벤트표 `data/member_party_events.csv` (어떤 API도 임기 중 탈당·입당 날짜를 주지 않아 직접 만들어야 함)
+- [ ] 진영×시기 임베딩 → 비교 모델 대비 검증 → 보고서 생성기
 
 ## 설치
 
@@ -41,6 +49,12 @@ pip install -r requirements.txt      # numpy, scipy, scikit-learn, matplotlib
 
 **API 키.** 회의 목록을 다시 받을 때만 필요합니다(크롤링·파싱에는 필요 없음). [열린국회정보](https://open.assembly.go.kr)에서
 인증키를 발급받아 환경변수 `OpenAssembly`(또는 `ASSEMBLY_API_KEY`)에 넣으세요. **키를 코드·파일·커밋에 적지 마세요.**
+
+## 테스트
+
+```bash
+python -m pytest tests -q        # 마스킹·위원회 계보·정당 계보·합성 주입 (수 초)
+```
 
 ## 빠른 실행
 
