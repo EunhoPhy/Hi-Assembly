@@ -68,7 +68,11 @@ def test_concepts_untouched(text):
 
 # --- deliberate non-masks ------------------------------------------------------------------
 @pytest.mark.parametrize("text", [
-    "여권 발급 수수료",          # passport
+    "참여권 보장",               # 여권 inside a word
+    "주민 관여권",
+    "여권 신장을 위해",          # 女權 women's rights
+    "여권 운동의 역사",
+    "분야권역별로",
     "북한 노동당 대회",          # Workers' Party of Korea
     "미국 공화당",
     "여야 합의로",               # names both sides: no ruling-status leak
@@ -91,6 +95,10 @@ def test_not_masked(text):
     ("거대 야당의 횡포", f"{R}의 횡포"),
     ("제1야당", R),
     ("범여권과 야권", f"{R}과 {R}"),
+    ("여권은 반대하고", f"{R}은 반대하고"),
+    ("친여권 인사", f"{R} 인사"),
+    ("여권 발급 수수료", f"{R} 발급 수수료"),     # passport sense masked too (decision 2026-12-07)
+    ("야권 단일화", f"{R} 단일화"),
     ("당정 협의를 거쳐", f"{R}를 거쳐"),
     ("당정청 회의", f"{R} 회의"),
 ])

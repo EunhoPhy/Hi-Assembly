@@ -15,6 +15,7 @@
 | `data/` | 국회 | 회의 목록, API 카탈로그, 발언 표본(테스트 데이터) | [data/README.md](data/README.md) |
 | `docs/DATA_SOURCES.md` | 국회 | 데이터 출처 조사 결과, 이용 조건, 규모 추정 | |
 | `docs/api_specs/` | 국회 | 열린국회정보 Open API 명세서(xls) | |
+| `docs/MASKING.md` | 국회 | 정당명·여야 표현 마스킹 규칙과 판단 근거 | |
 | `src/core/` | 공용 | PPMI → SVD 임베딩, 시기 정렬, 비교 모델(B0–B3), 합성 주입 검증(`synthetic.py`) | [src/core/README.md](src/core/README.md) |
 | `src/assembly/` | 국회 | 정당명 마스킹(`masking.py`), 위원회 계보(`committees.py`) | 각 파일 머리 주석 |
 | `tests/` | 국회 | 단위 테스트(`python -m pytest tests -q`) | |

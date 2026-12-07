@@ -18,9 +18,13 @@ Rules (each one is pinned by a test in tests/test_masking.py):
   * Names that are also ordinary phrases are only masked in their unspaced form (국민의힘, not 국민의 힘;
     바른정당, not 바른 정당),
     and three are only masked while the party existed (시대전환, 새로운미래, 국민의미래; see DATED).
-  * NOT masked, on purpose: bare 여권 (also "passport", frequent in 외통위), 노동당 (mostly North
-    Korea's 조선노동당), 공화당 (mostly the US party), 여야 (names both sides, so leaks no status),
-    and generic 정당/양당/소수정당/위성정당 (no camp information). Bare 여권 is a known small leak.
+  * Bare 여권/야권 are masked as words (친여권, 여권은 → 〈여야〉), including 여권 "passport": its
+    passport sense carries no concept we study, and the team judged the ruling-camp leak worse
+    (decision 2026-12-07; foreign workers and human-rights debate mostly use 비자). Not masked: 여권
+    inside a word (참여권, 관여권, 분야권역) and 여권 女權 "women's rights" (여권 신장/운동/주의/향상).
+  * NOT masked, on purpose: 노동당 (mostly North Korea's 조선노동당), 공화당 (mostly the US party),
+    여야 (names both sides, so leaks no status), and generic 정당/양당/소수정당/위성정당.
+  * Full list of rules and their reasons: docs/MASKING.md.
 """
 from __future__ import annotations
 
@@ -67,7 +71,10 @@ _PREFIX = r"(?:친|반|비|범|탈|구)?"
 
 RULING_PATTERNS = [
     r"정부\s?여당", r"집권\s?여당", r"거대\s?여당", r"거대\s?야당", r"제1\s?야당",
-    r"여당", r"야당", r"집권당", r"범여권", r"범야권", r"야권", r"당정청", r"당정\s?협의", r"고위\s?당정",
+    r"여당", r"야당", r"집권당", r"범여권", r"범야권", r"당정청", r"당정\s?협의", r"고위\s?당정",
+    # bare 여권/야권 only as a word (not 참여권, 분야권역) and not 여권 女權 "women's rights"
+    r"(?<![가-힣])(?:친|반)?여권(?!\s?(?:신장|운동|주의|향상|론))",
+    r"(?<![가-힣])(?:친|반)?야권",
 ]
 
 
