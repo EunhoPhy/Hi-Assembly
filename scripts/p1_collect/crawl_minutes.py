@@ -1,8 +1,8 @@
 """Phase 1 crawler: download every meeting in data/api/meetings.csv from 국회회의록시스템 (no key needed).
 
-    python scripts/phase1/crawl_minutes.py                 # all meetings
-    python scripts/phase1/crawl_minutes.py --limit 10      # first N not yet downloaded (test)
-    python scripts/phase1/crawl_minutes.py --ids 45039,48055
+    python scripts/p1_collect/crawl_minutes.py                 # all meetings
+    python scripts/p1_collect/crawl_minutes.py --limit 10      # first N not yet downloaded (test)
+    python scripts/p1_collect/crawl_minutes.py --ids 45039,48055
 
 - Saves raw HTML gzip-compressed to data/raw/<CONFER_NUM>.html.gz. Already-saved IDs are skipped, so the
   script can be stopped (Ctrl+C) and restarted at any time.

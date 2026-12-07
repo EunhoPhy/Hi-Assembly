@@ -1,0 +1,49 @@
+# scripts/ — 국회 회의록 데이터 수집
+
+모든 명령은 **저장소 루트**에서 실행합니다. 폴더 이름의 `p0`, `p1`은 프로젝트 단계(Phase 0, Phase 1)입니다.
+
+## `p0_feasibility/` — Phase 0: 가능성 확인 (완료, 다시 돌릴 필요 없음)
+
+| 스크립트 | 하는 일 |
+|---|---|
+| `sample_minutes.py OUTDIR N` | 21대 회의록 N개를 무작위로 받아 규모(발언 수·글자 수·개념어 빈도)를 집계 |
+| `join_test.py OUTDIR` | 표본의 발언자 이름을 `ALLNAMEMBER` API와 조인해 정당별 셀 크기를 추정 |
+
+결과는 `docs/DATA_SOURCES.md`의 "21대 규모" 절에 정리돼 있습니다.
+
+## `p1_collect/` — Phase 1: 수집 파이프라인
+
+실행 순서대로 정리했습니다. 1–3은 이미 실행해 결과가 `data/api/`에 커밋돼 있으므로, 보통은 4–5만 돌리면 됩니다.
+
+| 순서 | 스크립트 | 입력 → 출력 | API 키 |
+|---|---|---|---|
+| 1 | `fetch_catalog.py` | 열린국회정보 API 목록 → `data/api/catalog.json` | 필요 |
+| 2 | `spec_codes.py` | API 명세서(xlsx)에서 호출 코드 추출 → `data/api/endpoints.json` | 불필요 |
+| 3 | `fetch_meetings.py` | 20·21대 회의 목록 → `data/api/meetings.csv` (7,293개) | 필요 |
+| 4 | `crawl_minutes.py` | `meetings.csv` → `data/raw/<회의ID>.html.gz` | 불필요 |
+| 5 | `parse_minutes.py` | `data/raw/` → `data/speeches.jsonl.gz` (발언 1개 = 1줄) | 불필요 |
+
+`assembly_api.py`는 1·3이 쓰는 API 클라이언트입니다. 키는 환경변수 `OpenAssembly`(또는 `ASSEMBLY_API_KEY`)에서만 읽고 출력하지 않습니다.
+
+### 크롤링
+
+```bash
+python scripts/p1_collect/crawl_minutes.py --limit 10      # 시험: 아직 안 받은 회의 10개
+python scripts/p1_collect/crawl_minutes.py                 # 전체 (중단 후 재실행하면 이어서 받음)
+python scripts/p1_collect/crawl_minutes.py --ids 45039,48055
+```
+
+- 요청 간격은 기본 1.5초입니다. 서버 예절을 위해 줄이지 말고, **여러 사람이 동시에 돌리지 마세요.**
+- 텍스트 보기가 없는 회의(PDF/HWP만 있는 경우 등)는 `logs/crawl_failed.txt`에 남습니다.
+
+### 파싱
+
+```bash
+python scripts/p1_collect/parse_minutes.py                 # 받은 회의 전부
+python scripts/p1_collect/parse_minutes.py --ids 42791     # 일부만, 짧은 보고 출력
+```
+
+**주의:** `--ids`를 주면 결과가 `data/speeches_sample.jsonl.gz`(커밋된 테스트 데이터)를 **덮어씁니다.**
+테스트 데이터를 다시 만들 때는 `--ids 40793,41210,42678,42791,44885,46463,47336,47515,47803`(9개 회의 전부)으로 실행하세요.
+
+출력 필드는 [data/README.md](../data/README.md)를 보세요. 정당 정보는 아직 붙지 않습니다(다음 단계).

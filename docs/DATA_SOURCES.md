@@ -22,7 +22,7 @@
   → 발언 샘플을 `data/`에 넣어 재배포 가능하다고 판단. 출처 표기: "국회사무처 국회회의록시스템, 공공누리 제1유형".
 - 수집 예절: 요청 간격 ≥1.5 s, 원문 HTML을 `data/raw/`에 캐시(gitignore), 동일 문서 재요청 안 함.
 
-## 21대 규모 (무작위 표본 60회의, `scripts/phase0/sample_minutes.py`, `join_test.py`)
+## 21대 규모 (무작위 표본 60회의, `scripts/p0_feasibility/sample_minutes.py`, `join_test.py`)
 - 21대 회의 ID(CONFER_NUM) 범위 ≈ 45,075–48,064 (API로 첫·마지막 본회의 확인). 무작위 60개 ID가 전부 21대 회의 → **약 3,000회의**
   (상임위·소위·특위·예결위·인사청문·본회의 포함; 국정감사가 이 범위 밖에 따로 있는지는 미확인).
   **주의: CONFER_NUM은 시간순이 아니다**(20대 마지막 본회의 2020-05-20 = 51820). 범위 밖 21대 회의가 있을 수 있으므로 3,000은 하한.
@@ -57,8 +57,8 @@
 미확인: 국정감사·인사청문회 회의록이 위원회 API에 포함되는지 별도 API인지. API 목록 `OPENSRVAPI`(281개)는 키 없이 5행만
 나와서(pIndex도 무시됨) 키 설정 후 확인. 위원회 API는 연도당 2만 행대 → 키가 있어도 페이지(최대 1,000행)를 넘겨 수백 번 호출.
 
-## 회의 전체 목록 (2026-12-07, 키 사용, `scripts/phase1/fetch_meetings.py` → `data/api/meetings.csv`)
-- 호출 코드는 카탈로그 ID가 아니라 명세서(xlsx)에서 뽑음 → `data/api/endpoints.json` (`scripts/phase1/spec_codes.py`).
+## 회의 전체 목록 (2026-12-07, 키 사용, `scripts/p1_collect/fetch_meetings.py` → `data/api/meetings.csv`)
+- 호출 코드는 카탈로그 ID가 아니라 명세서(xlsx)에서 뽑음 → `data/api/endpoints.json` (`scripts/p1_collect/spec_codes.py`).
   `VCONF*` 계열은 필수 인자 `ERACO="제21대"` (숫자 `21`은 INFO-200). `DOWN_URL`의 `id=` = `CONFER_NUM` = 크롤링 ID.
 - **20·21대 고유 회의 7,293개** (20대 3,697 / 21대 3,596). 상임위 4,776 · 국정감사 1,272 · 특위 560 · 본회의 349 · 예결특위 295 · 국정조사 35 · 전원위 5.
   연도별: 2016 726, 2017 987, 2018 993, 2019 847, 2020 833, 2021 968, 2022 836, 2023 1,035, 2024 68.
@@ -68,4 +68,4 @@
 - 원시 응답 `data/api/meetings_raw/`(126 MB)는 gitignore; 재실행 시 캐시를 씀.
 
 ## 키
-- 열린국회정보 인증키는 **시스템 환경변수 `OpenAssembly`**(대안 `ASSEMBLY_API_KEY`). `scripts/phase1/assembly_api.py`만 읽고, 출력·로그·파일에 남기지 않는다.
+- 열린국회정보 인증키는 **시스템 환경변수 `OpenAssembly`**(대안 `ASSEMBLY_API_KEY`). `scripts/p1_collect/assembly_api.py`만 읽고, 출력·로그·파일에 남기지 않는다.

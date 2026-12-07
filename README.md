@@ -1,0 +1,67 @@
+# 국회 회의록에서 정당 진영별 개념어 의미 분열 측정
+
+중앙대학교 머신러닝 실습 조별 프로젝트입니다. 20·21대 국회(2016–2024) 회의록 발언에 시기별 단어 임베딩을 학습해,
+같은 개념어(`공정`, `자유`, `복지`, `안보` 등)를 진영마다 다른 뜻으로 쓰는지, 그렇다면 언제부터 갈라졌는지 측정합니다.
+
+> 이 저장소에는 프로젝트가 **두 개** 있습니다. 지금 작업하는 것은 **국회 회의록 프로젝트**(저장소 루트)이고,
+> 이전 주제였던 **조선왕조실록 의미 변천 v0**는 `archive/sillok_v0/`에 보관돼 있습니다. 두 프로젝트는 임베딩 엔진 `src/core/`를 함께 씁니다.
+
+## 저장소 지도
+
+| 경로 | 프로젝트 | 내용 | 안내 |
+|---|---|---|---|
+| `scripts/p0_feasibility/` | 국회 | Phase 0: 회의록 표본 60개로 규모·정당 조인 가능성 확인 | [scripts/README.md](scripts/README.md) |
+| `scripts/p1_collect/` | 국회 | Phase 1: 회의 목록(Open API) → 회의록 크롤링 → 발언 단위 파싱 | [scripts/README.md](scripts/README.md) |
+| `data/` | 국회 | 회의 목록, API 카탈로그, 발언 표본(테스트 데이터) | [data/README.md](data/README.md) |
+| `docs/DATA_SOURCES.md` | 국회 | 데이터 출처 조사 결과, 이용 조건, 규모 추정 | |
+| `docs/api_specs/` | 국회 | 열린국회정보 Open API 명세서(xls) | |
+| `src/core/` | 공용 | PPMI → SVD 임베딩, 시기 정렬, 비교 모델(B0–B3) | [src/core/README.md](src/core/README.md) |
+| `archive/sillok_v0/` | 실록(보관) | 실록 v0 코드·결과·보고서 | [archive/README.md](archive/README.md) |
+| `CLAUDE.md` | 공용 | Claude Code용 작업 규칙(사람이 읽어도 됨) | |
+
+처음 보는 팀원은 이 README → `docs/DATA_SOURCES.md` → `scripts/README.md` 순서로 읽으면 됩니다.
+
+## 진행 상황
+
+- [x] Phase 0: 데이터 경로 조사. 국회회의록시스템 HTML에 발언이 이미 분절돼 있고, 발언자 → 정당 조인이 99.6% 성공함
+- [x] Phase 1: 20·21대 회의 목록 7,293개 확보(`data/api/meetings.csv`), 크롤러·파서 완성(회의 유형별 9개로 검증)
+- [ ] 전체 크롤링 (1회의당 1.5초 이상 간격, 약 3시간 이상)
+- [ ] 날짜별 당적표 `data/party_lineage.csv` (어떤 API도 임기 중 탈당·입당 날짜를 주지 않아 직접 만들어야 함)
+- [ ] 정당명 마스킹 → 진영×시기 임베딩 → 비교 모델 대비 검증 → 보고서
+
+## 설치
+
+Python 3.12 기준입니다.
+
+```bash
+pip install -r requirements.txt      # numpy, scipy, scikit-learn, matplotlib
+```
+
+수집 스크립트(`scripts/`)는 표준 라이브러리만 씁니다. Windows에서는 한글 로그가 깨지지 않도록 `PYTHONUTF8=1`을 설정하세요.
+
+**API 키.** 회의 목록을 다시 받을 때만 필요합니다(크롤링·파싱에는 필요 없음). [열린국회정보](https://open.assembly.go.kr)에서
+인증키를 발급받아 환경변수 `OpenAssembly`(또는 `ASSEMBLY_API_KEY`)에 넣으세요. **키를 코드·파일·커밋에 적지 마세요.**
+
+## 빠른 실행
+
+```bash
+# 저장소 루트에서
+python scripts/p1_collect/crawl_minutes.py --limit 10    # 회의록 10개 내려받기 → data/raw/
+python scripts/p1_collect/parse_minutes.py               # → data/speeches.jsonl.gz
+```
+
+크롤러는 중단 후 다시 실행해도 이미 받은 회의를 건너뜁니다. 전체 크롤링은 시간이 오래 걸리므로 한 사람만 돌리고 결과를 공유합니다.
+
+## 팀 규칙
+
+- **중립성.** 보고서·코드 주석에서 정당이나 정치인을 평가하는 표현을 쓰지 않습니다. 진영 구분(범보수/범진보/제3지대)과 경계 정당 처리는 팀 합의 사항입니다.
+- **사전 등록.** 검증할 개념어·사건 날짜는 결과를 보기 전에 고정하고, 나중에 추가한 가설은 날짜를 적어 따로 표시합니다.
+- **정당명 마스킹.** 정당명에 개념어가 들어 있으므로(더불어**민주**당, **국민**의힘 등) 분석 전에 정당명·여당/야당 표현을 가립니다.
+- **커밋하지 않는 것.** `data/raw/`, `data/speeches.jsonl.gz`, `logs/`, `.env` (이미 `.gitignore`에 있음). 큰 데이터는 따로 공유합니다.
+- **`src/core/`를 고치면** `archive/sillok_v0`의 회귀 테스트를 통과해야 합니다([src/core/README.md](src/core/README.md)).
+- 과제 규정상 생성형 AI API(openai/anthropic 등)를 분석에 쓰지 않습니다.
+
+## 데이터 출처
+
+국회사무처 국회회의록시스템(record.assembly.go.kr), 열린국회정보(open.assembly.go.kr). 공공누리 제1유형(출처 표시).
+국회에서 공개적으로 한 진술은 저작권법 제24조에 따라 이용할 수 있습니다. 자세한 내용은 `docs/DATA_SOURCES.md`를 보세요.

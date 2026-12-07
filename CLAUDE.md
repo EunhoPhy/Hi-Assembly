@@ -2,7 +2,8 @@
 
 > **Layout since 2026-12-07:** the Sillok v0 project lives in `archive/sillok_v0/` (run its commands from there);
 > the corpus-agnostic engine (embed + baselines) is `src/core/`, shared by the archive and the Assembly project.
-> Assembly-minutes work: `scripts/phase0/`, `scripts/phase1/`, `data/api/`, `docs/DATA_SOURCES.md`.
+> Assembly-minutes work: `scripts/p0_feasibility/` (Phase 0), `scripts/p1_collect/` (Phase 1), `data/`, `docs/DATA_SOURCES.md`, `docs/api_specs/`.
+> Each top-level folder has a README.md for teammates (repo is shared publicly) — keep them in step when you add or move files.
 > Any change to `src/core/` must keep `archive/sillok_v0` passing `scripts/check_regression.py`.
 
 ML course group project (Chung-Ang Univ., 머신러닝 실습). Measure how Hanja concept words in the

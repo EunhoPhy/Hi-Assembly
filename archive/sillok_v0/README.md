@@ -2,7 +2,7 @@
 
 조선왕조실록 한문 원문에 **시대별 공출현 임베딩(PPMI → SVD)**을 학습하고, 시대 간 벡터를 비교 가능하게 만든 뒤(Procrustes 정렬 / Temporal Referencing), 개념어가 언제 어떻게 다른 의미를 얻었는지 측정합니다. 예를 들어 `淸`이 '맑다·청렴'에서 '청나라'로 바뀌는 시점을 찾습니다.
 
-> 로컬 Claude Code 작업자는 `CLAUDE.md`(작업 규칙·불변 조건), `docs/HANDOFF.md`(지금까지의 결정과 경위), `docs/OPTIMIZATION.md`(최적화 계획)를 먼저 읽으세요.
+> 이 폴더는 보관용입니다(국회 회의록 프로젝트로 전환, 저장소 루트 `README.md` 참고). 로컬 Claude Code 작업자는 저장소 루트의 `CLAUDE.md`(작업 규칙·불변 조건), `docs/HANDOFF.md`(지금까지의 결정과 경위), `docs/OPTIMIZATION.md`(최적화 계획)를 먼저 읽으세요.
 > Windows 최초 설정: `powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1`
 
 ## 빠른 실행
@@ -45,8 +45,8 @@ python run_all.py --xml-dir path/to/xml_folder
 | 파일 | 역할 |
 |---|---|
 | `src/corpus.py` | 로더(스니펫·공식 XML), 지명 결합·인명 마스킹 토크나이저, 시대 구분, 표본틀 가중 |
-| `src/embed.py` | 공출현 행렬, PPMI, SVD, **M1** Procrustes 정렬, **M2** Temporal Referencing, **M3** 국소이웃 측도 |
-| `src/baselines.py` | **비교대상 모델**: B0 무작위, B1 빈도 변화, B2 비정렬 SVD, B3 PPMI 원시 문맥벡터 |
+| `../../src/core/embed.py` | 공출현 행렬, PPMI, SVD, **M1** Procrustes 정렬, **M2** Temporal Referencing, **M3** 국소이웃 측도 |
+| `../../src/core/baselines.py` | **비교대상 모델**: B0 무작위, B1 빈도 변화, B2 비정렬 SVD, B3 PPMI 원시 문맥벡터 |
 | `src/experiments.py` | 변화 점수, 셔플 귀무분포, 합성 의미주입 실험, 변화시점 탐지 |
 | `src/gold.py` | **결과를 보기 전에 고정한** 역사 가설(변화어·안정어·의미 축) |
 | `src/figures.py` | 보고서 그림 |

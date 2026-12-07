@@ -14,3 +14,6 @@ data/api/specs/
 # secrets
 .env
 .env.*
+data/speeches.jsonl.gz
+# crawl/run logs of the Assembly project (archive/sillok_v0/logs is kept)
+/logs/

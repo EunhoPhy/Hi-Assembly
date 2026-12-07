@@ -1,7 +1,7 @@
 """Phase 1 parser: data/raw/<id>.html.gz → data/speeches.jsonl.gz (one JSON object per speech).
 
-    python scripts/phase1/parse_minutes.py              # all downloaded meetings
-    python scripts/phase1/parse_minutes.py --ids 42791  # selected meetings, print a short report
+    python scripts/p1_collect/parse_minutes.py              # all downloaded meetings
+    python scripts/p1_collect/parse_minutes.py --ids 42791  # selected meetings, print a short report
 
 Fields: conf (CONFER_NUM), dae, date, kind (meeting class from the API), comm, seq (order in meeting),
         mem_id, name, pos (위원/위원장/장관/...), photo (member code = ALLNAMEMBER NAAS_CD when the photo file is code-named, else None → join by name+dae+mem_id),
