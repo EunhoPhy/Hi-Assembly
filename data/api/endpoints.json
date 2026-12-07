@@ -1,0 +1,650 @@
+{
+ "국회의원 위원회 경력": {
+  "inf_id": "ORNDP7000993P115502",
+  "codes": [
+   "nyzrglyvagmrypezq"
+  ],
+  "upper_fields": [
+   "HG_NM",
+   "PROFILE_SJ",
+   "MONA_CD",
+   "PROFILE_UNIT_CD",
+   "HJ_NM",
+   "FRTO_DATE",
+   "PROFILE_UNIT_NM",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "국회의원 본회의 표결정보": {
+  "inf_id": "OPR1MQ000998LC12535",
+  "codes": [
+   "nojepdqqaweusdfbi"
+  ],
+  "upper_fields": [
+   "HG_NM",
+   "POLY_NM",
+   "MEMBER_NO",
+   "VOTE_DATE",
+   "BILL_NO",
+   "BILL_NAME",
+   "BILL_ID",
+   "CURR_COMMITTEE",
+   "RESULT_VOTE_MOD",
+   "CURR_COMMITTEE_ID",
+   "MONA_CD",
+   "AGE",
+   "HJ_NM",
+   "ORIG_NM",
+   "POLY_CD",
+   "ORIG_CD",
+   "LAW_TITLE",
+   "DEPT_CD",
+   "DISP_ORDER",
+   "BILL_URL",
+   "BILL_NAME_URL",
+   "SESSION_CD",
+   "CURRENTS_CD",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "본회의 회의록": {
+  "inf_id": "OO1X9P001017YF13038",
+  "codes": [
+   "nzbyfwhwaoanttzje"
+  ],
+  "upper_fields": [
+   "TITLE",
+   "CLASS_NAME",
+   "DAE_NUM",
+   "CONF_DATE",
+   "SUB_NUM",
+   "SUB_NAME",
+   "CONFER_NUM",
+   "VOD_LINK_URL",
+   "CONF_LINK_URL",
+   "PDF_LINK_URL",
+   "CONF_ID",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "역대 국회의원 위원회 경력": {
+  "inf_id": "OXJNQM001195IT17281",
+  "codes": [
+   "nqbeopthavwwfbekw"
+  ],
+  "upper_fields": [
+   "HG_NM",
+   "MONA_CD",
+   "PROFILE_UNIT_CD",
+   "PROFILE_CD",
+   "PROFILE_NM",
+   "HJ_NM",
+   "FRTO_DATE",
+   "PROFILE_SJ",
+   "PROFILE_UNIT_NM",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "위원회 회의록": {
+  "inf_id": "OR137O001023MZ19321",
+  "codes": [
+   "ncwgseseafwbuheph"
+  ],
+  "upper_fields": [
+   "TITLE",
+   "CLASS_NAME",
+   "DAE_NUM",
+   "COMM_NAME",
+   "CONF_DATE",
+   "SUB_NAME",
+   "DEPT_CD",
+   "CONFER_NUM",
+   "VODCOMM_CODE",
+   "VOD_LINK_URL",
+   "CONF_LINK_URL",
+   "PDF_LINK_URL",
+   "PDF_FILE_ID",
+   "CONF_ID",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "역대 국회의원 현황": {
+  "inf_id": "OQG5IZ0011449610187",
+  "codes": [
+   "nprlapfmaufmqytet"
+  ],
+  "upper_fields": [
+   "DAESU",
+   "DAE",
+   "DAE_NM",
+   "NAME",
+   "BIRTH",
+   "NAME_HAN",
+   "JA",
+   "HO",
+   "HAK",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "역대 국회 정당별 국회의원 지역분포": {
+  "inf_id": "O0MH4O001149BH11948",
+  "codes": [
+   "nvarpwrqaklzxcmmp"
+  ],
+  "upper_fields": [
+   "ERACO",
+   "PLPT_NM",
+   "SEOUL",
+   "BUSAN",
+   "DEAGU",
+   "INCHUN",
+   "GWANGJU",
+   "DEAJUN",
+   "ULSAN",
+   "SEJONG",
+   "GYUNGGI",
+   "GANGWON",
+   "CHUNGBUK",
+   "CHUNGNAM",
+   "JUNBUK",
+   "JUNNAM",
+   "KYUNGBUK",
+   "KYUNGNAM",
+   "JEJU",
+   "TNCFUCT",
+   "PRPR",
+   "SUM",
+   "RMK",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "역대 여성 국회의원 현황": {
+  "inf_id": "O9RY2V0011518716129",
+  "codes": [
+   "nmkjkjpwaxfhwdnjl"
+  ],
+  "upper_fields": [
+   "ERACO",
+   "LCST_FMLAWMKCT",
+   "LCST_FMLAWMKNM",
+   "NATION_FMLAWMKCT",
+   "NATION_FMLAWMKNM",
+   "SUM",
+   "RMK",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "역대 국회의원 의원이력": {
+  "inf_id": "OD21030011944P19666",
+  "codes": [
+   "nfzegpkvaclgtscxt"
+  ],
+  "upper_fields": [
+   "HG_NM",
+   "PROFILE_SJ",
+   "MONA_CD",
+   "PROFILE_UNIT_CD",
+   "HJ_NM",
+   "FRTO_DATE",
+   "PROFILE_UNIT_NM",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "전원위원회 회의록": {
+  "inf_id": "O8WI650012155G10023",
+  "codes": [
+   "ngytonzwavydlbbha"
+  ],
+  "upper_fields": [
+   "TITLE",
+   "CLASS_NAME",
+   "DAE_NUM",
+   "CONF_DATE",
+   "SUB_NUM",
+   "SUB_NAME",
+   "CONFER_NUM",
+   "VOD_LINK_URL",
+   "CONF_LINK_URL",
+   "PDF_LINK_URL",
+   "CONF_ID",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "역대 정당별 국회의원 선거결과": {
+  "inf_id": "O7FHUO000928X018370",
+  "codes": [
+   "nedjqrnlavrvcycue"
+  ],
+  "upper_fields": [
+   "ORD_NO",
+   "PLPT_NM",
+   "NFVP_RT",
+   "PLMST_PSNCNT",
+   "PRPRR_PSNCNT",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "의안별 표결현황": {
+  "inf_id": "OND1KZ0009677M13515",
+  "codes": [
+   "ncocpgfiaoituanbr"
+  ],
+  "upper_fields": [
+   "BILL_ID",
+   "BILL_NO",
+   "BILL_NAME",
+   "CURR_COMMITTEE",
+   "CURR_COMMITTEE_ID",
+   "PROC_RESULT_CD",
+   "BILL_KIND_CD",
+   "AGE",
+   "PROC_DT",
+   "MEMBER_TCNT",
+   "VOTE_TCNT",
+   "YES_TCNT",
+   "NO_TCNT",
+   "BLANK_TCNT",
+   "LINK_URL",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "국회의원 의원이력": {
+  "inf_id": "OAJPOY0010182J19421",
+  "codes": [
+   "nexgtxtmaamffofof"
+  ],
+  "upper_fields": [
+   "HG_NM",
+   "PROFILE_SJ",
+   "MONA_CD",
+   "HJ_NM",
+   "FRTO_DATE",
+   "UNIT_CD",
+   "UNIT_NM",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "위원회 위원 명단": {
+  "inf_id": "OCAJQ4001000LI18751",
+  "codes": [
+   "nktulghcadyhmiqxi"
+  ],
+  "upper_fields": [
+   "DEPT_CD",
+   "DEPT_NM",
+   "JOB_RES_NM",
+   "HG_NM",
+   "ORIG_NM",
+   "POLY_NM",
+   "ASSEM_TEL",
+   "ASSEM_EMAIL",
+   "MONA_CD",
+   "HJ_NM",
+   "ROOM_NO",
+   "STAFF",
+   "SECRETARY",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "정당 및 교섭단체 의석수 현황": {
+  "inf_id": "OJ24FX001003FD16907",
+  "codes": [
+   "nepjpxkkabqiqpbvk"
+  ],
+  "upper_fields": [
+   "POLY_GROUP_NM",
+   "POLY_NM",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "위원회 현황 정보": {
+  "inf_id": "O2Q4ZT001004PV11014",
+  "codes": [
+   "nxrvzonlafugpqjuh"
+  ],
+  "upper_fields": [
+   "CMT_DIV_NM",
+   "HR_DEPT_CD",
+   "COMMITTEE_NAME",
+   "HG_NM",
+   "HG_NM_LIST",
+   "CMT_DIV_CD",
+   "LIMIT_CNT",
+   "CURR_CNT",
+   "POLY_CNT",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "공청회 회의록": {
+  "inf_id": "OOWY4R001216HX11518",
+  "codes": [
+   "VCONFPHCONFLIST"
+  ],
+  "upper_fields": [
+   "ERACO",
+   "CMIT_CD",
+   "CONF_ID",
+   "SESS",
+   "DGR",
+   "CONF_DT",
+   "CONF_KND",
+   "CMIT_NM",
+   "DOWN_URL",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "소위원회 회의록": {
+  "inf_id": "OOWY4R001216HX11519",
+  "codes": [
+   "VCONFSUBCCONFLIST"
+  ],
+  "upper_fields": [
+   "ERACO",
+   "CMIT_CD",
+   "CONF_ID",
+   "SESS",
+   "DGR",
+   "CONF_DT",
+   "CONF_KND",
+   "CMIT_NM",
+   "SB_CMIT_CD",
+   "SB_CMIT_NM",
+   "DOWN_URL",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "회의록별 상세정보": {
+  "inf_id": "OOWY4R001216HX11520",
+  "codes": [
+   "VCONFDETAIL"
+  ],
+  "upper_fields": [
+   "CONF_ID",
+   "ERACO",
+   "SESS",
+   "DGR",
+   "CONF_DT",
+   "CONF_KND",
+   "CMIT_NM",
+   "SB_CMIT_NM",
+   "CONF_PLC",
+   "BG_PTM",
+   "ED_PTM",
+   "CONF_PTM",
+   "HR_HRG_YN",
+   "PBHRG_YN",
+   "HRG_YN",
+   "SITG_YN",
+   "RMND_SPH_YN",
+   "RDJM_SPH_YN",
+   "FRNGUS_SPH_YN",
+   "DOWN_URL",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "의안별 회의록 목록": {
+  "inf_id": "OOWY4R001216HX11526",
+  "codes": [
+   "VCONFBILLCONFLIST"
+  ],
+  "upper_fields": [
+   "BILL_ID",
+   "BILL_NM",
+   "CONF_KND",
+   "CONF_ID",
+   "ERACO",
+   "SESS",
+   "DGR",
+   "CONF_DT",
+   "DOWN_URL",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "회의록 대별 위원회 목록": {
+  "inf_id": "OU8JBT0015343C14378",
+  "codes": [
+   "nkimylolanvseqagq"
+  ],
+  "upper_fields": [
+   "TH",
+   "CLASS_ID",
+   "CMIT_NM",
+   "CLASS_NM",
+   "CMIT_CD",
+   "SUB_CMIT_CD",
+   "SUB_CMIT_NM",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "예결산특별위원회 회의록": {
+  "inf_id": "OOWY4R001216HX11505",
+  "codes": [
+   "VCONFBUDGETCONFLIST"
+  ],
+  "upper_fields": [
+   "ERACO",
+   "CMIT_CD",
+   "CONF_ID",
+   "SESS",
+   "DGR",
+   "CONF_DT",
+   "CONF_KND",
+   "CMIT_NM",
+   "DOWN_URL",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "특별위원회 회의록": {
+  "inf_id": "OOWY4R001216HX11506",
+  "codes": [
+   "VCONFSPCCONFLIST"
+  ],
+  "upper_fields": [
+   "ERACO",
+   "CMIT_CD",
+   "CONF_ID",
+   "SESS",
+   "DGR",
+   "CONF_DT",
+   "CONF_KND",
+   "CMIT_NM",
+   "DOWN_URL",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "국정감사 회의록": {
+  "inf_id": "OOWY4R001216HX11507",
+  "codes": [
+   "VCONFAPIGCONFLIST"
+  ],
+  "upper_fields": [
+   "ERACO",
+   "CMIT_CD",
+   "CONF_ID",
+   "SESS",
+   "DGR",
+   "CONF_DT",
+   "CONF_KND",
+   "CMIT_NM",
+   "DOWN_URL",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "국정조사 회의록": {
+  "inf_id": "OOWY4R001216HX11508",
+  "codes": [
+   "VCONFPIPCONFLIST"
+  ],
+  "upper_fields": [
+   "ERACO",
+   "CMIT_CD",
+   "CONF_ID",
+   "SESS",
+   "DGR",
+   "CONF_DT",
+   "CONF_KND",
+   "CMIT_NM",
+   "DOWN_URL",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "인사청문회 회의록": {
+  "inf_id": "OOWY4R001216HX11509",
+  "codes": [
+   "VCONFCFRMCONFLIST"
+  ],
+  "upper_fields": [
+   "ERACO",
+   "CMIT_CD",
+   "CONF_ID",
+   "SESS",
+   "DGR",
+   "CONF_DT",
+   "CONF_KND",
+   "CMIT_NM",
+   "DOWN_URL",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "청문회 회의록": {
+  "inf_id": "OOWY4R001216HX11510",
+  "codes": [
+   "VCONFCHCONFLIST"
+  ],
+  "upper_fields": [
+   "ERACO",
+   "CMIT_CD",
+   "CONF_ID",
+   "SESS",
+   "DGR",
+   "CONF_DT",
+   "CONF_KND",
+   "CMIT_NM",
+   "DOWN_URL",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "연석회의 회의록": {
+  "inf_id": "OOWY4R001216HX11511",
+  "codes": [
+   "VCONFJMCONFLIST"
+  ],
+  "upper_fields": [
+   "ERACO",
+   "CMIT_CD",
+   "CONF_ID",
+   "SESS",
+   "DGR",
+   "CONF_DT",
+   "CONF_KND",
+   "CMIT_NM",
+   "DOWN_URL",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "대통령취임연설 포함 회의록": {
+  "inf_id": "OOWY4R001216HX11512",
+  "codes": [
+   "VCONFDNACONFLIST"
+  ],
+  "upper_fields": [
+   "ERACO",
+   "CMIT_CD",
+   "CONF_ID",
+   "SESS",
+   "DGR",
+   "CONF_DT",
+   "CONF_KND",
+   "CMIT_NM",
+   "DOWN_URL",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "대통령시정연설 포함 회의록": {
+  "inf_id": "OOWY4R001216HX11513",
+  "codes": [
+   "VCONFSNACONFLIST"
+  ],
+  "upper_fields": [
+   "ERACO",
+   "CMIT_CD",
+   "CONF_ID",
+   "SESS",
+   "DGR",
+   "CONF_DT",
+   "CONF_KND",
+   "CMIT_NM",
+   "DOWN_URL",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "외빈연설 포함 회의록": {
+  "inf_id": "OOWY4R001216HX11514",
+  "codes": [
+   "VCONFFDCONFLIST"
+  ],
+  "upper_fields": [
+   "ERACO",
+   "CMIT_CD",
+   "CONF_ID",
+   "SESS",
+   "DGR",
+   "CONF_DT",
+   "CONF_KND",
+   "CMIT_NM",
+   "DOWN_URL",
+   "ERROR",
+   "INFO"
+  ]
+ },
+ "회의록별 부록 정보": {
+  "inf_id": "OOWY4R001216HX11516",
+  "codes": [
+   "VCONFATTAPPENDIXLIST"
+  ],
+  "upper_fields": [
+   "CONF_ID",
+   "CONF_KND",
+   "ERACO",
+   "SESS",
+   "DGR",
+   "CONF_DT",
+   "FILE_KND",
+   "FILE_CN",
+   "DOWN_URL",
+   "CONFER_NUM",
+   "ERROR",
+   "INFO"
+  ]
+ }
+}

@@ -9,6 +9,8 @@ figures_*/
 # large raw data (re-downloadable, see docs)
 dataset/
 data/raw/
+data/api/meetings_raw/
+data/api/specs/
 # secrets
 .env
 .env.*
