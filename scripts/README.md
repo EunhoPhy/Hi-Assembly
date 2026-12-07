@@ -77,6 +77,7 @@ python scripts/p1_collect/fetch_party_events.py --refresh  # 위키백과 최신
 ```powershell
 python scripts/p2_prep/build_userdict.py        # data/tokenizer_userdict.txt (기관·직위명 NNP 사전) 다시 만들기
 python scripts/p2_prep/compare_tokenizers.py    # 후보 5개 비교 → results/tokenizers.json (약 3분)
+python scripts/p2_prep/gate_counts.py           # 장 반전 설계 관문: 후보 단어 × 임시 진영 × 교체 전후 화자·용례 수 → results/gate_counts.json (약 3분)
 ```
 Kiwi(`kiwipiepy`)와 비교용 `soynlp`가 필요합니다(`pip install kiwipiepy==0.25.1 soynlp`). 결과와 선택 근거는
 `docs/TOKENIZER.md`에 있습니다. 둘 다 `data/speeches.jsonl.gz`를 읽으므로 크롤링이 끝나면 다시 돌립니다.
