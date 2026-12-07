@@ -12,12 +12,15 @@
 |---|---|---|---|
 | `scripts/p0_feasibility/` | 국회 | Phase 0: 회의록 표본 60개로 규모·정당 조인 가능성 확인 | [scripts/README.md](scripts/README.md) |
 | `scripts/p1_collect/` | 국회 | Phase 1: 회의 목록(Open API) → 회의록 크롤링 → 발언 단위 파싱 | [scripts/README.md](scripts/README.md) |
+| `scripts/p2_prep/` | 국회 | Phase 2 준비: 토크나이저 비교, 기관명 사용자 사전 생성 | [scripts/README.md](scripts/README.md) |
 | `data/` | 국회 | 회의 목록, API 카탈로그, 발언 표본(테스트 데이터) | [data/README.md](data/README.md) |
 | `docs/DATA_SOURCES.md` | 국회 | 데이터 출처 조사 결과, 이용 조건, 규모 추정 | |
 | `docs/api_specs/` | 국회 | 열린국회정보 Open API 명세서(xls) | |
 | `docs/MASKING.md` | 국회 | 정당명·여야 표현 마스킹 규칙과 판단 근거 | |
+| `docs/TOKENIZER.md` | 국회 | 토크나이저 비교 결과와 선택 근거, 사전 등록에서 정할 개념군 | |
+| `results/` | 국회 | 실험 결과 JSON(`tokenizers.json` 등) | [results/README.md](results/README.md) |
 | `src/core/` | 공용 | PPMI → SVD 임베딩, 시기 정렬, 비교 모델(B0–B3), 합성 주입 검증(`synthetic.py`) | [src/core/README.md](src/core/README.md) |
-| `src/assembly/` | 국회 | 정당명 마스킹(`masking.py`), 위원회 계보(`committees.py`), 발언자→의원→날짜별 정당(`parties.py`) | 각 파일 머리 주석 |
+| `src/assembly/` | 국회 | 정당명 마스킹(`masking.py`), 위원회 계보(`committees.py`), 발언자→의원→날짜별 정당(`parties.py`), 토크나이저(`tokenizer.py`) | 각 파일 머리 주석 |
 | `tests/` | 국회 | 단위 테스트(`python -m pytest tests -q`) | |
 | `report/sections/` | 국회 | 보고서 원고 절(마크다운). docx 생성기가 가져다 씀 | |
 | `archive/sillok_v0/` | 실록(보관) | 실록 v0 코드·결과·보고서 | [archive/README.md](archive/README.md) |
@@ -37,6 +40,8 @@
 - [x] 보고서 절 "LLM을 택하지 않은 이유" (`report/sections/why_not_llm.md`)
 - [x] 의원별 당적 변경표 `data/member_party_events.csv` (459건, 한국어 위키백과 의석 변동 표에서 파싱)
 - [x] 발언자 → 의원 → 날짜별 정당 조인 (`src/assembly/parties.py`; 의원 발언 99.99% 연결, 위키 의석수와 194일 중 183일 일치)
+- [x] 토크나이저 선택: Kiwi 내용어 + 접두사 결합 + 기관명 사용자 사전 (`src/assembly/tokenizer.py`, 근거 `docs/TOKENIZER.md`)
+- [ ] 사전 등록: 개념어 목록·개념군(불공정→공정?), 경계 정당의 진영, 사건 날짜 (**팀 결정**)
 - [ ] 진영×시기 임베딩 → 비교 모델 대비 검증 → 보고서 생성기
 
 ## 설치

@@ -71,3 +71,12 @@ python scripts/p1_collect/fetch_party_events.py --refresh  # 위키백과 최신
 `src/assembly/parties.py`의 `SpeakerJoin`(발언자 → 의원 코드)과 `PartyResolver.party_on(코드, 대수, 날짜)`(그날 정당).
 크롤링 1,287회의(2026-12-07)에서 의원 직위 발언 505,217건 중 99.99%가 연결됨. **분석에는 의원 직위 발언(`is_member_speech`)만
 씁니다.** 의원을 겸한 장관의 장관 자격 발언은 정부 발언이므로 제외됩니다.
+
+## `p2_prep/` — Phase 2 준비: 토크나이저
+
+```powershell
+python scripts/p2_prep/build_userdict.py        # data/tokenizer_userdict.txt (기관·직위명 NNP 사전) 다시 만들기
+python scripts/p2_prep/compare_tokenizers.py    # 후보 5개 비교 → results/tokenizers.json (약 3분)
+```
+Kiwi(`kiwipiepy`)와 비교용 `soynlp`가 필요합니다(`pip install kiwipiepy==0.25.1 soynlp`). 결과와 선택 근거는
+`docs/TOKENIZER.md`에 있습니다. 둘 다 `data/speeches.jsonl.gz`를 읽으므로 크롤링이 끝나면 다시 돌립니다.

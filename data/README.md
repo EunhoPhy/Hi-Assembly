@@ -17,6 +17,7 @@
 | `member_elected_party.csv` | 의원별 **당선 시 정당** 642명 (위키백과 「제20/21대 국회의원 목록」). API의 `PLPT_NM`은 나중 정당일 때가 있어 이 표를 출발점으로 씀 | `fetch_party_events.py` |
 | `member_party_events_fixes.csv` | 위키 변동표의 손 정정(현재 1건: 민형배 복당 2022-04-26 → 2023-04-26). 행마다 사유·출처 | 수작업 |
 | `member_party_events.csv` | 20·21대 의원 당적 변동 459건(개인 탈당·입당·제명 342, 의석 획득 42, 의석 상실 55, 정당 단위 합당·개명 20). 날짜·이름·위키 문서명(동명이인 구분)·이전→이후 정당·사유 | `fetch_party_events.py` (출처: 한국어 위키백과, CC BY-SA 4.0, 판 번호 `source_rev`) |
+| `tokenizer_userdict.txt` | 토크나이저가 한 토큰으로 묶는 기관·직위명 278개(`보건복지부`, `공정거래위원회`, `서울시장` …). 없으면 Kiwi가 `보건/복지/부`로 쪼개 개념어 빈도에 섞임 | `scripts/p2_prep/build_userdict.py` (발언자 직위에서 20회 이상 + 광역시장) |
 | `api/wiki_raw/` | 위 표의 원본 위키 문서(판 고정 캐시) | `fetch_party_events.py` |
 
 ## 저장소에 없는 것 (각자 생성하거나 따로 공유)
