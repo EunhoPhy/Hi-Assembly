@@ -1,7 +1,7 @@
 {
  "n_sample": 20000,
- "n_member_speeches_in_file": 505217,
- "member_chars_in_file": 64003480,
+ "n_member_speeches_in_file": 2685892,
+ "member_chars_in_file": 350300251,
  "concepts": [
   "국민",
   "복지",
@@ -22,823 +22,823 @@
  ],
  "results": {
   "A eojeol": {
-   "chars_per_s": 7179028,
-   "tokens": 621860,
-   "types": 107467,
-   "types_ge20": 3500,
+   "chars_per_s": 7135000,
+   "tokens": 622229,
+   "types": 110469,
+   "types_ge20": 3514,
    "deterministic": true,
    "mask_preserved": 1.0,
    "concept": {
     "국민": {
-     "string": 1792,
-     "token": 166,
-     "recall": 0.093,
-     "string_free": 1709,
-     "recall_free": 0.097,
-     "spread": 224,
+     "string": 1593,
+     "token": 162,
+     "recall": 0.102,
+     "string_free": 1562,
+     "recall_free": 0.104,
+     "spread": 206,
      "top_types": [
       "국민들이",
       "국민의",
       "국민",
       "국민들의",
       "국민이",
-      "국민들은"
+      "국민들"
      ]
     },
     "복지": {
-     "string": 424,
-     "token": 46,
-     "recall": 0.108,
-     "string_free": 342,
-     "recall_free": 0.135,
-     "spread": 201,
+     "string": 370,
+     "token": 32,
+     "recall": 0.086,
+     "string_free": 284,
+     "recall_free": 0.113,
+     "spread": 174,
      "top_types": [
       "복지",
-      "복지부가",
       "보건복지부",
+      "복지부가",
       "복지부",
-      "보건복지부가",
-      "보건복지"
+      "복지부에서",
+      "보건복지부가"
      ]
     },
     "시장": {
-     "string": 363,
-     "token": 44,
-     "recall": 0.121,
-     "string_free": 349,
-     "recall_free": 0.126,
-     "spread": 174,
+     "string": 402,
+     "token": 32,
+     "recall": 0.08,
+     "string_free": 380,
+     "recall_free": 0.084,
+     "spread": 175,
      "top_types": [
       "시장",
-      "시장에",
-      "시장을",
-      "시장에서",
+      "시장님",
       "시장이",
-      "시장의"
+      "시장의",
+      "시장에",
+      "시장에서"
      ]
     },
     "규제": {
-     "string": 241,
-     "token": 30,
-     "recall": 0.124,
-     "string_free": 241,
-     "recall_free": 0.124,
-     "spread": 103,
+     "string": 197,
+     "token": 44,
+     "recall": 0.223,
+     "string_free": 197,
+     "recall_free": 0.223,
+     "spread": 79,
      "top_types": [
-      "규제를",
       "규제",
+      "규제를",
       "규제가",
-      "규제의",
-      "규제프리존",
-      "규제할"
+      "규제에",
+      "규제하고",
+      "규제하는"
      ]
     },
     "안보": {
-     "string": 179,
-     "token": 33,
-     "recall": 0.184,
-     "string_free": 170,
-     "recall_free": 0.194,
-     "spread": 89,
+     "string": 143,
+     "token": 22,
+     "recall": 0.154,
+     "string_free": 124,
+     "recall_free": 0.177,
+     "spread": 68,
      "top_types": [
       "안보",
+      "안보에",
       "안보를",
       "안보리",
-      "안보가",
-      "안보의",
+      "현안보고를",
       "국가안보실"
      ]
     },
     "혁신": {
-     "string": 123,
+     "string": 171,
      "token": 9,
-     "recall": 0.073,
-     "string_free": 88,
-     "recall_free": 0.102,
-     "spread": 72,
+     "recall": 0.053,
+     "string_free": 151,
+     "recall_free": 0.06,
+     "spread": 106,
      "top_types": [
-      "인사혁신처",
-      "혁신",
-      "혁신이",
       "혁신을",
-      "혁신적인",
-      "인사혁신처가"
+      "혁신성장",
+      "혁신",
+      "혁신학교",
+      "인사혁신처",
+      "혁신과"
      ]
     },
     "공정": {
-     "string": 311,
-     "token": 6,
-     "recall": 0.019,
-     "string_free": 288,
-     "recall_free": 0.021,
-     "spread": 103,
+     "string": 298,
+     "token": 5,
+     "recall": 0.017,
+     "string_free": 277,
+     "recall_free": 0.018,
+     "spread": 118,
      "top_types": [
+      "공정하게",
       "공정한",
       "공정위",
-      "공정하게",
+      "공정위에서",
       "공정위가",
-      "공정성을",
-      "공정하고"
+      "공정성을"
      ]
     },
     "평화": {
-     "string": 59,
-     "token": 8,
-     "recall": 0.136,
-     "string_free": 53,
-     "recall_free": 0.151,
-     "spread": 36,
+     "string": 86,
+     "token": 16,
+     "recall": 0.186,
+     "string_free": 81,
+     "recall_free": 0.198,
+     "spread": 43,
      "top_types": [
       "평화",
+      "평화와",
+      "평화적",
       "평화의",
-      "평화를",
       "평화적으로",
-      "평화적인",
-      "평화적"
+      "평화체제"
      ]
     },
     "자유": {
-     "string": 126,
-     "token": 6,
-     "recall": 0.048,
-     "string_free": 126,
-     "recall_free": 0.048,
-     "spread": 57,
+     "string": 106,
+     "token": 7,
+     "recall": 0.066,
+     "string_free": 106,
+     "recall_free": 0.066,
+     "spread": 54,
      "top_types": [
       "자유를",
       "자유롭게",
-      "자유로운",
-      "자유와",
       "자유",
-      "자유민주적"
+      "자유와",
+      "자유로운",
+      "자유로울"
      ]
     },
     "성장": {
-     "string": 155,
-     "token": 10,
+     "string": 247,
+     "token": 16,
      "recall": 0.065,
-     "string_free": 155,
+     "string_free": 247,
      "recall_free": 0.065,
-     "spread": 79,
+     "spread": 109,
      "top_types": [
-      "성장을",
       "성장",
-      "성장률",
-      "성장이",
-      "경제성장률",
-      "성장의"
+      "성장을",
+      "소득주도성장",
+      "혁신성장",
+      "성장의",
+      "경제성장률"
      ]
     },
     "민주": {
-     "string": 139,
-     "token": 1,
-     "recall": 0.007,
-     "string_free": 133,
-     "recall_free": 0.008,
-     "spread": 82,
+     "string": 157,
+     "token": 0,
+     "recall": 0.0,
+     "string_free": 152,
+     "recall_free": 0.0,
+     "spread": 85,
      "top_types": [
       "민주주의",
+      "민주화",
       "민주적",
-      "자유민주적",
-      "민주주의의",
-      "서민주거",
-      "광주민주화운동"
+      "민주노총",
+      "민주주의를",
+      "민주주의의"
      ]
     },
     "개혁": {
-     "string": 248,
-     "token": 20,
-     "recall": 0.081,
-     "string_free": 248,
-     "recall_free": 0.081,
-     "spread": 115,
+     "string": 152,
+     "token": 15,
+     "recall": 0.099,
+     "string_free": 152,
+     "recall_free": 0.099,
+     "spread": 81,
      "top_types": [
-      "개혁을",
       "개혁",
+      "개혁을",
       "개혁의",
-      "개혁이",
-      "개혁에",
-      "국방개혁"
+      "국방개혁",
+      "검찰개혁에",
+      "개혁에"
      ]
     },
     "민생": {
      "string": 40,
-     "token": 11,
-     "recall": 0.275,
+     "token": 12,
+     "recall": 0.3,
      "string_free": 40,
-     "recall_free": 0.275,
-     "spread": 18,
+     "recall_free": 0.3,
+     "spread": 19,
      "top_types": [
       "민생",
-      "민생에",
-      "민생이",
-      "민생과",
       "민생을",
-      "민생경제"
+      "민생과",
+      "민생법안이",
+      "국민생활체육하고",
+      "민생이"
      ]
     },
     "평등": {
-     "string": 53,
-     "token": 0,
-     "recall": 0.0,
-     "string_free": 53,
-     "recall_free": 0.0,
-     "spread": 36,
+     "string": 71,
+     "token": 3,
+     "recall": 0.042,
+     "string_free": 70,
+     "recall_free": 0.043,
+     "spread": 37,
      "top_types": [
-      "성평등",
       "불평등",
-      "양성평등",
-      "불평등이",
+      "성평등",
+      "불평등을",
       "불평등한",
-      "평등권"
+      "양성평등",
+      "평등"
      ]
     },
     "법치": {
-     "string": 15,
-     "token": 1,
-     "recall": 0.067,
-     "string_free": 15,
-     "recall_free": 0.067,
-     "spread": 12,
+     "string": 12,
+     "token": 2,
+     "recall": 0.167,
+     "string_free": 12,
+     "recall_free": 0.167,
+     "spread": 8,
      "top_types": [
-      "법치주의가",
-      "법치주의에",
-      "법치주의적인",
-      "법치",
       "법치주의",
-      "법치주의를"
+      "법치주의를",
+      "법치",
+      "반법치주의적",
+      "법치주의라는",
+      "법치국가가"
      ]
     },
     "분배": {
-     "string": 19,
-     "token": 0,
-     "recall": 0.0,
-     "string_free": 19,
-     "recall_free": 0.0,
-     "spread": 16,
+     "string": 22,
+     "token": 2,
+     "recall": 0.091,
+     "string_free": 22,
+     "recall_free": 0.091,
+     "spread": 14,
      "top_types": [
-      "분배를",
+      "분배가",
+      "분배",
+      "소득분배",
       "소득재분배",
-      "재분배",
-      "분배하는",
-      "분배구조를",
-      "분배에는"
+      "분배의",
+      "분배되어"
      ]
     }
    },
    "prefix_probe": {
     "비정규직": [
-     73,
-     38
+     47,
+     25
     ],
     "반부패": [
-     2,
+     9,
      1
     ],
     "탈원전": [
-     30,
-     16
+     43,
+     24
     ],
     "비핵화": [
-     16,
-     7
+     48,
+     17
     ],
     "무상급식": [
-     6,
+     1,
      1
     ]
    }
   },
   "B eojeol-josa": {
-   "chars_per_s": 2531815,
-   "tokens": 621860,
-   "types": 68920,
-   "types_ge20": 3341,
+   "chars_per_s": 3114406,
+   "tokens": 622229,
+   "types": 71075,
+   "types_ge20": 3352,
    "deterministic": true,
    "mask_preserved": 1.0,
    "concept": {
     "국민": {
-     "string": 1792,
-     "token": 665,
-     "recall": 0.371,
-     "string_free": 1709,
-     "recall_free": 0.389,
-     "spread": 119,
+     "string": 1593,
+     "token": 613,
+     "recall": 0.385,
+     "string_free": 1562,
+     "recall_free": 0.392,
+     "spread": 115,
      "top_types": [
       "국민들",
       "국민",
       "국민적",
-      "국민안전처",
       "국민연금",
-      "국민들께서"
+      "국민들께서",
+      "대국민"
      ]
     },
     "복지": {
-     "string": 424,
-     "token": 68,
-     "recall": 0.16,
-     "string_free": 342,
-     "recall_free": 0.199,
-     "spread": 113,
+     "string": 370,
+     "token": 54,
+     "recall": 0.146,
+     "string_free": 284,
+     "recall_free": 0.19,
+     "spread": 104,
      "top_types": [
-      "복지",
       "복지부",
       "보건복지부",
+      "복지",
       "보건복지위원회",
-      "보건복지",
-      "복지부장관"
+      "사회복지사",
+      "복지정책"
      ]
     },
     "시장": {
-     "string": 363,
-     "token": 160,
-     "recall": 0.441,
-     "string_free": 349,
-     "recall_free": 0.458,
-     "spread": 110,
+     "string": 402,
+     "token": 143,
+     "recall": 0.356,
+     "string_free": 380,
+     "recall_free": 0.376,
+     "spread": 108,
      "top_types": [
       "시장",
-      "전통시장",
-      "노동시장",
-      "서울시장",
       "시장님",
-      "시장경제"
+      "금융시장",
+      "시장님께서",
+      "시장경제",
+      "전통시장"
      ]
     },
     "규제": {
-     "string": 241,
-     "token": 115,
-     "recall": 0.477,
-     "string_free": 241,
-     "recall_free": 0.477,
-     "spread": 66,
+     "string": 197,
+     "token": 114,
+     "recall": 0.579,
+     "string_free": 197,
+     "recall_free": 0.579,
+     "spread": 49,
      "top_types": [
       "규제",
-      "규제프리존",
-      "규제프리존법",
-      "수입규제",
-      "규제할",
+      "규제하",
+      "자율규제",
+      "수출규제",
+      "규제지역",
       "규제완화"
      ]
     },
     "안보": {
-     "string": 179,
-     "token": 74,
-     "recall": 0.413,
-     "string_free": 170,
-     "recall_free": 0.435,
-     "spread": 50,
+     "string": 143,
+     "token": 48,
+     "recall": 0.336,
+     "string_free": 124,
+     "recall_free": 0.387,
+     "spread": 36,
      "top_types": [
       "안보",
-      "안보리",
-      "국가안보",
-      "안보실",
       "국가안보실",
-      "현안보고"
+      "국가안보",
+      "안보리",
+      "현안보고",
+      "국가안보실장"
      ]
     },
     "혁신": {
-     "string": 123,
-     "token": 25,
-     "recall": 0.203,
-     "string_free": 88,
-     "recall_free": 0.284,
-     "spread": 43,
+     "string": 171,
+     "token": 33,
+     "recall": 0.193,
+     "string_free": 151,
+     "recall_free": 0.219,
+     "spread": 65,
      "top_types": [
       "혁신",
+      "혁신성장",
       "인사혁신처",
-      "창조경제혁신센터",
+      "혁신학교",
       "혁신도시",
-      "혁신적인",
       "혁신안"
      ]
     },
     "공정": {
-     "string": 311,
-     "token": 13,
-     "recall": 0.042,
-     "string_free": 288,
-     "recall_free": 0.045,
-     "spread": 46,
+     "string": 298,
+     "token": 23,
+     "recall": 0.077,
+     "string_free": 277,
+     "recall_free": 0.083,
+     "spread": 63,
      "top_types": [
       "공정위",
       "공정성",
-      "공정한",
-      "공정거래위원회",
       "공정하게",
-      "공정"
+      "공정한",
+      "공정",
+      "공정거래위원회"
      ]
     },
     "평화": {
-     "string": 59,
-     "token": 23,
-     "recall": 0.39,
-     "string_free": 53,
-     "recall_free": 0.434,
-     "spread": 21,
+     "string": 86,
+     "token": 40,
+     "recall": 0.465,
+     "string_free": 81,
+     "recall_free": 0.494,
+     "spread": 30,
      "top_types": [
       "평화",
       "평화적",
+      "평화체제",
       "민주평화통일자문회의사무처",
-      "평화적인",
-      "평화통일",
-      "평화롭게"
+      "평화협정",
+      "민주평화통일자문회"
      ]
     },
     "자유": {
-     "string": 126,
-     "token": 52,
-     "recall": 0.413,
-     "string_free": 126,
-     "recall_free": 0.413,
-     "spread": 43,
+     "string": 106,
+     "token": 40,
+     "recall": 0.377,
+     "string_free": 106,
+     "recall_free": 0.377,
+     "spread": 37,
      "top_types": [
       "자유",
       "자유롭게",
       "자유로운",
-      "자유민주적",
-      "전사자유해",
-      "자유민주주의"
+      "자유로울",
+      "자유민주주의",
+      "자유시장경제"
      ]
     },
     "성장": {
-     "string": 155,
-     "token": 45,
-     "recall": 0.29,
-     "string_free": 155,
-     "recall_free": 0.29,
-     "spread": 46,
+     "string": 247,
+     "token": 54,
+     "recall": 0.219,
+     "string_free": 247,
+     "recall_free": 0.219,
+     "spread": 59,
      "top_types": [
       "성장",
-      "저성장",
-      "경제성장",
+      "소득주도성장",
+      "혁신성장",
       "성장률",
       "경제성장률",
-      "녹색성장"
+      "잠재성장률"
      ]
     },
     "민주": {
-     "string": 139,
+     "string": 157,
      "token": 1,
-     "recall": 0.007,
-     "string_free": 133,
-     "recall_free": 0.008,
-     "spread": 53,
+     "recall": 0.006,
+     "string_free": 152,
+     "recall_free": 0.007,
+     "spread": 52,
      "top_types": [
-      "민주적",
       "민주주의",
-      "민주주",
       "민주화",
-      "경제민주화",
-      "광주민주화운동"
+      "민주주",
+      "민주화운동",
+      "민주적",
+      "민주노총"
      ]
     },
     "개혁": {
-     "string": 248,
-     "token": 107,
-     "recall": 0.431,
-     "string_free": 248,
-     "recall_free": 0.431,
-     "spread": 62,
+     "string": 152,
+     "token": 59,
+     "recall": 0.388,
+     "string_free": 152,
+     "recall_free": 0.388,
+     "spread": 46,
      "top_types": [
       "개혁",
+      "검찰개혁",
       "국방개혁",
-      "경찰개혁위원회",
-      "노동개혁",
-      "정치개혁특위",
-      "규제개혁위원회"
+      "정치개혁",
+      "경찰개혁소위",
+      "개혁안"
      ]
     },
     "민생": {
      "string": 40,
-     "token": 27,
-     "recall": 0.675,
+     "token": 24,
+     "recall": 0.6,
      "string_free": 40,
-     "recall_free": 0.675,
-     "spread": 7,
+     "recall_free": 0.6,
+     "spread": 13,
      "top_types": [
       "민생",
-      "민생경제",
-      "국민생활",
-      "민생안정",
-      "민생대책위",
-      "민생법안"
+      "민생법안",
+      "국민생활체육하",
+      "민생위원회",
+      "주민생활",
+      "민생안정"
      ]
     },
     "평등": {
-     "string": 53,
-     "token": 1,
-     "recall": 0.019,
-     "string_free": 53,
-     "recall_free": 0.019,
-     "spread": 23,
+     "string": 71,
+     "token": 7,
+     "recall": 0.099,
+     "string_free": 70,
+     "recall_free": 0.1,
+     "spread": 20,
      "top_types": [
       "불평등",
       "성평등",
+      "평등",
       "양성평등",
-      "성평등위원회",
-      "불평등한",
-      "평등권"
+      "소득불평등",
+      "불평등한"
      ]
     },
     "법치": {
-     "string": 15,
-     "token": 3,
-     "recall": 0.2,
-     "string_free": 15,
-     "recall_free": 0.2,
+     "string": 12,
+     "token": 2,
+     "recall": 0.167,
+     "string_free": 12,
+     "recall_free": 0.167,
      "spread": 6,
      "top_types": [
       "법치주의",
-      "법치",
-      "법치주의적인",
       "법치주",
+      "법치",
+      "반법치주의적",
       "법치국가",
-      "법치행정"
+      "법치행정들"
      ]
     },
     "분배": {
-     "string": 19,
-     "token": 4,
-     "recall": 0.211,
-     "string_free": 19,
-     "recall_free": 0.211,
+     "string": 22,
+     "token": 11,
+     "recall": 0.5,
+     "string_free": 22,
+     "recall_free": 0.5,
      "spread": 9,
      "top_types": [
       "분배",
-      "소득재분배",
-      "재분배",
       "소득분배",
-      "분배하",
-      "분배구조"
+      "소득재분배",
+      "분배되어",
+      "분배복지",
+      "재분배"
      ]
     }
    },
    "prefix_probe": {
     "비정규직": [
-     73,
-     69
+     47,
+     42
     ],
     "반부패": [
-     2,
+     9,
      1
     ],
     "탈원전": [
-     30,
-     29
+     43,
+     40
     ],
     "비핵화": [
-     16,
-     16
+     48,
+     47
     ],
     "무상급식": [
-     6,
-     3
+     1,
+     1
     ]
    }
   },
   "C kiwi-content": {
-   "chars_per_s": 60367,
-   "tokens": 515532,
-   "types": 18968,
-   "types_ge20": 2854,
+   "chars_per_s": 62682,
+   "tokens": 517746,
+   "types": 19849,
+   "types_ge20": 2848,
    "deterministic": true,
    "mask_preserved": 1.0,
    "concept": {
     "국민": {
-     "string": 1792,
-     "token": 1633,
-     "recall": 0.911,
-     "string_free": 1709,
-     "recall_free": 0.956,
-     "spread": 25,
+     "string": 1593,
+     "token": 1487,
+     "recall": 0.933,
+     "string_free": 1562,
+     "recall_free": 0.952,
+     "spread": 20,
      "top_types": [
       "국민",
-      "국민안전처",
       "국민연금",
       "대국민",
-      "국민권익위원회",
-      "국민연금공단"
+      "국민안전처",
+      "국민은행",
+      "국민권익위원회"
      ]
     },
     "복지": {
-     "string": 424,
-     "token": 224,
-     "recall": 0.528,
-     "string_free": 342,
-     "recall_free": 0.655,
-     "spread": 17,
+     "string": 370,
+     "token": 168,
+     "recall": 0.454,
+     "string_free": 284,
+     "recall_free": 0.592,
+     "spread": 24,
      "top_types": [
       "복지",
       "복지부",
       "보건복지부",
+      "복지사",
       "복지위",
-      "복지관",
-      "근로복지공단"
+      "한국보건복지인력개발원"
      ]
     },
     "시장": {
-     "string": 363,
-     "token": 333,
-     "recall": 0.917,
-     "string_free": 349,
-     "recall_free": 0.954,
-     "spread": 22,
+     "string": 402,
+     "token": 354,
+     "recall": 0.881,
+     "string_free": 380,
+     "recall_free": 0.932,
+     "spread": 23,
      "top_types": [
       "시장",
       "서울시장",
       "부시장",
-      "부산시장",
-      "서울특별시장",
-      "소상공인시장진흥공단"
+      "서문시장",
+      "울산시장",
+      "부산시장"
      ]
     },
     "규제": {
-     "string": 241,
-     "token": 220,
-     "recall": 0.913,
-     "string_free": 241,
-     "recall_free": 0.913,
-     "spread": 8,
+     "string": 197,
+     "token": 191,
+     "recall": 0.97,
+     "string_free": 197,
+     "recall_free": 0.97,
+     "spread": 4,
      "top_types": [
       "규제",
       "규제프리존",
-      "규제프리존법",
-      "실규제",
-      "규제정보포털",
-      "독립규제위원회"
+      "규제자유특구",
+      "규제법"
      ]
     },
     "안보": {
-     "string": 179,
-     "token": 121,
-     "recall": 0.676,
-     "string_free": 170,
-     "recall_free": 0.712,
+     "string": 143,
+     "token": 81,
+     "recall": 0.566,
+     "string_free": 124,
+     "recall_free": 0.653,
      "spread": 6,
      "top_types": [
       "안보",
-      "안보리",
       "국가안보실",
-      "안보실",
+      "안보리",
       "안보실장",
-      "안보관"
+      "안보실",
+      "아세안지역안보포럼"
      ]
     },
     "혁신": {
-     "string": 123,
-     "token": 79,
-     "recall": 0.642,
-     "string_free": 88,
-     "recall_free": 0.898,
-     "spread": 5,
+     "string": 171,
+     "token": 139,
+     "recall": 0.813,
+     "string_free": 151,
+     "recall_free": 0.921,
+     "spread": 10,
      "top_types": [
       "혁신",
       "인사혁신처",
       "혁신안",
       "혁신도시",
-      "혁신처"
+      "일터혁신사업",
+      "교육혁신위원회"
      ]
     },
     "공정": {
-     "string": 311,
-     "token": 188,
-     "recall": 0.605,
-     "string_free": 288,
-     "recall_free": 0.653,
-     "spread": 9,
+     "string": 298,
+     "token": 197,
+     "recall": 0.661,
+     "string_free": 277,
+     "recall_free": 0.711,
+     "spread": 7,
      "top_types": [
       "공정",
       "공정위",
-      "공정거래위원회",
       "불공정",
-      "동북공정",
-      "공정위원장"
+      "공정거래위원회",
+      "공정위원장",
+      "한국공정거래조정원"
      ]
     },
     "평화": {
-     "string": 59,
-     "token": 50,
-     "recall": 0.847,
-     "string_free": 53,
-     "recall_free": 0.943,
-     "spread": 6,
+     "string": 86,
+     "token": 76,
+     "recall": 0.884,
+     "string_free": 81,
+     "recall_free": 0.938,
+     "spread": 7,
      "top_types": [
       "평화",
-      "민주평화통일자문회의사무처",
       "민주평화통일자문회의",
-      "평화통일",
-      "평화나비",
-      "평화유지군"
+      "민주평화통일자문회의사무처",
+      "반평화",
+      "평화산업",
+      "아태평화교류협회"
      ]
     },
     "자유": {
-     "string": 126,
-     "token": 111,
-     "recall": 0.881,
-     "string_free": 126,
-     "recall_free": 0.881,
-     "spread": 7,
+     "string": 106,
+     "token": 89,
+     "recall": 0.84,
+     "string_free": 106,
+     "recall_free": 0.84,
+     "spread": 11,
      "top_types": [
       "자유",
-      "자유인",
-      "월드피스자유연합",
-      "신자유주의",
-      "자유장",
-      "자유선임제"
+      "경자유전",
+      "자유자재",
+      "규제자유특구",
+      "자유심증주의",
+      "자유분방"
      ]
     },
     "성장": {
-     "string": 155,
-     "token": 125,
-     "recall": 0.806,
-     "string_free": 155,
-     "recall_free": 0.806,
-     "spread": 6,
+     "string": 247,
+     "token": 232,
+     "recall": 0.939,
+     "string_free": 247,
+     "recall_free": 0.939,
+     "spread": 7,
      "top_types": [
       "성장",
-      "저성장",
       "신성장",
-      "성장세",
-      "동반성장위원회",
-      "한성장학재단"
+      "저성장",
+      "고성장",
+      "성장현",
+      "농성장"
      ]
     },
     "민주": {
-     "string": 139,
-     "token": 67,
-     "recall": 0.482,
-     "string_free": 133,
-     "recall_free": 0.504,
+     "string": 157,
+     "token": 71,
+     "recall": 0.452,
+     "string_free": 152,
+     "recall_free": 0.467,
      "spread": 10,
      "top_types": [
       "민주",
       "민주주의",
-      "민주평화통일자문회의사무처",
-      "반민주",
       "민주노총",
+      "민주화운동기념사업회",
+      "반민주",
       "민주평화통일자문회의"
      ]
     },
     "개혁": {
-     "string": 248,
-     "token": 244,
-     "recall": 0.984,
-     "string_free": 248,
-     "recall_free": 0.984,
-     "spread": 3,
+     "string": 152,
+     "token": 151,
+     "recall": 0.993,
+     "string_free": 152,
+     "recall_free": 0.993,
+     "spread": 2,
      "top_types": [
       "개혁",
-      "개혁안",
-      "개혁법"
+      "반개혁"
      ]
     },
     "민생": {
      "string": 40,
-     "token": 36,
-     "recall": 0.9,
+     "token": 35,
+     "recall": 0.875,
      "string_free": 40,
-     "recall_free": 0.9,
-     "spread": 1,
+     "recall_free": 0.875,
+     "spread": 2,
      "top_types": [
-      "민생"
+      "민생",
+      "국민생각"
      ]
     },
     "평등": {
-     "string": 53,
-     "token": 18,
-     "recall": 0.34,
-     "string_free": 53,
-     "recall_free": 0.34,
+     "string": 71,
+     "token": 24,
+     "recall": 0.338,
+     "string_free": 70,
+     "recall_free": 0.343,
      "spread": 6,
      "top_types": [
       "불평등",
       "평등",
       "양성평등",
       "성평등",
-      "평등권",
-      "평등법"
+      "조세평등주의",
+      "한국양성평등교육진흥원"
      ]
     },
     "법치": {
-     "string": 15,
-     "token": 4,
-     "recall": 0.267,
-     "string_free": 15,
-     "recall_free": 0.267,
-     "spread": 3,
+     "string": 12,
+     "token": 3,
+     "recall": 0.25,
+     "string_free": 12,
+     "recall_free": 0.25,
+     "spread": 4,
      "top_types": [
       "법치주의",
       "법치",
-      "반법치주의"
+      "반법치주의",
+      "법치행정"
      ]
     },
     "분배": {
-     "string": 19,
-     "token": 10,
-     "recall": 0.526,
-     "string_free": 19,
-     "recall_free": 0.526,
+     "string": 22,
+     "token": 18,
+     "recall": 0.818,
+     "string_free": 22,
+     "recall_free": 0.818,
      "spread": 2,
      "top_types": [
       "분배",
@@ -848,261 +848,259 @@
    },
    "prefix_probe": {
     "비정규직": [
-     73,
-     71
+     47,
+     44
     ],
     "반부패": [
-     2,
-     2
+     9,
+     9
     ],
     "탈원전": [
-     30,
-     30
+     43,
+     43
     ],
     "비핵화": [
-     16,
-     1
+     48,
+     2
     ],
     "무상급식": [
-     6,
-     1
+     1,
+     0
     ]
    }
   },
   "D kiwi-all": {
-   "chars_per_s": 60140,
-   "tokens": 1278380,
-   "types": 19933,
-   "types_ge20": 3228,
+   "chars_per_s": 62246,
+   "tokens": 1279916,
+   "types": 20898,
+   "types_ge20": 3214,
    "deterministic": true,
    "mask_preserved": 1.0,
    "concept": {
     "국민": {
-     "string": 1792,
-     "token": 1704,
-     "recall": 0.951,
-     "string_free": 1709,
-     "recall_free": 0.997,
-     "spread": 21,
+     "string": 1593,
+     "token": 1512,
+     "recall": 0.949,
+     "string_free": 1562,
+     "recall_free": 0.968,
+     "spread": 16,
      "top_types": [
       "국민",
       "국민연금",
       "대국민",
+      "국민은행",
       "국민연금공단",
-      "자국민",
-      "재외국민"
+      "국민대"
      ]
     },
     "복지": {
-     "string": 424,
-     "token": 260,
-     "recall": 0.613,
-     "string_free": 342,
-     "recall_free": 0.76,
-     "spread": 14,
+     "string": 370,
+     "token": 200,
+     "recall": 0.541,
+     "string_free": 284,
+     "recall_free": 0.704,
+     "spread": 20,
      "top_types": [
       "복지",
       "복지부",
-      "복지위",
-      "복지관",
       "복지사",
-      "근로복지공단"
+      "복지위",
+      "복지비",
+      "복지관"
      ]
     },
     "시장": {
-     "string": 363,
-     "token": 339,
-     "recall": 0.934,
-     "string_free": 349,
-     "recall_free": 0.971,
-     "spread": 19,
+     "string": 402,
+     "token": 367,
+     "recall": 0.913,
+     "string_free": 380,
+     "recall_free": 0.966,
+     "spread": 18,
      "top_types": [
       "시장",
-      "서울시장",
       "부시장",
-      "서울특별시장",
-      "소상공인시장진흥공단",
-      "익산시장"
+      "서울시장",
+      "서문시장",
+      "가락시장",
+      "시장도매인"
      ]
     },
     "규제": {
-     "string": 241,
-     "token": 220,
-     "recall": 0.913,
-     "string_free": 241,
-     "recall_free": 0.913,
-     "spread": 8,
+     "string": 197,
+     "token": 191,
+     "recall": 0.97,
+     "string_free": 197,
+     "recall_free": 0.97,
+     "spread": 4,
      "top_types": [
       "규제",
       "규제프리존",
-      "규제프리존법",
-      "실규제",
-      "규제정보포털",
-      "독립규제위원회"
+      "규제자유특구",
+      "규제법"
      ]
     },
     "안보": {
-     "string": 179,
-     "token": 122,
-     "recall": 0.682,
-     "string_free": 170,
-     "recall_free": 0.718,
-     "spread": 6,
+     "string": 143,
+     "token": 81,
+     "recall": 0.566,
+     "string_free": 124,
+     "recall_free": 0.653,
+     "spread": 5,
      "top_types": [
       "안보",
       "안보실",
-      "안보리",
       "안보실장",
-      "국가안보실",
-      "안보관"
+      "안보리",
+      "아세안지역안보포럼"
      ]
     },
     "혁신": {
-     "string": 123,
-     "token": 79,
-     "recall": 0.642,
-     "string_free": 88,
-     "recall_free": 0.898,
-     "spread": 4,
+     "string": 171,
+     "token": 139,
+     "recall": 0.813,
+     "string_free": 151,
+     "recall_free": 0.921,
+     "spread": 11,
      "top_types": [
       "혁신",
       "혁신처",
       "혁신안",
-      "혁신도시"
+      "혁신도시",
+      "일터혁신사업",
+      "인사혁신처장"
      ]
     },
     "공정": {
-     "string": 311,
-     "token": 224,
-     "recall": 0.72,
-     "string_free": 288,
-     "recall_free": 0.778,
-     "spread": 6,
+     "string": 298,
+     "token": 236,
+     "recall": 0.792,
+     "string_free": 277,
+     "recall_free": 0.852,
+     "spread": 5,
      "top_types": [
       "공정",
       "공정위",
-      "동북공정",
       "공정위원장",
-      "공정위원회",
-      "스포츠공정위원회"
+      "한국공정거래조정원",
+      "공정위원회"
      ]
     },
     "평화": {
-     "string": 59,
-     "token": 56,
-     "recall": 0.949,
-     "string_free": 53,
-     "recall_free": 1.057,
+     "string": 86,
+     "token": 83,
+     "recall": 0.965,
+     "string_free": 81,
+     "recall_free": 1.025,
      "spread": 4,
      "top_types": [
       "평화",
-      "평화통일",
-      "평화나비",
-      "평화유지군"
+      "평화산업",
+      "아태평화교류협회",
+      "평화상"
      ]
     },
     "자유": {
-     "string": 126,
-     "token": 111,
-     "recall": 0.881,
-     "string_free": 126,
-     "recall_free": 0.881,
-     "spread": 7,
+     "string": 106,
+     "token": 89,
+     "recall": 0.84,
+     "string_free": 106,
+     "recall_free": 0.84,
+     "spread": 11,
      "top_types": [
       "자유",
-      "자유인",
-      "월드피스자유연합",
-      "자유주의",
-      "자유장",
-      "자유선임제"
+      "경자유전",
+      "자유자재",
+      "규제자유특구",
+      "자유심증주의",
+      "자유분방"
      ]
     },
     "성장": {
-     "string": 155,
-     "token": 146,
-     "recall": 0.942,
-     "string_free": 155,
-     "recall_free": 0.942,
+     "string": 247,
+     "token": 243,
+     "recall": 0.984,
+     "string_free": 247,
+     "recall_free": 0.984,
      "spread": 4,
      "top_types": [
       "성장",
-      "성장세",
-      "동반성장위원회",
-      "한성장학재단"
+      "성장현",
+      "농성장",
+      "동반성장위원회"
      ]
     },
     "민주": {
-     "string": 139,
-     "token": 77,
-     "recall": 0.554,
-     "string_free": 133,
-     "recall_free": 0.579,
+     "string": 157,
+     "token": 80,
+     "recall": 0.51,
+     "string_free": 152,
+     "recall_free": 0.526,
      "spread": 6,
      "top_types": [
       "민주",
       "민주주의",
       "민주노총",
-      "에티오피아연방민주공화국",
+      "민주화운동기념사업회",
       "민주평통",
-      "국민주권"
+      "민주주의자"
      ]
     },
     "개혁": {
-     "string": 248,
-     "token": 244,
-     "recall": 0.984,
-     "string_free": 248,
-     "recall_free": 0.984,
-     "spread": 3,
+     "string": 152,
+     "token": 152,
+     "recall": 1.0,
+     "string_free": 152,
+     "recall_free": 1.0,
+     "spread": 1,
      "top_types": [
-      "개혁",
-      "개혁안",
-      "개혁법"
+      "개혁"
      ]
     },
     "민생": {
      "string": 40,
-     "token": 36,
-     "recall": 0.9,
+     "token": 35,
+     "recall": 0.875,
      "string_free": 40,
-     "recall_free": 0.9,
-     "spread": 1,
+     "recall_free": 0.875,
+     "spread": 2,
      "top_types": [
-      "민생"
+      "민생",
+      "국민생각"
      ]
     },
     "평등": {
-     "string": 53,
-     "token": 41,
-     "recall": 0.774,
-     "string_free": 53,
-     "recall_free": 0.774,
+     "string": 71,
+     "token": 57,
+     "recall": 0.803,
+     "string_free": 70,
+     "recall_free": 0.814,
      "spread": 5,
      "top_types": [
       "평등",
       "양성평등",
       "성평등",
-      "평등권",
-      "평등법"
+      "조세평등주의",
+      "한국양성평등교육진흥원"
      ]
     },
     "법치": {
-     "string": 15,
-     "token": 4,
-     "recall": 0.267,
-     "string_free": 15,
-     "recall_free": 0.267,
-     "spread": 2,
+     "string": 12,
+     "token": 3,
+     "recall": 0.25,
+     "string_free": 12,
+     "recall_free": 0.25,
+     "spread": 3,
      "top_types": [
       "법치주의",
-      "법치"
+      "법치",
+      "법치행정"
      ]
     },
     "분배": {
-     "string": 19,
-     "token": 19,
+     "string": 22,
+     "token": 22,
      "recall": 1.0,
-     "string_free": 19,
+     "string_free": 22,
      "recall_free": 1.0,
      "spread": 1,
      "top_types": [
@@ -1112,307 +1110,311 @@
    },
    "prefix_probe": {
     "비정규직": [
-     73,
-     1
+     47,
+     0
     ],
     "반부패": [
-     2,
+     9,
      0
     ],
     "탈원전": [
-     30,
+     43,
      0
     ],
     "비핵화": [
-     16,
-     1
+     48,
+     2
     ],
     "무상급식": [
-     6,
-     1
+     1,
+     0
     ]
    }
   },
   "E soynlp-L": {
-   "chars_per_s": 1544886,
-   "tokens": 792807,
-   "types": 73307,
-   "types_ge20": 4303,
+   "chars_per_s": 1528259,
+   "tokens": 790699,
+   "types": 75970,
+   "types_ge20": 4286,
    "deterministic": true,
    "mask_preserved": 1.0,
    "concept": {
     "국민": {
-     "string": 1792,
-     "token": 972,
-     "recall": 0.542,
-     "string_free": 1709,
-     "recall_free": 0.569,
-     "spread": 21,
+     "string": 1593,
+     "token": 891,
+     "recall": 0.559,
+     "string_free": 1562,
+     "recall_free": 0.57,
+     "spread": 8,
      "top_types": [
       "국민",
       "국민들",
-      "국민안전처",
+      "국민들이",
       "대국민",
-      "재외국민",
-      "자국민을"
+      "재외국민의",
+      "재외국민들이"
      ]
     },
     "복지": {
-     "string": 424,
-     "token": 203,
-     "recall": 0.479,
-     "string_free": 342,
-     "recall_free": 0.594,
-     "spread": 53,
+     "string": 370,
+     "token": 100,
+     "recall": 0.27,
+     "string_free": 284,
+     "recall_free": 0.352,
+     "spread": 52,
      "top_types": [
       "복지",
+      "복지부",
       "보건복지부",
       "사회복지",
-      "보건복지",
-      "복지법",
-      "아동복지법"
+      "보건복지위",
+      "복지법"
      ]
     },
     "시장": {
-     "string": 363,
-     "token": 161,
-     "recall": 0.444,
-     "string_free": 349,
-     "recall_free": 0.461,
-     "spread": 87,
+     "string": 402,
+     "token": 110,
+     "recall": 0.274,
+     "string_free": 380,
+     "recall_free": 0.289,
+     "spread": 85,
      "top_types": [
       "시장",
-      "시장에",
+      "시장님",
       "시장이",
-      "전통시장",
+      "시장의",
       "시장에서",
-      "시장의"
+      "시장에"
      ]
     },
     "규제": {
-     "string": 241,
-     "token": 218,
-     "recall": 0.905,
-     "string_free": 241,
-     "recall_free": 0.905,
-     "spread": 19,
+     "string": 197,
+     "token": 136,
+     "recall": 0.69,
+     "string_free": 197,
+     "recall_free": 0.69,
+     "spread": 24,
      "top_types": [
       "규제",
+      "규제를",
+      "규제에",
       "수입규제",
-      "수입규제를",
-      "이용규제",
-      "실규제비용을",
-      "규제정책"
+      "자율규제를",
+      "수출규제로"
      ]
     },
     "안보": {
-     "string": 179,
-     "token": 130,
-     "recall": 0.726,
-     "string_free": 170,
-     "recall_free": 0.765,
-     "spread": 21,
+     "string": 143,
+     "token": 82,
+     "recall": 0.573,
+     "string_free": 124,
+     "recall_free": 0.661,
+     "spread": 19,
      "top_types": [
       "안보",
       "국가안보",
       "현안보고를",
-      "안보의식",
-      "식량안보를",
-      "현안보고"
+      "현안보고",
+      "유엔안보리",
+      "현안보고에"
      ]
     },
     "혁신": {
-     "string": 123,
-     "token": 70,
-     "recall": 0.569,
-     "string_free": 88,
+     "string": 171,
+     "token": 120,
+     "recall": 0.702,
+     "string_free": 151,
      "recall_free": 0.795,
-     "spread": 17,
+     "spread": 29,
      "top_types": [
       "혁신",
       "인사혁신처",
-      "혁신센터를",
-      "혁신센터가",
-      "과기혁신본부장으로",
-      "혁신센터의"
+      "혁신에",
+      "창조경제혁신센터",
+      "일터혁신사업",
+      "혁신정책관이"
      ]
     },
     "공정": {
-     "string": 311,
-     "token": 30,
-     "recall": 0.096,
-     "string_free": 288,
-     "recall_free": 0.104,
-     "spread": 29,
+     "string": 298,
+     "token": 54,
+     "recall": 0.181,
+     "string_free": 277,
+     "recall_free": 0.195,
+     "spread": 25,
      "top_types": [
       "공정위",
-      "공정성",
       "공정",
+      "공정거래위원",
+      "공정성",
       "공정한",
-      "공정거래위원장",
-      "공정거래위원회"
+      "공정하게"
      ]
     },
     "평화": {
-     "string": 59,
-     "token": 43,
-     "recall": 0.729,
-     "string_free": 53,
-     "recall_free": 0.811,
-     "spread": 16,
+     "string": 86,
+     "token": 74,
+     "recall": 0.86,
+     "string_free": 81,
+     "recall_free": 0.914,
+     "spread": 12,
      "top_types": [
       "평화",
-      "국제평화",
-      "평화전당",
-      "평화전당이라고",
-      "북미평화협정",
-      "유엔평화기념관"
+      "평화통일자문회의",
+      "국제평화교류사업",
+      "노사평화전당",
+      "평화통일자문회의사무처의",
+      "반평화"
      ]
     },
     "자유": {
-     "string": 126,
-     "token": 6,
-     "recall": 0.048,
-     "string_free": 126,
-     "recall_free": 0.048,
-     "spread": 55,
+     "string": 106,
+     "token": 7,
+     "recall": 0.066,
+     "string_free": 106,
+     "recall_free": 0.066,
+     "spread": 50,
      "top_types": [
       "자유를",
       "자유롭게",
-      "자유로운",
-      "자유와",
       "자유",
-      "자유민주적"
+      "자유와",
+      "자유로운",
+      "자유로울"
      ]
     },
     "성장": {
-     "string": 155,
-     "token": 90,
-     "recall": 0.581,
-     "string_free": 155,
-     "recall_free": 0.581,
-     "spread": 31,
+     "string": 247,
+     "token": 117,
+     "recall": 0.474,
+     "string_free": 247,
+     "recall_free": 0.474,
+     "spread": 45,
      "top_types": [
       "성장",
+      "소득주도성장",
       "경제성장",
       "녹색성장",
-      "저성장의",
-      "저성장",
-      "동반성장"
+      "성장률을",
+      "성장을"
      ]
     },
     "민주": {
-     "string": 139,
-     "token": 56,
-     "recall": 0.403,
-     "string_free": 133,
-     "recall_free": 0.421,
-     "spread": 35,
+     "string": 157,
+     "token": 43,
+     "recall": 0.274,
+     "string_free": 152,
+     "recall_free": 0.283,
+     "spread": 24,
      "top_types": [
-      "민주",
       "민주주의",
-      "자유민주적",
-      "서민주거",
-      "민주화운동",
-      "자유민주주의"
+      "민주",
+      "민주화",
+      "자유민주주의",
+      "반민주적이고",
+      "의회민주주의"
      ]
     },
     "개혁": {
-     "string": 248,
-     "token": 126,
-     "recall": 0.508,
-     "string_free": 248,
-     "recall_free": 0.508,
-     "spread": 53,
+     "string": 152,
+     "token": 20,
+     "recall": 0.132,
+     "string_free": 152,
+     "recall_free": 0.132,
+     "spread": 68,
      "top_types": [
-      "개혁",
       "개혁을",
+      "개혁",
+      "개혁의",
+      "개혁에",
       "국방개혁",
-      "개혁위원회에서",
-      "개혁위원회를",
-      "개혁과제"
+      "개혁과"
      ]
     },
     "민생": {
      "string": 40,
-     "token": 36,
-     "recall": 0.9,
+     "token": 12,
+     "recall": 0.3,
      "string_free": 40,
-     "recall_free": 0.9,
-     "spread": 2,
+     "recall_free": 0.3,
+     "spread": 16,
      "top_types": [
       "민생",
-      "서민생활"
+      "민생을",
+      "민생과",
+      "민생법안이",
+      "민생이",
+      "민생에"
      ]
     },
     "평등": {
-     "string": 53,
-     "token": 3,
-     "recall": 0.057,
-     "string_free": 53,
-     "recall_free": 0.057,
-     "spread": 23,
+     "string": 71,
+     "token": 7,
+     "recall": 0.099,
+     "string_free": 70,
+     "recall_free": 0.1,
+     "spread": 25,
      "top_types": [
       "불평등",
-      "성평등",
       "평등",
-      "평등권",
-      "성평등위원회를",
-      "성평등위원회라고"
+      "성평등",
+      "평등하게",
+      "평등기본법에",
+      "평등을"
      ]
     },
     "법치": {
-     "string": 15,
-     "token": 1,
-     "recall": 0.067,
-     "string_free": 15,
-     "recall_free": 0.067,
-     "spread": 12,
+     "string": 12,
+     "token": 2,
+     "recall": 0.167,
+     "string_free": 12,
+     "recall_free": 0.167,
+     "spread": 8,
      "top_types": [
-      "법치주의가",
-      "법치주의에",
-      "법치주의적인",
-      "법치",
       "법치주의",
-      "법치주의를"
+      "법치주의를",
+      "법치",
+      "반법치주의적",
+      "법치주의라는",
+      "법치국가가"
      ]
     },
     "분배": {
-     "string": 19,
-     "token": 1,
-     "recall": 0.053,
-     "string_free": 19,
-     "recall_free": 0.053,
-     "spread": 14,
+     "string": 22,
+     "token": 4,
+     "recall": 0.182,
+     "string_free": 22,
+     "recall_free": 0.182,
+     "spread": 11,
      "top_types": [
+      "분배가",
+      "분배",
       "재분배",
-      "분배를",
-      "재분배가",
-      "분배하는",
-      "분배구조를",
-      "분배에는"
+      "분배의",
+      "분배되어",
+      "분배복지를"
      ]
     }
    },
    "prefix_probe": {
     "비정규직": [
-     73,
-     73
+     47,
+     47
     ],
     "반부패": [
-     2,
+     9,
      1
     ],
     "탈원전": [
-     30,
-     30
+     43,
+     43
     ],
     "비핵화": [
-     16,
-     7
+     48,
+     48
     ],
     "무상급식": [
-     6,
+     1,
      1
     ]
    }
@@ -1420,35 +1422,35 @@
  },
  "examples": {
   "texts": [
-   "그다음에 존경하는 노동부장관님, 이번에 산재 때문에, 지금 생명․안전 관련 업무 정규직화 이야기가 〈정당〉이 〈여야〉일 때부터 계속 나왔어요. 그런데 제가 그때 문제 제기했던 것은 정규직화보다 더 중요한 것이 전문직화다, 전문성이 필요한 업종이다…… 그런데 또다시 이게 이념적으로, 정규직 이념론으로 빨려들어 가면 굉장히 정치화되거든요. 그래서 한 가지 예를 들어 보면 석유화학산업에서 다 기름 저장탱크가 있을 것 아니에요? 그러면 기름 저장탱크에 찌꺼기가 차기 때문에 탱크별로 돌아가면서 청소를 죽 합니다. 그러면 청소 기간이 한 1개",
-   "〈정당〉 김성식 위원입니다. 좋은 지혜를 모아서 국민에게 도움이 되는 법안이 되도록 최선을 다하겠습니다.",
-   "문재인 대통령께서 탈원전을 선언하고, 탈원전 정책에 대해서 공방이 한창 치열하고 또 공론화위원회가 출범을 했지만 공론화위원회의 객관성과 공정성이 담보되느냐에 대해서 시시비비가 한창일 때, 9월 6일 날 백운규 장관은 에너지전환정보센터의 홈페이지를 개설하고 또 9월 13일 날 청와대에서 운영하는 유튜브 채널에 출연을 하게 됩니다. 그런데 에너지정보센터의 홈페이지 개설이라든지 유튜브 동영상이 결정적으로 공론화위원회의 객관성과 공정성을 침해한다 이런 여론이 팽배합니다. 그런데 본 위원이 질의를 하는 과정에서 ‘청와대가 운영하는 유튜브 채"
+   "〈정당〉 전북 군산 출신 김관영 위원입니다. 경인사 이사장님께 질문하도록 하겠습니다. 그 이후에 통일연구원, 한국조세재정연구원, 그다음에 에너지경제연구원 순서로 질문하도록 하겠습니다. 준비해 주십시오. 경인사 이사장님, 내셔널 싱크탱크 역할을, 여러 기관들이 잘할 수 있도록 조정하는 역할을 잘하셔야 될 텐데요. 어쨌든지 국책연구기관이 과거에 대단히 큰 역할을 해 왔고 대한민국 발전에 큰 역할을 해 온 것도 맞습니다. 그러나 ‘경쟁력이 예전 같지 않다’라는 지적들이 있고, 특히 연구원들이 ‘경력 쌓기용 정거장이다’라고 자조하면서 떠나",
+   "부동산 정책이 좀 미흡했지요. 그래서 주택공급 관련해서 말씀을 드릴게요. (영상자료를 보며) 그 전에 사실관계를 확인하고 넘어가겠습니다. 2010년 이명박 대통령께서 LH 통합 출범식 당시에 민간과 경쟁하지 말라고 지시를 했어요. 그리고 당시 이지송 사장이 민간과 경쟁하는 부분을 폐지 지시했고 그래서 당시에 대장동을 포함해서 신규사업 138개 사업을 철회 검토했고 그중에 73개가 사업지구에서 해제되거나 취소됐습니다. 제가 어렵게 데이터를 구해 봤는데 취소된 사업 73개 중에 LH가 재추진한 사업은 23개, 민간이 개별로 추진한 것은",
+   "정태호 위원님 수고하셨습니다. 먼저 정태호 위원님 말씀하신 것들이, 본인도 말씀하셨지만 상당히 추측에 의해서 그냥 본인이 얘기하신 것이라는 것을 감안해서 또 장관님도 답변을 하셔야 될 겁니다. 그게 사실인양 이렇게 오해가 있어서는 안 될 것이라는 점을 말씀드리고 또 〈정당〉 측 위원님들도 빨리 진상을 규명해 달라 이런 얘기를 했으니까, 똑같이 정태호 위원님도 그런 뜻 아닌가 생각이 되고요. 하루빨리 진상이 규명되기를 바랍니다. 다음은 비례대표이신 〈정당〉의 김병주 위원님 질의해 주시겠습니다."
   ],
   "tokens": {
    "A eojeol": [
-    "그다음에 | 존경하는 | 노동부장관님 | 이번에 | 산재 | 때문에 | 지금 | 생명 | 안전 | 관련 | 업무 | 정규직화 | 이야기가 | 〈정당〉 | 이 | 〈여야〉 | 일 | 때부터 | 계속 | 나왔어요 | 그런데 | 제가 | 그때 | 문제 | 제기했던 | 것은 | 정규직화보다 | 더 | 중요한 | 것이 | 전문직화다 | 전문성이 | 필요한 | 업종이다 | 그런데 | 또다시 | 이게 | 이념적으로 | 정규직 | 이념론으로",
-    "〈정당〉 | 김성식 | 위원입니다 | 좋은 | 지혜를 | 모아서 | 국민에게 | 도움이 | 되는 | 법안이 | 되도록 | 최선을 | 다하겠습니다",
-    "문재인 | 대통령께서 | 탈원전을 | 선언하고 | 탈원전 | 정책에 | 대해서 | 공방이 | 한창 | 치열하고 | 또 | 공론화위원회가 | 출범을 | 했지만 | 공론화위원회의 | 객관성과 | 공정성이 | 담보되느냐에 | 대해서 | 시시비비가 | 한창일 | 때 | 9월 | 6일 | 날 | 백운규 | 장관은 | 에너지전환정보센터의 | 홈페이지를 | 개설하고 | 또 | 9월 | 13일 | 날 | 청와대에서 | 운영하는 | 유튜브 | 채널에 | 출연을 | 하게"
+    "〈정당〉 | 전북 | 군산 | 출신 | 김관영 | 위원입니다 | 경인사 | 이사장님께 | 질문하도록 | 하겠습니다 | 그 | 이후에 | 통일연구원 | 한국조세재정연구원 | 그다음에 | 에너지경제연구원 | 순서로 | 질문하도록 | 하겠습니다 | 준비해 | 주십시오 | 경인사 | 이사장님 | 내셔널 | 싱크탱크 | 역할을 | 여러 | 기관들이 | 잘할 | 수 | 있도록 | 조정하는 | 역할을 | 잘하셔야 | 될 | 텐데요 | 어쨌든지 | 국책연구기관이 | 과거에 | 대단히",
+    "부동산 | 정책이 | 좀 | 미흡했지요 | 그래서 | 주택공급 | 관련해서 | 말씀을 | 드릴게요 | 영상자료를 | 보며 | 그 | 전에 | 사실관계를 | 확인하고 | 넘어가겠습니다 | 2010년 | 이명박 | 대통령께서 | LH | 통합 | 출범식 | 당시에 | 민간과 | 경쟁하지 | 말라고 | 지시를 | 했어요 | 그리고 | 당시 | 이지송 | 사장이 | 민간과 | 경쟁하는 | 부분을 | 폐지 | 지시했고 | 그래서 | 당시에 | 대장동을",
+    "정태호 | 위원님 | 수고하셨습니다 | 먼저 | 정태호 | 위원님 | 말씀하신 | 것들이 | 본인도 | 말씀하셨지만 | 상당히 | 추측에 | 의해서 | 그냥 | 본인이 | 얘기하신 | 것이라는 | 것을 | 감안해서 | 또 | 장관님도 | 답변을 | 하셔야 | 될 | 겁니다 | 그게 | 사실인양 | 이렇게 | 오해가 | 있어서는 | 안 | 될 | 것이라는 | 점을 | 말씀드리고 | 또 | 〈정당〉 | 측 | 위원님들도 | 빨리"
    ],
    "B eojeol-josa": [
-    "그다음 | 존경하 | 노동부장관님 | 이번 | 산재 | 때문 | 지금 | 생명 | 안전 | 관련 | 업무 | 정규직화 | 이야기 | 〈정당〉 | 이 | 〈여야〉 | 일 | 때 | 계속 | 나왔어 | 그런데 | 제 | 그때 | 문제 | 제기했던 | 것 | 정규직화 | 더 | 중요한 | 것 | 전문직화 | 전문성 | 필요한 | 업종 | 그런데 | 또다시 | 이게 | 이념적 | 정규직 | 이념론",
-    "〈정당〉 | 김성식 | 위원 | 좋 | 지혜 | 모아서 | 국민 | 도움 | 되 | 법안 | 되도록 | 최선 | 다하겠습니",
-    "문재인 | 대통령께서 | 탈원전 | 선언하 | 탈원전 | 정책 | 대해서 | 공방 | 한창 | 치열하 | 또 | 공론화위원회 | 출범 | 했지 | 공론화위원회 | 객관성 | 공정성 | 담보되느냐 | 대해서 | 시시비비 | 한창일 | 때 | 9월 | 6일 | 날 | 백운규 | 장관 | 에너지전환정보센터 | 홈페이지 | 개설하 | 또 | 9월 | 13일 | 날 | 청와대 | 운영하 | 유튜브 | 채널 | 출연 | 하게"
+    "〈정당〉 | 전북 | 군산 | 출신 | 김관영 | 위원 | 경인사 | 이사장님 | 질문하도록 | 하겠습니 | 그 | 이후 | 통일연구원 | 한국조세재정연구원 | 그다음 | 에너지경제연구원 | 순서 | 질문하도록 | 하겠습니 | 준비해 | 주십시오 | 경인사 | 이사장님 | 내셔널 | 싱크탱크 | 역할 | 여러 | 기관들 | 잘할 | 수 | 있도록 | 조정하 | 역할 | 잘하셔야 | 될 | 텐데 | 어쨌든지 | 국책연구기관 | 과거 | 대단히",
+    "부동산 | 정책 | 좀 | 미흡했지 | 그래서 | 주택공급 | 관련해서 | 말씀 | 드릴게 | 영상자료 | 보 | 그 | 전 | 사실관계 | 확인하 | 넘어가겠습니 | 2010년 | 이명박 | 대통령께서 | LH | 통합 | 출범식 | 당시 | 민간 | 경쟁하지 | 말 | 지시 | 했어 | 그리 | 당시 | 이지송 | 사장 | 민간 | 경쟁하 | 부분 | 폐지 | 지시했 | 그래서 | 당시 | 대장동",
+    "정태호 | 위원님 | 수고하셨습니 | 먼저 | 정태호 | 위원님 | 말씀하신 | 것들 | 본인 | 말씀하셨지 | 상당히 | 추측 | 의해서 | 그냥 | 본인 | 얘기하신 | 것 | 것 | 감안해서 | 또 | 장관님 | 답변 | 하셔야 | 될 | 겁니 | 그게 | 사실인양 | 이렇게 | 오해 | 있어서 | 안 | 될 | 것 | 점 | 말씀드리 | 또 | 〈정당〉 | 측 | 위원님들 | 빨리"
    ],
    "C kiwi-content": [
-    "다음 | 존경 | 노동부 | 장관 | 이번 | 사다 | 재 | 지금 | 생명 | 안전 | 관련 | 업무 | 정규직 | 이야기 | 〈정당〉 | 〈여야〉 | 일 | 때 | 계속 | 나오다 | 그때 | 문제 | 제기 | 정규직 | 더 | 중요 | 전문직 | 전문 | 필요 | 업종 | 또 | 다시 | 이념 | 정규직 | 이념 | 빨리다 | 굉장히 | 정치 | 예 | 들다",
-    "〈정당〉 | 김성식 | 위원 | 좋다 | 지혜 | 모으다 | 국민 | 도움 | 되다 | 법안 | 되다 | 최선 | 다",
-    "문재인 | 대통령 | 탈원전 | 선언 | 탈원전 | 정책 | 대하다 | 공방 | 한창 | 치열 | 또 | 공론 | 위원회 | 출범 | 하다 | 공론 | 위원회 | 객관 | 공정 | 담보 | 대하다 | 시시비비 | 한창 | 때 | 날 | 백운규 | 장관 | 에너지 | 전환 | 정보 | 센터 | 홈페이지 | 개설 | 또 | 날 | 청와대 | 운영 | 유튜브 | 채널 | 출연"
+    "〈정당〉 | 전북 | 군산 | 출신 | 김관영 | 위원 | 경인사 | 이사장 | 질문 | 이후 | 통일연구원 | 한국조세재정연구원 | 그다음 | 에너지경제연구원 | 순서 | 질문 | 준비 | 경인사 | 이사장 | 내셔널 | 싱크탱크 | 역할 | 기관 | 잘 | 있다 | 조정 | 역할 | 잘 | 하다 | 되다 | 어쩌다 | 국책 | 연구 | 기관 | 과거 | 대단히 | 크다 | 역할 | 하다 | 대한민국",
+    "부동산 | 정책 | 좀 | 미흡 | 주택 | 공급 | 관련 | 말씀 | 드리다 | 영상 | 자료 | 보다 | 전 | 사실 | 관계 | 확인 | 넘어가다 | 이명박 | 대통령 | LH | 통합 | 출범식 | 당시 | 민간 | 경쟁 | 지시 | 하다 | 당시 | 이지송 | 사장 | 민간 | 경쟁 | 부분 | 폐지 | 지시 | 당시 | 대장동 | 포함 | 신규 | 사업",
+    "정태호 | 위원 | 수고 | 먼저 | 정태호 | 위원 | 말씀 | 본인 | 말씀 | 상당히 | 추측 | 의하다 | 그냥 | 본인 | 얘기 | 감안 | 또 | 장관 | 답변 | 하다 | 되다 | 사실 | 이렇게 | 오해 | 있다 | 안 | 되다 | 점 | 말씀 | 드리다 | 또 | 〈정당〉 | 위원 | 빨리 | 진상 | 규명 | 얘기 | 하다 | 똑같이 | 정태호"
    ],
    "D kiwi-all": [
-    "그 | 다음 | 에 | 존경 | 하 | 는 | 노동부 | 장관 | 님 | 이번 | 에 | 사 | ᆫ | 재 | 때문 | 에 | 지금 | 생명 | 안전 | 관련 | 업무 | 정규직 | 화 | 이야기 | 가 | 〈정당〉 | 이 | 〈여야〉 | 일 | 때 | 부터 | 계속 | 나오 | 었 | 어요 | 그런데 | 저 | 가 | 그때 | 문제",
-    "〈정당〉 | 김성식 | 위원 | 이 | ᆸ니다 | 좋 | 은 | 지혜 | 를 | 모으 | 어서 | 국민 | 에게 | 도움 | 이 | 되 | 는 | 법안 | 이 | 되 | 도록 | 최선 | 을 | 다 | 하 | 겠 | 습니다",
-    "문재인 | 대통령 | 께서 | 탈 | 원전 | 을 | 선언 | 하 | 고 | 탈 | 원전 | 정책 | 에 | 대하 | 어서 | 공방 | 이 | 한창 | 치열 | 하 | 고 | 또 | 공론 | 화 | 위원회 | 가 | 출범 | 을 | 하 | 었 | 지만 | 공론 | 화 | 위원회 | 의 | 객관 | 성 | 과 | 공정 | 성"
+    "〈정당〉 | 전북 | 군산 | 출신 | 김관영 | 위원 | 이 | ᆸ니다 | 경인사 | 이사장 | 님 | 께 | 질문 | 하 | 도록 | 하 | 겠 | 습니다 | 그 | 이후 | 에 | 통일연구원 | 한국조세재정연구원 | 그다음 | 에 | 에너지경제연구원 | 순서 | 로 | 질문 | 하 | 도록 | 하 | 겠 | 습니다 | 준비 | 하 | 어 | 주 | 시 | ᆸ시오",
+    "부동산 | 정책 | 이 | 좀 | 미흡 | 하 | 었 | 지요 | 그래서 | 주택 | 공급 | 관련 | 하 | 어서 | 말씀 | 을 | 드리 | ᆯ게요 | ( | 영상 | 자료 | 를 | 보 | 며 | ) | 그 | 전 | 에 | 사실 | 관계 | 를 | 확인 | 하 | 고 | 넘어가 | 겠 | 습니다 | 2010 | 년 | 이명박",
+    "정태호 | 위원 | 님 | 수고 | 하 | 시 | 었 | 습니다 | 먼저 | 정태호 | 위원 | 님 | 말씀 | 하 | 시 | ᆫ | 것 | 들 | 이 | 본인 | 도 | 말씀 | 하 | 시 | 었 | 지만 | 상당히 | 추측 | 에 | 의하 | 어서 | 그냥 | 본인 | 이 | 얘기 | 하 | 시 | ᆫ | 것 | 이"
    ],
    "E soynlp-L": [
-    "그다음에 | 존경하는 | 노동부 | 장관님 | 이번에 | 산재 | 때문에 | 지금 | 생명 | 안전 | 관련 | 업무 | 정규직 | 화 | 이야기 | 가 | 〈정당〉 | 이 | 〈여야〉 | 일 | 때부터 | 계속 | 나왔 | 어요 | 그런데 | 제가 | 그때 | 문제 | 제기했 | 던 | 것은 | 정규직 | 화보다 | 더 | 중요한 | 것이 | 전문 | 직화다 | 전문 | 성이",
-    "〈정당〉 | 김성 | 식 | 위원 | 입니다 | 좋은 | 지혜를 | 모아서 | 국민 | 에게 | 도움이 | 되는 | 법안이 | 되도록 | 최선을 | 다하겠습니다",
-    "문재인 | 대통령께서 | 탈원전 | 을 | 선언하고 | 탈원전 | 정책 | 에 | 대해서 | 공방이 | 한창 | 치열하고 | 또 | 공론화 | 위원회가 | 출범 | 을 | 했지만 | 공론화 | 위원회의 | 객관 | 성과 | 공정성 | 이 | 담보 | 되느냐에 | 대해서 | 시시비비가 | 한창일 | 때 | 9월 | 6일 | 날 | 백운규 | 장관 | 은 | 에너지 | 전환정보센터의 | 홈페이지 | 를"
+    "〈정당〉 | 전북 | 군산 | 출신 | 김관영 | 위원 | 입니다 | 경인사 | 이사장님께 | 질문 | 하도록 | 하겠습니다 | 그 | 이후에 | 통일 | 연구원 | 한국 | 조세재정연구원 | 그다음에 | 에너지 | 경제연구원 | 순서 | 로 | 질문 | 하도록 | 하겠습니다 | 준비 | 해 | 주십시오 | 경인사 | 이사장님 | 내셔널 | 싱크탱크 | 역할을 | 여러 | 기관들이 | 잘할 | 수 | 있도록 | 조정하",
+    "부동산 | 정책이 | 좀 | 미흡했지요 | 그래서 | 주택공급 | 관련해서 | 말씀 | 을 | 드릴게요 | 영상자료를 | 보며 | 그 | 전에 | 사실관계 | 를 | 확인 | 하고 | 넘어가겠습니다 | 20 | 10년 | 이명박 | 대통령께서 | LH | 통합 | 출범식 | 당시에 | 민간 | 과 | 경쟁하지 | 말라고 | 지시를 | 했어요 | 그리고 | 당시 | 이지송 | 사장이 | 민간 | 과 | 경쟁하는",
+    "정태호 | 위원 | 님 | 수고하셨습니다 | 먼저 | 정태호 | 위원 | 님 | 말씀 | 하신 | 것들이 | 본인 | 도 | 말씀 | 하셨지만 | 상당히 | 추측에 | 의해서 | 그냥 | 본인 | 이 | 얘기 | 하신 | 것이 | 라는 | 것을 | 감안해서 | 또 | 장관님 | 도 | 답변 | 을 | 하셔야 | 될 | 겁니 | 다 | 그게 | 사실 | 인양 | 이렇게"
    ]
   }
  }
