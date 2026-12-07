@@ -19,10 +19,11 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT.parents[1] / "src"))   # repo-level src/ → core (shared engine)
 
 from corpus import (ERA_NAMES, ERAS, Tokenizer, corpus_stats, era_of, frame_weights,  # noqa: E402
                     load_jsonl, load_official_xml, save_jsonl)
-from embed import neighbours, tokenize_to_ids  # noqa: E402
+from core.embed import neighbours, tokenize_to_ids  # noqa: E402
 from experiments import (METHODS, Fitted, change_point, group, permutation_null,  # noqa: E402
                          synthetic_trial, zscore)
 from gold import CHANGED, SENSE_AXES, STABLE  # noqa: E402
@@ -195,7 +196,7 @@ def stage_synth(docs, stoi, itos, args):
         frame_weights(docs, lambda d: "early" if d["king_no"] <= 15 else "late")
     early = [d for d in docs if d["king_no"] <= 15]
     late = [d for d in docs if d["king_no"] >= 16]
-    from embed import encode
+    from core.embed import encode
     ce = np.bincount((a := encode(early, stoi, 1))[a >= 0], minlength=len(stoi))
     cl = np.bincount((a := encode(late, stoi, 1))[a >= 0], minlength=len(stoi))
     # --synth-shard K/N runs every N-th trial (each trial is seeded by its own
@@ -234,7 +235,7 @@ def stage_synthmerge(args):
 def stage_scaling(docs, stoi, itos, args):
     """Learning curve: does detection improve with more text?  The full NIKH
     release (main editions) is ~13.5x the bundled corpus, so the slope tells us what to expect."""
-    from embed import encode
+    from core.embed import encode
     out = []
     for frac in args.fracs:
         for s in range(args.scale_seeds):

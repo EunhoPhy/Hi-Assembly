@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT.parents[1] / "src"))   # repo-level src/ → core
 
 
 def mem_gb():
@@ -64,7 +65,7 @@ def main():
     a = ap.parse_args()
     import numpy as np
     from corpus import ERA_NAMES, Tokenizer, era_of, load_jsonl, load_official_xml
-    from embed import build_vocab, encode, tokenize_to_ids
+    from core.embed import build_vocab, encode, tokenize_to_ids
     from experiments import Fitted, group, inject
 
     with step("load"):

@@ -7,8 +7,8 @@ import numpy as np
 from sklearn.metrics import roc_auc_score
 
 from corpus import frame_weights
-from baselines import freq_scores, ppmi_raw_scores, random_scores, unaligned_scores
-from embed import PeriodSVD, TemporalReferencing, align_chain, cos_dist, local_neighbourhood
+from core.baselines import freq_scores, ppmi_raw_scores, random_scores, unaligned_scores
+from core.embed import PeriodSVD, TemporalReferencing, align_chain, cos_dist, local_neighbourhood
 
 METHODS = ["random", "freq", "unaligned", "ppmi_raw", "procrustes", "tr", "tr_ln"]
 METHOD_LABEL = {

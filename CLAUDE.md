@@ -1,4 +1,9 @@
-# CLAUDE.md — Sillok semantic-change project
+# CLAUDE.md — Sillok semantic-change project (archived) → Assembly-minutes pivot
+
+> **Layout since 2026-12-07:** the Sillok v0 project lives in `archive/sillok_v0/` (run its commands from there);
+> the corpus-agnostic engine (embed + baselines) is `src/core/`, shared by the archive and the Assembly project.
+> Assembly-minutes work: `scripts/phase0/`, `scripts/phase1/`, `data/api/`, `docs/DATA_SOURCES.md`.
+> Any change to `src/core/` must keep `archive/sillok_v0` passing `scripts/check_regression.py`.
 
 ML course group project (Chung-Ang Univ., 머신러닝 실습). Measure how Hanja concept words in the
 Joseon Annals (조선왕조실록) changed meaning (e.g. 淸: purity → the Qing state) with diachronic
@@ -10,7 +15,7 @@ next phase is (1) the full NIKH XML corpus and (2) speed optimisation. Full hist
 - Must ship: README (how to run), group report **.docx**, test data (≥10 items), **a comparison/baseline
   model** to test our hypothesis, requirements.txt. Reasons for choosing out-of-syllabus models must be in the report.
 
-## Commands (Windows, from C:\InML\Sillok)
+## Commands (Windows, from C:\InML\Sillok\Sillokrchive\sillok_v0)
 ```powershell
 .\setup_windows.ps1                       # venv + deps + quick smoke run
 python run_all.py --quick                 # ~3 min, all stages, small budget
@@ -26,9 +31,10 @@ cd report; npm install; node gen_report.js # rebuild the docx from results\*.jso
 Set `PYTHONUTF8=1` (setup script does) — logs and JSON contain Hanja.
 
 ## Layout
+- (paths below are relative to `archive/sillok_v0/` unless marked repo root)
 - `src/corpus.py` loaders (snippet CSV → jsonl; official XML), `Tokenizer` (char tokens, toponym fusion, person-name → 〈人〉), eras E1–E6, `frame_weights` (keyword-mix importance weights)
-- `src/embed.py` co-occurrence (±3, 1/d, weighted), PPMI (α=.75), `svds` k=100, `PeriodSVD`+`align_chain` (M1 Procrustes), `TemporalReferencing` (M2: stacked [word@period × shared context], one SVD), `local_neighbourhood` (M3)
-- `src/baselines.py` B0 random, B1 |Δlog freq|, B2 unaligned SVD, B3 raw PPMI cosine
+- `src/core/embed.py` (repo root) co-occurrence (±3, 1/d, weighted), PPMI (α=.75), `svds` k=100, `PeriodSVD`+`align_chain` (M1 Procrustes), `TemporalReferencing` (M2: stacked [word@period × shared context], one SVD), `local_neighbourhood` (M3)
+- `src/core/baselines.py` (repo root) B0 random, B1 |Δlog freq|, B2 unaligned SVD, B3 raw PPMI cosine
 - `src/experiments.py` `Fitted` (all methods on one split), `permutation_null`, `inject`/`synthetic_trial`, `change_point`
 - `src/gold.py` **pre-registered** hypotheses: CHANGED (12 chars + expected transition + event year), STABLE (33), SENSE_AXES
 - `run_all.py` stage orchestration → `results/` + `figures/`; `--tag X` writes `results_X/`, `figures_X/`

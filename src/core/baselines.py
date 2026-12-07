@@ -19,7 +19,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from embed import cos_dist
+from .embed import cos_dist
 
 
 def random_scores(V, rng=None):

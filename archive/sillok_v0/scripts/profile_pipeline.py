@@ -8,10 +8,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT.parents[1] / "src"))   # repo-level src/ → core
 import numpy as np  # noqa: E402
 
 from corpus import ERA_NAMES, Tokenizer, era_of, frame_weights, load_jsonl  # noqa: E402
-from embed import build_vocab, cooc, encode, ppmi, svd_embed  # noqa: E402
+from core.embed import build_vocab, cooc, encode, ppmi, svd_embed  # noqa: E402
 
 T = {}
 
