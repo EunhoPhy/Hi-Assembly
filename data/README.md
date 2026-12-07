@@ -9,15 +9,21 @@
 | `speeches_sample.jsonl.gz` | **테스트 데이터.** 검증용 9개 회의(회의 유형별)의 발언 7,235건 (회의 ID는 `scripts/README.md`) | `parse_minutes.py --ids …` |
 | `api/meetings.csv` | 20·21대 회의 목록 7,293개. `CONFER_NUM`이 크롤링 ID | `fetch_meetings.py` |
 | `committee_lineage.csv` | 상임위 계보표. 이름이 바뀐 위원회(미방→과방, 안행→행안, 산업→산자, 교문→교육·문체)를 하나의 분석 층위(`stratum`)로 묶음. 소위·특위는 `src/assembly/committees.py`가 규칙으로 처리 | 수작업 (날짜 근거: 국회법 법률 제14840호·제15713호 제37조, 회의 날짜) |
-| `party_lineage.csv` | 정당 계보표(정당 1개 = 1행): 창당·종료일, 합당·개명 후계, 위성정당의 모정당, 약칭. **`camp`(진영) 열은 팀 합의 전까지 비워 둠.** `verified=check`인 행은 날짜를 공식 자료로 확인해야 함 | 수작업 |
+| `party_lineage.csv` | 정당 계보표(정당 1개 = 1행): 창당·종료일, 합당·개명 후계, 위성정당의 모정당, 약칭. **`camp`(진영) 열은 팀 합의 전까지 비워 둠.** `verified`: `news` 언론 보도로 확인, `wiki` 위키백과만, `month` 월까지만 확인, `conflict` 자료끼리 날짜가 다름(`note`에 양쪽 기재) | 수작업 |
 | `api/catalog.json`, `api/catalog_filtered.txt` | 열린국회정보 Open API 목록 | `fetch_catalog.py` |
 | `api/endpoints.json`, `api/endpoints.txt` | 회의록·의원 관련 API의 호출 코드와 필드 | `spec_codes.py` |
+
+| `api/members.csv` | 20·21대 의원 642명×대수(20대 320, 21대 322): 의원 코드(`naas_cd` = 회의록 사진 파일명), 이름, 한자 이름, 선거구, API 정당(`party_plpt`, 참고용) | `fetch_members.py` (열린국회정보 `ALLNAMEMBER`; 연락처 필드 제외) |
+| `member_elected_party.csv` | 의원별 **당선 시 정당** 642명 (위키백과 「제20/21대 국회의원 목록」). API의 `PLPT_NM`은 나중 정당일 때가 있어 이 표를 출발점으로 씀 | `fetch_party_events.py` |
+| `member_party_events_fixes.csv` | 위키 변동표의 손 정정(현재 1건: 민형배 복당 2022-04-26 → 2023-04-26). 행마다 사유·출처 | 수작업 |
+| `member_party_events.csv` | 20·21대 의원 당적 변동 459건(개인 탈당·입당·제명 342, 의석 획득 42, 의석 상실 55, 정당 단위 합당·개명 20). 날짜·이름·위키 문서명(동명이인 구분)·이전→이후 정당·사유 | `fetch_party_events.py` (출처: 한국어 위키백과, CC BY-SA 4.0, 판 번호 `source_rev`) |
+| `api/wiki_raw/` | 위 표의 원본 위키 문서(판 고정 캐시) | `fetch_party_events.py` |
 
 ## 저장소에 없는 것 (각자 생성하거나 따로 공유)
 
 | 경로 | 내용 | 크기 |
 |---|---|---|
-| `raw/<CONFER_NUM>.html.gz` | 회의록 원문 HTML | 전체 약 1 GB 예상(회의당 약 120 KB) |
+| `raw/<CONFER_NUM>.html.gz` | 회의록 원문 HTML | 전체 약 5–6 GB 예상(실측 회의당 약 770 KB) |
 | `speeches.jsonl.gz` | 전체 파싱 결과 | |
 | `api/meetings_raw/`, `api/specs/` | API 원시 응답 캐시, 명세서 xlsx | 약 126 MB |
 
@@ -34,7 +40,7 @@
 | `text` | 공백을 정리한 발언 본문 |
 
 정당은 들어 있지 않습니다. 회의록 원문에 정당이 없고 API도 날짜별 당적을 주지 않으므로, 의원별 당적 변경 이벤트표
-`member_party_events.csv`(예정)와 정당 계보표 `party_lineage.csv`를 조인해 날짜별 당적을 붙일 예정입니다(`docs/DATA_SOURCES.md`).
+`member_party_events.csv`와 정당 계보표 `party_lineage.csv`를 조인해 날짜별 당적을 붙일 예정입니다(`docs/DATA_SOURCES.md`).
 
 ## 출처·이용 조건
 

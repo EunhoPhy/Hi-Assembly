@@ -42,6 +42,7 @@ PARTY_NAMES = [
     "한나라당", "새누리당", "새누리", "자유 한국당", "한국당", "자한당", "미래 통합당", "통합당", "미통당",
     "국민의힘", "국힘당", "국힘", "미래 한국당", "국민의미래", "바른정당", "바른당", "새로운 보수당", "새보수당",
     "늘푸른 한국당", "대한 애국당", "우리 공화당", "친박 신당", "자유 통일당", "기독 자유 통일당",
+    "자유 공화당", "전진당", "한국 경제당",
     # democratic lineage and satellites
     "새천년 민주당", "열린 우리당", "통합 민주당", "민주 통합당", "새정치 민주연합", "새정치연합",
     "더불어 민주당", "민주당", "더불어 시민당", "시민당", "열린 민주당", "열민당", "더불어 민주연합",
@@ -50,13 +51,14 @@ PARTY_NAMES = [
     "개혁 신당", "새로운미래", "시대전환", "미래당", "한국의희망",
     # progressive parties
     "민주 노동당", "통합 진보당", "진보 정의당", "정의당", "녹색 정의당", "녹색당", "민중당", "진보당",
-    "기본 소득당", "조국 혁신당", "사회 민주당",
+    "기본 소득당", "조국 혁신당", "사회 민주당", "새민중정당", "새진보연합",
     # others cited in debate
     "국가 혁명당", "국가 혁명 배당금당", "자유 선진당", "선진 통일당", "자민련",
 ]
 # Raw patterns: the 2018–2020 floor group of 민주평화당+정의당 (its name carries 평화 and 정의), and
-# 더민주, which must not eat "더민주적" ("more democratic").
-GROUP_PATTERNS = [r"평화와\s?정의의\s?의원\s?모임", r"평화와\s?정의", r"더민주(?![적주화성])"]
+# 더민주(당), which must not eat "더민주적" ("more democratic").
+GROUP_PATTERNS = [r"평화와\s?정의의\s?의원\s?모임", r"평화와\s?정의", r"더민주당?(?![적주화성])",
+                  r"미래를\s?향한\s?전진\s?4\.0"]
 
 # Names that are also ordinary phrases: masked only inside [from, to] (ISO dates, inclusive).
 # 시대전환 "transition of an era"; 새로운미래 / 국민의미래 are phrases when unspaced in old text.

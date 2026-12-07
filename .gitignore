@@ -11,6 +11,8 @@ dataset/
 data/raw/
 data/api/meetings_raw/
 data/api/specs/
+# ALLNAMEMBER raw rows carry staff names, e-mails and phone numbers; data/api/members.csv keeps what we use
+data/api/allnamember_raw.json
 # secrets
 .env
 .env.*

@@ -17,7 +17,7 @@
 | `docs/api_specs/` | 국회 | 열린국회정보 Open API 명세서(xls) | |
 | `docs/MASKING.md` | 국회 | 정당명·여야 표현 마스킹 규칙과 판단 근거 | |
 | `src/core/` | 공용 | PPMI → SVD 임베딩, 시기 정렬, 비교 모델(B0–B3), 합성 주입 검증(`synthetic.py`) | [src/core/README.md](src/core/README.md) |
-| `src/assembly/` | 국회 | 정당명 마스킹(`masking.py`), 위원회 계보(`committees.py`) | 각 파일 머리 주석 |
+| `src/assembly/` | 국회 | 정당명 마스킹(`masking.py`), 위원회 계보(`committees.py`), 발언자→의원→날짜별 정당(`parties.py`) | 각 파일 머리 주석 |
 | `tests/` | 국회 | 단위 테스트(`python -m pytest tests -q`) | |
 | `report/sections/` | 국회 | 보고서 원고 절(마크다운). docx 생성기가 가져다 씀 | |
 | `archive/sillok_v0/` | 실록(보관) | 실록 v0 코드·결과·보고서 | [archive/README.md](archive/README.md) |
@@ -32,10 +32,11 @@
 - [ ] 전체 크롤링 (1회의당 1.5초 이상 간격, 약 3시간 이상)
 - [x] 정당명 마스킹 모듈 + 단위 테스트 (`src/assembly/masking.py`)
 - [x] 위원회 계보표 `data/committee_lineage.csv` (7,293회의 전부 층위에 배정됨)
-- [x] 정당 계보표 `data/party_lineage.csv` (**진영 열은 비어 있음: 팀 합의 후 채움**, `verified=check`인 날짜는 확인 필요)
+- [x] 정당 계보표 `data/party_lineage.csv` (**진영 열은 비어 있음: 팀 합의 후 채움**; 날짜는 2026-12-07 언론·위키백과로 확인, `verified` 열 참고)
 - [x] 합성 주입 검증 틀을 공용 엔진으로 이식 (`src/core/synthetic.py`, 양성·음성 대조)
 - [x] 보고서 절 "LLM을 택하지 않은 이유" (`report/sections/why_not_llm.md`)
-- [ ] 의원별 당적 변경 이벤트표 `data/member_party_events.csv` (어떤 API도 임기 중 탈당·입당 날짜를 주지 않아 직접 만들어야 함)
+- [x] 의원별 당적 변경표 `data/member_party_events.csv` (459건, 한국어 위키백과 의석 변동 표에서 파싱)
+- [x] 발언자 → 의원 → 날짜별 정당 조인 (`src/assembly/parties.py`; 의원 발언 99.99% 연결, 위키 의석수와 194일 중 183일 일치)
 - [ ] 진영×시기 임베딩 → 비교 모델 대비 검증 → 보고서 생성기
 
 ## 설치
