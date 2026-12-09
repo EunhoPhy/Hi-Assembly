@@ -45,8 +45,10 @@
 - [x] 보고서 절 "LLM을 택하지 않은 이유" (`report/sections/why_not_llm.md`)
 - [x] 의원별 당적 변경표 `data/member_party_events.csv` (459건, 한국어 위키백과 의석 변동 표에서 파싱)
 - [x] 발언자 → 의원 → 날짜별 정당 조인 (`src/assembly/parties.py`; 의원 발언 99.99% 연결, 위키 의석수와 194일 중 183일 일치)
+- [x] 날짜별 위원회 소속(사보임 이력) `data/committee_membership.csv` (열린국회정보 위원회 경력 API; 위원·위원장 역할 발언의 99.97%와 일치)
 - [x] 토크나이저 선택: Kiwi 내용어 + 접두사 결합 + 기관명 사용자 사전 (`src/assembly/tokenizer.py`, 근거 `docs/TOKENIZER.md`)
 - [ ] 사전 등록: 개념어 목록·개념군(불공정→공정?), 경계 정당의 진영, 사건 날짜 (**팀 결정**)
+- [ ] 언어모델 비교 모델 (설계 `docs/LM_COMPARISON.md`; 텍스트 주입 → L0 실측 → L1 DAPT)
 - [ ] 진영×시기 임베딩 → 비교 모델 대비 검증 → 보고서 생성기
 
 ## 설치

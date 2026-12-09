@@ -24,6 +24,8 @@
 | 5 | `parse_minutes.py` | `data/raw/` → `data/speeches.jsonl.gz` (발언 1개 = 1줄) | 불필요 |
 | 6 | `fetch_party_events.py` | 한국어 위키백과 의석 변동 표·의원 목록 → `data/member_party_events.csv`, `data/member_elected_party.csv` | 불필요 |
 | 7 | `fetch_members.py` | `ALLNAMEMBER` → `data/api/members.csv` (의원×대수) | 처음 한 번 필요(원본은 커밋 안 함) |
+| 8 | `fetch_committee_careers.py` | 「역대 국회의원 위원회 경력」·「국회의원 위원회 경력」 → `data/committee_membership.csv` (날짜별 위원회 소속 = 사보임 이력) | 캐시(`data/api/committee_careers_raw.json`)가 없을 때만 |
+| 9 | `check_committee_membership.py` | 위 표를 상임위·국감·예결 회의의 실제 발언자와 대조 → `results/committee_membership_check.json` | 불필요 |
 
 `assembly_api.py`는 1·3이 쓰는 API 클라이언트입니다. 키는 환경변수 `OpenAssembly`(또는 `ASSEMBLY_API_KEY`)에서만 읽고 출력하지 않습니다.
 

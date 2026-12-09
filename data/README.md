@@ -14,6 +14,7 @@
 | `api/endpoints.json`, `api/endpoints.txt` | 회의록·의원 관련 API의 호출 코드와 필드 | `spec_codes.py` |
 
 | `api/members.csv` | 20·21대 의원 642명×대수(20대 320, 21대 322): 의원 코드(`naas_cd` = 회의록 사진 파일명), 이름, 한자 이름, 선거구, API 정당(`party_plpt`, 참고용) | `fetch_members.py` (열린국회정보 `ALLNAMEMBER`; 연락처 필드 제외) |
+| `committee_membership.csv` | 20·21대 의원의 **날짜별 위원회 소속**(사보임 이력) 4,383행(20대 2,367, 21대 2,016; 의원 320·322명 전원): 의원 코드, 이름, 대수, 위원회명("제NN대" 접두 제거), 시작·종료일(포함). 상임위·특위·예결 모두 포함, 소위원회 구성은 없음. 회의록 대조 결과 `docs/DATA_SOURCES.md` | `scripts/p1_collect/fetch_committee_careers.py` (열린국회정보 `nqbeopthavwwfbekw` + `nyzrglyvagmrypezq`; 원본 `api/committee_careers_raw.json`) |
 | `member_elected_party.csv` | 의원별 **당선 시 정당** 642명 (위키백과 「제20/21대 국회의원 목록」). API의 `PLPT_NM`은 나중 정당일 때가 있어 이 표를 출발점으로 씀 | `fetch_party_events.py` |
 | `member_party_events_fixes.csv` | 위키 변동표의 손 정정(현재 1건: 민형배 복당 2022-04-26 → 2023-04-26). 행마다 사유·출처 | 수작업 |
 | `member_party_events.csv` | 20·21대 의원 당적 변동 459건(개인 탈당·입당·제명 342, 의석 획득 42, 의석 상실 55, 정당 단위 합당·개명 20). 날짜·이름·위키 문서명(동명이인 구분)·이전→이후 정당·사유 | `fetch_party_events.py` (출처: 한국어 위키백과, CC BY-SA 4.0, 판 번호 `source_rev`) |
