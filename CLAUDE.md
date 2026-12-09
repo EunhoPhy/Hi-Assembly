@@ -5,7 +5,8 @@
 > Assembly-minutes work: `scripts/p0_feasibility/` (Phase 0), `scripts/p1_collect/` (Phase 1), `data/`, `docs/DATA_SOURCES.md`, `docs/api_specs/`,
 > `scripts/p2_prep/` (tokenizer comparison, institution user dictionary), `results/` (Assembly result JSON),
 > `src/assembly/` (masking, committee lineage, `parties.py` speaker→member→party-on-date; analyse member-role speeches only;
-> `tokenizer.py` Kiwi content morphemes + prefix glue + `data/tokenizer_userdict.txt`, kiwipiepy pinned — docs/TOKENIZER.md), `src/core/synthetic.py` (injection with positive/negative controls), `tests/` (`python -m pytest tests -q`),
+> `tokenizer.py` Kiwi content morphemes + prefix glue + `data/tokenizer_userdict.txt`, kiwipiepy pinned — docs/TOKENIZER.md;
+> `text_inject.py` text-level injection for the LM benchmark — docs/LM_COMPARISON.md §3), `src/core/synthetic.py` (injection with positive/negative controls), `tests/` (`python -m pytest tests -q`),
 > `report/sections/` (report prose in Markdown). `data/party_lineage.csv` camp column stays empty until the team agrees.
 > Each top-level folder has a README.md for teammates (repo is shared publicly) — keep them in step when you add or move files.
 > Any change to `src/core/` must keep `archive/sillok_v0` passing `scripts/check_regression.py`.

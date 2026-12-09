@@ -1,0 +1,834 @@
+{
+ "n_speeches": 20000,
+ "content_tokens": 537495,
+ "p": 0.2,
+ "band": [
+  40,
+  400
+ ],
+ "pairs": [
+  [
+   "실무자",
+   "결재"
+  ],
+  [
+   "사태",
+   "변호사"
+  ],
+  [
+   "목소리",
+   "가치"
+  ],
+  [
+   "지시",
+   "일자리"
+  ],
+  [
+   "한계",
+   "소리"
+  ],
+  [
+   "산업부",
+   "최초"
+  ],
+  [
+   "실수",
+   "분야"
+  ],
+  [
+   "사과",
+   "별도"
+  ],
+  [
+   "권리",
+   "의도"
+  ],
+  [
+   "위치",
+   "청문회"
+  ],
+  [
+   "문구",
+   "노동부"
+  ],
+  [
+   "인체",
+   "적자"
+  ],
+  [
+   "어린이집",
+   "감사원"
+  ],
+  [
+   "세상",
+   "주변"
+  ],
+  [
+   "금년",
+   "내년"
+  ],
+  [
+   "불참",
+   "시범단"
+  ],
+  [
+   "요인",
+   "조직"
+  ],
+  [
+   "느낌",
+   "약속"
+  ],
+  [
+   "자격",
+   "주무관"
+  ],
+  [
+   "정관",
+   "잘못"
+  ],
+  [
+   "형식",
+   "비판"
+  ],
+  [
+   "안건",
+   "만약"
+  ],
+  [
+   "관심",
+   "문제점"
+  ],
+  [
+   "대기업",
+   "이름"
+  ],
+  [
+   "해명",
+   "사정"
+  ],
+  [
+   "단협",
+   "저출산"
+  ],
+  [
+   "좌석",
+   "음식"
+  ],
+  [
+   "여건",
+   "불이익"
+  ],
+  [
+   "검찰",
+   "역할"
+  ],
+  [
+   "본질",
+   "계열"
+  ]
+ ],
+ "thin": [
+  "방법",
+  "이익",
+  "세금",
+  "손실",
+  "최소한",
+  "사건",
+  "비중",
+  "고통",
+  "표현",
+  "해수부",
+  "민원",
+  "논리",
+  "어제",
+  "부서",
+  "미래"
+ ],
+ "topic": [
+  "방안",
+  "생명",
+  "이전",
+  "자신",
+  "판결"
+ ],
+ "R1_touched_share": 0.01994623205797263,
+ "R1_deleted_tokens": 10305,
+ "R1_rewritten_tokens": 416,
+ "removed_docs_C3": 2354,
+ "skipped_pairs": [
+  {
+   "kind": "positive",
+   "word": "산업부",
+   "donor": "최초",
+   "skipped": true,
+   "donor_rejected": 32,
+   "n_before": 84,
+   "n_lost": 18,
+   "n_rewritten": 0,
+   "p_real": 0.21428571428571427,
+   "expect_after": 66,
+   "donor_before": 56,
+   "donor_free": 39,
+   "donor_expect_after": 54
+  },
+  {
+   "kind": "positive",
+   "word": "인체",
+   "donor": "적자",
+   "skipped": true,
+   "donor_rejected": 3,
+   "n_before": 55,
+   "n_lost": 11,
+   "n_rewritten": 0,
+   "p_real": 0.2,
+   "expect_after": 44,
+   "donor_before": 45,
+   "donor_free": 32,
+   "donor_expect_after": 45
+  }
+ ],
+ "R1_collateral": {
+  "n_words": 1776,
+  "q": 0.020739834398890388,
+  "median_loss": 0.017094017094017096,
+  "p90_loss": 0.05128205128205128,
+  "flagged": 3,
+  "flagged_share": 0.0016891891891891893,
+  "flagged_top": [
+   [
+    "국민",
+    1105,
+    0.052
+   ],
+   [
+    "수사",
+    96,
+    0.125
+   ],
+   [
+    "무해",
+    20,
+    0.3
+   ]
+  ],
+  "jsd_bits": 5.3517810381643486e-05,
+  "pass": true
+ },
+ "R2": {
+  "n": 416,
+  "recovered": 416,
+  "recovery_rate": 1.0,
+  "particle_checked": 260,
+  "particle_mismatch": 0,
+  "failures": []
+ },
+ "items": [
+  {
+   "kind": "topic",
+   "word": "방안",
+   "stratum": "복지",
+   "stratum_docs": 2185,
+   "docs_removed": 437
+  },
+  {
+   "kind": "topic",
+   "word": "생명",
+   "stratum": "복지",
+   "stratum_docs": 1748,
+   "docs_removed": 350
+  },
+  {
+   "kind": "topic",
+   "word": "이전",
+   "stratum": "산자",
+   "stratum_docs": 2835,
+   "docs_removed": 567
+  },
+  {
+   "kind": "topic",
+   "word": "자신",
+   "stratum": "국정조사",
+   "stratum_docs": 2455,
+   "docs_removed": 491
+  },
+  {
+   "kind": "topic",
+   "word": "판결",
+   "stratum": "환노",
+   "stratum_docs": 2543,
+   "docs_removed": 509
+  },
+  {
+   "kind": "positive",
+   "word": "실무자",
+   "donor": "결재",
+   "skipped": false,
+   "donor_rejected": 1,
+   "n_before": 51,
+   "n_lost": 12,
+   "n_rewritten": 12,
+   "p_real": 0.23529411764705882,
+   "expect_after": 51,
+   "donor_before": 65,
+   "donor_free": 40,
+   "donor_expect_after": 53
+  },
+  {
+   "kind": "positive",
+   "word": "사태",
+   "donor": "변호사",
+   "skipped": false,
+   "donor_rejected": 2,
+   "n_before": 134,
+   "n_lost": 29,
+   "n_rewritten": 29,
+   "p_real": 0.21641791044776118,
+   "expect_after": 134,
+   "donor_before": 108,
+   "donor_free": 56,
+   "donor_expect_after": 77
+  },
+  {
+   "kind": "positive",
+   "word": "목소리",
+   "donor": "가치",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 42,
+   "n_lost": 8,
+   "n_rewritten": 8,
+   "p_real": 0.19047619047619047,
+   "expect_after": 42,
+   "donor_before": 57,
+   "donor_free": 37,
+   "donor_expect_after": 47
+  },
+  {
+   "kind": "positive",
+   "word": "지시",
+   "donor": "일자리",
+   "skipped": false,
+   "donor_rejected": 1,
+   "n_before": 144,
+   "n_lost": 29,
+   "n_rewritten": 29,
+   "p_real": 0.2013888888888889,
+   "expect_after": 144,
+   "donor_before": 128,
+   "donor_free": 76,
+   "donor_expect_after": 98
+  },
+  {
+   "kind": "positive",
+   "word": "한계",
+   "donor": "소리",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 49,
+   "n_lost": 10,
+   "n_rewritten": 10,
+   "p_real": 0.20408163265306123,
+   "expect_after": 49,
+   "donor_before": 53,
+   "donor_free": 29,
+   "donor_expect_after": 43
+  },
+  {
+   "kind": "positive",
+   "word": "산업부",
+   "donor": "최초",
+   "skipped": true,
+   "donor_rejected": 32,
+   "n_before": 84,
+   "n_lost": 18,
+   "n_rewritten": 0,
+   "p_real": 0.21428571428571427,
+   "expect_after": 66,
+   "donor_before": 56,
+   "donor_free": 39,
+   "donor_expect_after": 54
+  },
+  {
+   "kind": "positive",
+   "word": "실수",
+   "donor": "분야",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 31,
+   "n_lost": 6,
+   "n_rewritten": 6,
+   "p_real": 0.1935483870967742,
+   "expect_after": 31,
+   "donor_before": 173,
+   "donor_free": 128,
+   "donor_expect_after": 163
+  },
+  {
+   "kind": "positive",
+   "word": "사과",
+   "donor": "별도",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 106,
+   "n_lost": 23,
+   "n_rewritten": 23,
+   "p_real": 0.2169811320754717,
+   "expect_after": 106,
+   "donor_before": 82,
+   "donor_free": 72,
+   "donor_expect_after": 59
+  },
+  {
+   "kind": "positive",
+   "word": "권리",
+   "donor": "의도",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 40,
+   "n_lost": 9,
+   "n_rewritten": 9,
+   "p_real": 0.225,
+   "expect_after": 40,
+   "donor_before": 46,
+   "donor_free": 26,
+   "donor_expect_after": 37
+  },
+  {
+   "kind": "positive",
+   "word": "위치",
+   "donor": "청문회",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 57,
+   "n_lost": 11,
+   "n_rewritten": 11,
+   "p_real": 0.19298245614035087,
+   "expect_after": 57,
+   "donor_before": 131,
+   "donor_free": 64,
+   "donor_expect_after": 119
+  },
+  {
+   "kind": "positive",
+   "word": "문구",
+   "donor": "노동부",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 31,
+   "n_lost": 6,
+   "n_rewritten": 6,
+   "p_real": 0.1935483870967742,
+   "expect_after": 31,
+   "donor_before": 129,
+   "donor_free": 75,
+   "donor_expect_after": 119
+  },
+  {
+   "kind": "positive",
+   "word": "인체",
+   "donor": "적자",
+   "skipped": true,
+   "donor_rejected": 3,
+   "n_before": 55,
+   "n_lost": 11,
+   "n_rewritten": 0,
+   "p_real": 0.2,
+   "expect_after": 44,
+   "donor_before": 45,
+   "donor_free": 32,
+   "donor_expect_after": 45
+  },
+  {
+   "kind": "positive",
+   "word": "어린이집",
+   "donor": "감사원",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 48,
+   "n_lost": 10,
+   "n_rewritten": 10,
+   "p_real": 0.20833333333333334,
+   "expect_after": 48,
+   "donor_before": 67,
+   "donor_free": 38,
+   "donor_expect_after": 55
+  },
+  {
+   "kind": "positive",
+   "word": "세상",
+   "donor": "주변",
+   "skipped": false,
+   "donor_rejected": 1,
+   "n_before": 36,
+   "n_lost": 7,
+   "n_rewritten": 7,
+   "p_real": 0.19444444444444445,
+   "expect_after": 36,
+   "donor_before": 58,
+   "donor_free": 34,
+   "donor_expect_after": 51
+  },
+  {
+   "kind": "positive",
+   "word": "금년",
+   "donor": "내년",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 89,
+   "n_lost": 19,
+   "n_rewritten": 19,
+   "p_real": 0.21348314606741572,
+   "expect_after": 89,
+   "donor_before": 110,
+   "donor_free": 79,
+   "donor_expect_after": 90
+  },
+  {
+   "kind": "positive",
+   "word": "불참",
+   "donor": "시범단",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 64,
+   "n_lost": 14,
+   "n_rewritten": 14,
+   "p_real": 0.21875,
+   "expect_after": 64,
+   "donor_before": 58,
+   "donor_free": 44,
+   "donor_expect_after": 44
+  },
+  {
+   "kind": "positive",
+   "word": "요인",
+   "donor": "조직",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 47,
+   "n_lost": 9,
+   "n_rewritten": 9,
+   "p_real": 0.19148936170212766,
+   "expect_after": 47,
+   "donor_before": 117,
+   "donor_free": 62,
+   "donor_expect_after": 103
+  },
+  {
+   "kind": "positive",
+   "word": "느낌",
+   "donor": "약속",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 45,
+   "n_lost": 9,
+   "n_rewritten": 9,
+   "p_real": 0.2,
+   "expect_after": 45,
+   "donor_before": 134,
+   "donor_free": 74,
+   "donor_expect_after": 125
+  },
+  {
+   "kind": "positive",
+   "word": "자격",
+   "donor": "주무관",
+   "skipped": false,
+   "donor_rejected": 1,
+   "n_before": 90,
+   "n_lost": 18,
+   "n_rewritten": 18,
+   "p_real": 0.2,
+   "expect_after": 90,
+   "donor_before": 112,
+   "donor_free": 71,
+   "donor_expect_after": 92
+  },
+  {
+   "kind": "positive",
+   "word": "정관",
+   "donor": "잘못",
+   "skipped": false,
+   "donor_rejected": 2,
+   "n_before": 53,
+   "n_lost": 11,
+   "n_rewritten": 11,
+   "p_real": 0.20754716981132076,
+   "expect_after": 53,
+   "donor_before": 44,
+   "donor_free": 39,
+   "donor_expect_after": 32
+  },
+  {
+   "kind": "positive",
+   "word": "형식",
+   "donor": "비판",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 45,
+   "n_lost": 9,
+   "n_rewritten": 9,
+   "p_real": 0.2,
+   "expect_after": 45,
+   "donor_before": 36,
+   "donor_free": 22,
+   "donor_expect_after": 27
+  },
+  {
+   "kind": "positive",
+   "word": "안건",
+   "donor": "만약",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 37,
+   "n_lost": 8,
+   "n_rewritten": 8,
+   "p_real": 0.21621621621621623,
+   "expect_after": 37,
+   "donor_before": 175,
+   "donor_free": 154,
+   "donor_expect_after": 160
+  },
+  {
+   "kind": "positive",
+   "word": "관심",
+   "donor": "문제점",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 171,
+   "n_lost": 41,
+   "n_rewritten": 41,
+   "p_real": 0.23976608187134502,
+   "expect_after": 171,
+   "donor_before": 113,
+   "donor_free": 84,
+   "donor_expect_after": 71
+  },
+  {
+   "kind": "positive",
+   "word": "대기업",
+   "donor": "이름",
+   "skipped": false,
+   "donor_rejected": 2,
+   "n_before": 216,
+   "n_lost": 44,
+   "n_rewritten": 44,
+   "p_real": 0.2037037037037037,
+   "expect_after": 216,
+   "donor_before": 102,
+   "donor_free": 93,
+   "donor_expect_after": 58
+  },
+  {
+   "kind": "positive",
+   "word": "해명",
+   "donor": "사정",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 91,
+   "n_lost": 19,
+   "n_rewritten": 19,
+   "p_real": 0.2087912087912088,
+   "expect_after": 91,
+   "donor_before": 43,
+   "donor_free": 38,
+   "donor_expect_after": 24
+  },
+  {
+   "kind": "positive",
+   "word": "단협",
+   "donor": "저출산",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 37,
+   "n_lost": 7,
+   "n_rewritten": 7,
+   "p_real": 0.1891891891891892,
+   "expect_after": 37,
+   "donor_before": 36,
+   "donor_free": 22,
+   "donor_expect_after": 29
+  },
+  {
+   "kind": "positive",
+   "word": "좌석",
+   "donor": "음식",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 34,
+   "n_lost": 7,
+   "n_rewritten": 7,
+   "p_real": 0.20588235294117646,
+   "expect_after": 34,
+   "donor_before": 46,
+   "donor_free": 26,
+   "donor_expect_after": 39
+  },
+  {
+   "kind": "positive",
+   "word": "여건",
+   "donor": "불이익",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 48,
+   "n_lost": 10,
+   "n_rewritten": 10,
+   "p_real": 0.20833333333333334,
+   "expect_after": 48,
+   "donor_before": 40,
+   "donor_free": 25,
+   "donor_expect_after": 28
+  },
+  {
+   "kind": "positive",
+   "word": "검찰",
+   "donor": "역할",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 85,
+   "n_lost": 21,
+   "n_rewritten": 21,
+   "p_real": 0.24705882352941178,
+   "expect_after": 85,
+   "donor_before": 274,
+   "donor_free": 228,
+   "donor_expect_after": 240
+  },
+  {
+   "kind": "positive",
+   "word": "본질",
+   "donor": "계열",
+   "skipped": false,
+   "donor_rejected": 0,
+   "n_before": 43,
+   "n_lost": 10,
+   "n_rewritten": 10,
+   "p_real": 0.23255813953488372,
+   "expect_after": 43,
+   "donor_before": 37,
+   "donor_free": 25,
+   "donor_expect_after": 27
+  },
+  {
+   "kind": "thin",
+   "word": "고통",
+   "n_before": 43,
+   "n_lost": 9,
+   "p_real": 0.20930232558139536,
+   "expect_after": 34
+  },
+  {
+   "kind": "thin",
+   "word": "논리",
+   "n_before": 45,
+   "n_lost": 10,
+   "p_real": 0.2222222222222222,
+   "expect_after": 35
+  },
+  {
+   "kind": "thin",
+   "word": "미래",
+   "n_before": 68,
+   "n_lost": 14,
+   "p_real": 0.20588235294117646,
+   "expect_after": 54
+  },
+  {
+   "kind": "thin",
+   "word": "민원",
+   "n_before": 41,
+   "n_lost": 8,
+   "p_real": 0.1951219512195122,
+   "expect_after": 33
+  },
+  {
+   "kind": "thin",
+   "word": "방법",
+   "n_before": 276,
+   "n_lost": 57,
+   "p_real": 0.20652173913043478,
+   "expect_after": 219
+  },
+  {
+   "kind": "thin",
+   "word": "부서",
+   "n_before": 68,
+   "n_lost": 14,
+   "p_real": 0.20588235294117646,
+   "expect_after": 54
+  },
+  {
+   "kind": "thin",
+   "word": "비중",
+   "n_before": 51,
+   "n_lost": 10,
+   "p_real": 0.19607843137254902,
+   "expect_after": 41
+  },
+  {
+   "kind": "thin",
+   "word": "사건",
+   "n_before": 193,
+   "n_lost": 41,
+   "p_real": 0.21243523316062177,
+   "expect_after": 152
+  },
+  {
+   "kind": "thin",
+   "word": "세금",
+   "n_before": 51,
+   "n_lost": 11,
+   "p_real": 0.21568627450980393,
+   "expect_after": 40
+  },
+  {
+   "kind": "thin",
+   "word": "손실",
+   "n_before": 80,
+   "n_lost": 16,
+   "p_real": 0.2,
+   "expect_after": 64
+  },
+  {
+   "kind": "thin",
+   "word": "어제",
+   "n_before": 47,
+   "n_lost": 9,
+   "p_real": 0.19148936170212766,
+   "expect_after": 38
+  },
+  {
+   "kind": "thin",
+   "word": "이익",
+   "n_before": 120,
+   "n_lost": 26,
+   "p_real": 0.21666666666666667,
+   "expect_after": 94
+  },
+  {
+   "kind": "thin",
+   "word": "최소한",
+   "n_before": 86,
+   "n_lost": 18,
+   "p_real": 0.20930232558139536,
+   "expect_after": 68
+  },
+  {
+   "kind": "thin",
+   "word": "표현",
+   "n_before": 109,
+   "n_lost": 22,
+   "p_real": 0.2018348623853211,
+   "expect_after": 87
+  },
+  {
+   "kind": "thin",
+   "word": "해수부",
+   "n_before": 117,
+   "n_lost": 23,
+   "p_real": 0.19658119658119658,
+   "expect_after": 94
+  }
+ ],
+ "seconds": 220
+}

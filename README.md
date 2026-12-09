@@ -24,7 +24,7 @@
 | `docs/physics_primer/` | 국회 | 입문서 그림(`make_figures.py`)과 팀 발표 자료(`물리_입문_발표.pptx`, `build_deck.js`) | |
 | `results/` | 국회 | 실험 결과 JSON(`tokenizers.json` 등) | [results/README.md](results/README.md) |
 | `src/core/` | 공용 | PPMI → SVD 임베딩, 시기 정렬, 비교 모델(B0–B3), 합성 주입 검증(`synthetic.py`) | [src/core/README.md](src/core/README.md) |
-| `src/assembly/` | 국회 | 정당명 마스킹(`masking.py`), 위원회 계보(`committees.py`), 발언자→의원→날짜별 정당(`parties.py`), 토크나이저(`tokenizer.py`) | 각 파일 머리 주석 |
+| `src/assembly/` | 국회 | 정당명 마스킹(`masking.py`), 위원회 계보(`committees.py`), 발언자→의원→날짜별 정당(`parties.py`), 토크나이저(`tokenizer.py`), LM 벤치마크용 텍스트 수준 합성 주입(`text_inject.py`) | 각 파일 머리 주석 |
 | `tests/` | 국회 | 단위 테스트(`python -m pytest tests -q`) | |
 | `report/sections/` | 국회 | 보고서 원고 절(마크다운). docx 생성기가 가져다 씀 | |
 | `archive/sillok_v0/` | 실록(보관) | 실록 v0 코드·결과·보고서 | [archive/README.md](archive/README.md) |
@@ -48,7 +48,8 @@
 - [x] 날짜별 위원회 소속(사보임 이력) `data/committee_membership.csv` (열린국회정보 위원회 경력 API; 위원·위원장 역할 발언의 99.97%와 일치)
 - [x] 토크나이저 선택: Kiwi 내용어 + 접두사 결합 + 기관명 사용자 사전 (`src/assembly/tokenizer.py`, 근거 `docs/TOKENIZER.md`)
 - [ ] 사전 등록: 개념어 목록·개념군(불공정→공정?), 경계 정당의 진영, 사건 날짜 (**팀 결정**)
-- [ ] 언어모델 비교 모델 (설계 `docs/LM_COMPARISON.md`; 텍스트 주입 → L0 실측 → L1 DAPT)
+- [x] 텍스트 수준 합성 주입 + 단위 테스트 (`src/assembly/text_inject.py`; 표본에서 R2 복원 100%, 조사 불일치 0. R1은 편집 비율 대신 손대지 않은 단어의 부수 손실로 판정(통과), `docs/LM_COMPARISON.md` 3.3절)
+- [ ] 언어모델 비교 모델 (설계 `docs/LM_COMPARISON.md`; L0 실측 → L1 DAPT)
 - [ ] 진영×시기 임베딩 → 비교 모델 대비 검증 → 보고서 생성기
 
 ## 설치
