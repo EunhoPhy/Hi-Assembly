@@ -18,6 +18,7 @@
 | `docs/api_specs/` | 국회 | 열린국회정보 Open API 명세서(xls) | |
 | `docs/MASKING.md` | 국회 | 정당명·여야 표현 마스킹 규칙과 판단 근거 | |
 | `docs/TOKENIZER.md` | 국회 | 토크나이저 비교 결과와 선택 근거, 사전 등록에서 정할 개념군 | |
+| `docs/LM_COMPARISON.md` | 국회 | 언어모델 비교 모델(L1 도메인 적응 인코더, L2 선택) 설계, 텍스트 수준 합성 주입, 계산 자원 | |
 | `docs/GATE_COUNTS.md` | 국회 | 장 반전 설계 관문 집계 결과: 후보 개념어별 진영 × 정권 교체 전후 화자·용례 수, '공정' 2019 사건 연구, 거울 사건 후보 | |
 | `docs/PHYSICS_PRIMER.md` | 국회 | 비전공자용 물리 입문: 두 진영 이징 모델, 문턱·대칭 깨짐·히스테리시스 유도, 역문제 = 로지스틱 회귀 | |
 | `docs/physics_primer/` | 국회 | 입문서 그림(`make_figures.py`)과 팀 발표 자료(`물리_입문_발표.pptx`, `build_deck.js`) | |

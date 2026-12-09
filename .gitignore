@@ -19,3 +19,7 @@ data/api/allnamember_raw.json
 data/speeches.jsonl.gz
 # crawl/run logs of the Assembly project (archive/sillok_v0/logs is kept)
 /logs/
+
+# LM weights/checkpoints trained on the minutes are never published (docs/LM_COMPARISON.md §0); embedding caches are large
+models/
+lm_cache/
