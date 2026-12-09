@@ -25,13 +25,14 @@ from __future__ import annotations
 import numpy as np
 from sklearn.metrics import roc_auc_score
 
-from .baselines import freq_scores, ppmi_raw_scores, random_scores, unaligned_scores
+from .baselines import fightin_words_scores, freq_scores, ppmi_raw_scores, random_scores, unaligned_scores
 from .embed import PeriodSVD, TemporalReferencing, align_chain, cos_dist, local_neighbourhood
 
-METHODS = ["random", "freq", "unaligned", "ppmi_raw", "procrustes", "tr", "tr_ln"]
+METHODS = ["random", "freq", "fightin", "unaligned", "ppmi_raw", "procrustes", "tr", "tr_ln"]
 METHOD_LABEL = {
     "random": "B0 무작위",
     "freq": "B1 빈도변화",
+    "fightin": "B4 Fightin' Words(로그 오즈비, 정보적 사전분포)",
     "unaligned": "B2 비정렬 SVD",
     "ppmi_raw": "B3 PPMI 문맥벡터(SVD 없음)",
     "procrustes": "M1 SVD+Procrustes",
@@ -62,6 +63,8 @@ class Fitted:
             return random_scores(self.V, rng)
         if method == "freq":
             return freq_scores(ca, cb, self.N[a], self.N[b])
+        if method == "fightin":
+            return fightin_words_scores(ca, cb)
         if method == "unaligned":
             return unaligned_scores(self.ps.vecs[a], self.ps.vecs[b])
         if method == "ppmi_raw":

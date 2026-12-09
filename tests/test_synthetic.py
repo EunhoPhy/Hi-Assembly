@@ -72,6 +72,7 @@ def test_trial_separates_positive_and_controls(corpus):
         assert auc_f[m] > 0.75, (m, auc_f[m])      # not fooled by a pure frequency shift
     assert auc["freq"] < 0.75                        # B1: target frequency was kept
     assert auc_f["freq"] < 0.25                      # B1 ranks frequency-only words as "split"
+    assert auc["fightin"] < 0.75 and auc_f["fightin"] < 0.25   # B4 is a frequency measure too
     assert 0.2 < auc["random"] < 0.8
 
 
@@ -91,3 +92,17 @@ def test_matches_archive_injection(corpus):
     a = exp._inject_ids(groups["B"], pairs, 0.4, np.random.default_rng(7), stoi)
     b = inject_ids(groups["B"], pairs, 0.4, np.random.default_rng(7), stoi)
     assert all(np.array_equal(x["ids"], y["ids"]) for x, y in zip(a, b))
+
+
+def test_fightin_words_formula():
+    from core.baselines import fightin_words_scores
+    ca = np.array([100, 100, 10, 0, 500])
+    assert np.allclose(fightin_words_scores(ca, ca), 0)                       # same use → 0
+    cb = np.array([100, 300, 10, 0, 500])
+    s = fightin_words_scores(ca, cb)
+    assert np.allclose(s, fightin_words_scores(cb, ca))                       # symmetric
+    assert s[1] > s[0] and s[1] > s[2] and s[3] == 0   # the shifted word beats the unshifted ones (word 4 also
+    # moves: its share drops when the total grows, and with 500 occurrences that is significant too)
+    # z penalises rare words: same 3× ratio on 10 vs 1000 occurrences
+    r = fightin_words_scores(np.array([10, 1000, 5000]), np.array([30, 3000, 5000]))
+    assert r[1] > r[0]

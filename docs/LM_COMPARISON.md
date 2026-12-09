@@ -11,7 +11,7 @@
 |---|---|
 | 생성형 AI **API** 금지 | 외부 API를 부르지 않는다. 공개 가중치를 내려받아 우리 GPU에서 `transformers`로 직접 학습하고 추론한다. |
 | 생성형 AI 취지, 사칭 위험 | LM으로 **문장을 생성하지 않는다**. 문맥 임베딩과 확률을 읽는 측정 도구로만 쓴다. 회의록으로 학습한 가중치는 저장소에 올리지 않는다(`.gitignore`). |
-| 비교 모델 필수 | LM은 기존 B0–B3, M1–M3와 **같은 데이터, 같은 합성 주입, 같은 지표**로 비교한다. |
+| 비교 모델 필수 | LM은 기존 B0–B4, M1–M3와 **같은 데이터, 같은 합성 주입, 같은 지표**로 비교한다. B4(Fightin' Words, 2026-12-10 추가)는 정치 텍스트에서 널리 쓰는 빈도 기반 표준 지표다. |
 | 범위 밖 모델은 선택 이유 필요 | 1절과 7절의 판정 규칙을 보고서에 그대로 옮긴다. |
 
 공지가 LLM을 직접 언급하지는 않는다. "API가 아닌 로컬 모델은 허용"이라는 해석은 우리의 해석이다. 조교에게 한 줄로 확인받으면 위험이 사라진다.
@@ -220,6 +220,9 @@ GPU 실효 처리량은 약 8 TFLOPS로 잡는다(노트북 fp16 텐서 성능 �
 - Giulianelli, Del Tredici & Fernández 2020. Analysing Lexical Semantic Change with Contextualised Word Representations. ACL.
 - Kutuzov & Giulianelli 2020. UiO-UvA at SemEval-2020 Task 1: Contextualised Embeddings for Lexical Semantic Change Detection.
 - Shoemark et al. 2019. Room to Glo: A Systematic Comparison of Semantic Change Detection Approaches with Word Embeddings. EMNLP.
+- Monroe, Colaresi & Quinn 2008. Fightin' Words: Lexical Feature Selection and Evaluation for Identifying the Content of Political Conflict. Political Analysis 16(4). (B4)
+- Azarbonyad et al. 2017. Words are Malleable: Computing Semantic Shifts in Political and Media Discourse. CIKM. (관점별 의미 차이, 선행연구)
+- Rheault & Cochrane 2020. Word Embeddings for the Analysis of Ideological Placement in Parliamentary Corpora. Political Analysis 28(1). (선행연구)
 - Gururangan et al. 2020. Don't Stop Pretraining: Adapt Language Models to Domains and Tasks. ACL.
 - Hanley & McNeil 1982 (AUC 표준오차); DeLong et al. 1988 (쌍체 AUC 비교).
 - 모델 라이선스(`klue/roberta-base`, `Qwen2.5-0.5B`)는 L0에서 모델 카드로 확인해 이 문서에 적는다.
