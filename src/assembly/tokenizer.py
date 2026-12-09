@@ -25,6 +25,10 @@ MASK_RE = re.compile(r"(〈정당〉|〈여야〉)")
 SENT_RE = re.compile(r"(?<=[.?!…])\s+|\n+")
 CONTENT = {"NNG", "NNP", "NR", "XR", "SL", "SH", "MAG", "VV", "VA"}
 NOUNS = {"NNG", "NNP", "XR"}
+# User-word score. With the default 0, Kiwi still splits a full name when an honorific follows the next word:
+# "보건복지부 장관님" → 보건/복지/부 (but "보건복지부 장관" → 보건복지부). 5 fixes this without merging spaced text
+# ("보건 복지 정책" stays three words); tests/test_tokenizer.py checks both.
+USER_SCORE = 5.0
 USERDICT = Path(__file__).resolve().parents[2] / "data" / "tokenizer_userdict.txt"
 
 
@@ -40,7 +44,7 @@ class Tokenizer:
             self.user_words = [ln.strip() for ln in userdict.read_text(encoding="utf-8").splitlines()
                                if ln.strip() and not ln.startswith("#")]
             for w in self.user_words:
-                self.kiwi.add_user_word(w, "NNP")
+                self.kiwi.add_user_word(w, "NNP", USER_SCORE)
 
     def _morphs(self, tokens):
         out, prefix = [], ""
@@ -53,6 +57,38 @@ class Tokenizer:
                 form = t.form + "다" if tag in ("VV", "VA") else t.form
                 out.append(prefix + form if prefix and tag in NOUNS else form)
             prefix = ""
+        return out
+
+    def spans(self, text: str, next_tag: bool = False) -> list[tuple]:
+        """Same tokens as ``__call__``, as (token, tag, start, end) with character offsets into ``text``.
+        A prefix-glued noun spans prefix + noun; a mask has tag "MASK"; VV/VA span the stem only.
+        With ``next_tag`` a fifth field gives the tag of the next Kiwi morpheme of any kind ("END" at the end):
+        src/assembly/text_inject.py uses it to tell a free-standing noun (복지가) from one inside a derived
+        verb or compound (개발하면, 개발목적)."""
+        out, off = [], 0
+        for part in MASK_RE.split(text):
+            if part and MASK_RE.fullmatch(part):
+                out.append((part, "MASK", off, off + len(part)) + (("END",) if next_tag else ()))
+            elif part:
+                pstart = None
+                toks = self.kiwi.tokenize(part)
+                for j, t in enumerate(toks):
+                    tag = t.tag.split("-")[0]
+                    if tag == "XPN":
+                        pstart = t.start if pstart is None else pstart
+                        continue
+                    if tag in CONTENT:
+                        glued = pstart is not None and tag in NOUNS
+                        s = off + (pstart if glued else t.start)
+                        form = t.form + "다" if tag in ("VV", "VA") else t.form
+                        if glued:
+                            form = text[s:off + t.start] + t.form
+                        item = (form, tag, s, off + t.start + t.len)
+                        if next_tag:
+                            item += (toks[j + 1].tag.split("-")[0] if j + 1 < len(toks) else "END",)
+                        out.append(item)
+                    pstart = None
+            off += len(part)
         return out
 
     def __call__(self, text: str) -> list[str]:

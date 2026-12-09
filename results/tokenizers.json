@@ -22,7 +22,7 @@
  ],
  "results": {
   "A eojeol": {
-   "chars_per_s": 7135000,
+   "chars_per_s": 6601338,
    "tokens": 622229,
    "types": 110469,
    "types_ge20": 3514,
@@ -310,7 +310,7 @@
    }
   },
   "B eojeol-josa": {
-   "chars_per_s": 3114406,
+   "chars_per_s": 2856857,
    "tokens": 622229,
    "types": 71075,
    "types_ge20": 3352,
@@ -598,10 +598,10 @@
    }
   },
   "C kiwi-content": {
-   "chars_per_s": 62682,
-   "tokens": 517746,
-   "types": 19849,
-   "types_ge20": 2848,
+   "chars_per_s": 55908,
+   "tokens": 517723,
+   "types": 19847,
+   "types_ge20": 2849,
    "deterministic": true,
    "mask_preserved": 1.0,
    "concept": {
@@ -623,10 +623,10 @@
     },
     "복지": {
      "string": 370,
-     "token": 168,
-     "recall": 0.454,
+     "token": 162,
+     "recall": 0.438,
      "string_free": 284,
-     "recall_free": 0.592,
+     "recall_free": 0.57,
      "spread": 24,
      "top_types": [
       "복지",
@@ -639,18 +639,18 @@
     },
     "시장": {
      "string": 402,
-     "token": 354,
-     "recall": 0.881,
+     "token": 353,
+     "recall": 0.878,
      "string_free": 380,
-     "recall_free": 0.932,
+     "recall_free": 0.929,
      "spread": 23,
      "top_types": [
       "시장",
       "서울시장",
       "부시장",
+      "부산시장",
       "서문시장",
-      "울산시장",
-      "부산시장"
+      "울산시장"
      ]
     },
     "규제": {
@@ -870,7 +870,7 @@
    }
   },
   "D kiwi-all": {
-   "chars_per_s": 62246,
+   "chars_per_s": 56222,
    "tokens": 1279916,
    "types": 20898,
    "types_ge20": 3214,
@@ -1132,7 +1132,7 @@
    }
   },
   "E soynlp-L": {
-   "chars_per_s": 1528259,
+   "chars_per_s": 1411257,
    "tokens": 790699,
    "types": 75970,
    "types_ge20": 4286,
