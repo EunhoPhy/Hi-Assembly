@@ -9,7 +9,7 @@
 | `speeches_sample.jsonl.gz` | **테스트 데이터.** 검증용 9개 회의(회의 유형별)의 발언 7,235건 (회의 ID는 `scripts/README.md`) | `parse_minutes.py --ids …` |
 | `api/meetings.csv` | 20·21대 회의 목록 7,293개. `CONFER_NUM`이 크롤링 ID | `fetch_meetings.py` |
 | `committee_lineage.csv` | 상임위 계보표. 이름이 바뀐 위원회(미방→과방, 안행→행안, 산업→산자, 교문→교육·문체)를 하나의 분석 층위(`stratum`)로 묶음. 소위·특위는 `src/assembly/committees.py`가 규칙으로 처리 | 수작업 (날짜 근거: 국회법 법률 제14840호·제15713호 제37조, 회의 날짜) |
-| `party_lineage.csv` | 정당 계보표(정당 1개 = 1행): 창당·종료일, 합당·개명 후계, 위성정당의 모정당, 약칭. **`camp`(진영) 열은 팀 합의 전까지 비워 둠.** `verified`: `news` 언론 보도로 확인, `wiki` 위키백과만, `month` 월까지만 확인, `conflict` 자료끼리 날짜가 다름(`note`에 양쪽 기재) | 수작업 |
+| `party_lineage.csv` | 정당 계보표(정당 1개 = 1행): 창당·종료일, 합당·개명 후계, 위성정당의 모정당, 약칭. **진영:** `camp`(본 분석: `con` 보수 계열, `dem` 민주 계열, `other` 제외), `camp_wide`(민감도: `con`/`pro`/`third`/`none`). 2026-12-14 사전 등록(`docs/PREREGISTRATION.md` 2절). `verified`: `news` 언론 보도로 확인, `wiki` 위키백과만, `month` 월까지만 확인, `conflict` 자료끼리 날짜가 다름(`note`에 양쪽 기재) | 수작업 |
 | `api/catalog.json`, `api/catalog_filtered.txt` | 열린국회정보 Open API 목록 | `fetch_catalog.py` |
 | `api/endpoints.json`, `api/endpoints.txt` | 회의록·의원 관련 API의 호출 코드와 필드 | `spec_codes.py` |
 

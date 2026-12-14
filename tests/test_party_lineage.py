@@ -43,9 +43,20 @@ def test_satellites_end_in_their_main_party(rows):
             assert r["successor"] == r["satellite_of"], r["party"]
 
 
-def test_camp_column_left_for_the_team(rows):
-    # 진영 배정은 팀 합의 사항: until agreed, the column stays empty.
-    assert all(r["camp"] == "" for r in rows.values())
+def test_camps_as_preregistered(rows):
+    # docs/PREREGISTRATION.md §2 (2026-12-14): two main lineages only; the wide split is a sensitivity analysis
+    assert {r["camp"] for r in rows.values()} == {"con", "dem", "other"}
+    assert {r["camp_wide"] for r in rows.values()} == {"con", "pro", "third", "none"}
+    con = {p for p, r in rows.items() if r["camp"] == "con"}
+    dem = {p for p, r in rows.items() if r["camp"] == "dem"}
+    assert con == {"새누리당(2012)", "자유한국당", "미래통합당", "국민의힘", "미래한국당", "국민의미래"}
+    assert dem == {"더불어민주당", "더불어시민당", "더불어민주연합", "열린민주당"}
+    for p, r in rows.items():
+        if r["satellite_of"]:                          # a satellite shares its main party's camp
+            assert r["camp"] == rows[r["satellite_of"]]["camp"], p
+        if r["camp"] != "other":                       # the narrow camps sit inside the wide ones
+            assert r["camp_wide"] == {"con": "con", "dem": "pro"}[r["camp"]], p
+    assert rows["무소속"]["camp_wide"] == "none"
 
 
 def test_every_name_and_alias_is_masked(rows):

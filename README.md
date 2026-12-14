@@ -18,6 +18,8 @@
 | `docs/api_specs/` | 국회 | 열린국회정보 Open API 명세서(xls) | |
 | `docs/MASKING.md` | 국회 | 정당명·여야 표현 마스킹 규칙과 판단 근거 | |
 | `docs/TOKENIZER.md` | 국회 | 토크나이저 비교 결과와 선택 근거, 사전 등록에서 정할 개념군 | |
+| `docs/PREREGISTRATION.md` | 국회 | **1단계 사전 등록**(2026-12-14): 자료 범위, 진영, 개념어와 선정 규칙, 사건 날짜, 측정, 가설 P1–P4와 판정 기준. 변경은 부록으로만 | |
+| `docs/COMPARISON_MODELS.md` | 국회 | 비교 모델 후보 전체(B0–B4, M1–M3, L1/L2, 교체 교차 분류기, 이징 모델 비교, 쓰지 않은 후보와 이유)와 참고문헌 모음 | |
 | `docs/LM_COMPARISON.md` | 국회 | 언어모델 비교 모델(L1 도메인 적응 인코더, L2 선택) 설계, 텍스트 수준 합성 주입, 계산 자원 | |
 | `docs/GATE_COUNTS.md` | 국회 | 장 반전 설계 관문 집계 결과: 후보 개념어별 진영 × 정권 교체 전후 화자·용례 수, '공정' 2019 사건 연구, 거울 사건 후보 | |
 | `docs/PHYSICS_PRIMER.md` | 국회 | 비전공자용 물리 입문: 두 진영 이징 모델, 문턱·대칭 깨짐·히스테리시스 유도, 역문제 = 로지스틱 회귀 | |
@@ -40,14 +42,15 @@
 - [ ] 전체 크롤링 (1회의당 1.5초 이상 간격, 약 3시간 이상)
 - [x] 정당명 마스킹 모듈 + 단위 테스트 (`src/assembly/masking.py`)
 - [x] 위원회 계보표 `data/committee_lineage.csv` (7,293회의 전부 층위에 배정됨)
-- [x] 정당 계보표 `data/party_lineage.csv` (**진영 열은 비어 있음: 팀 합의 후 채움**; 날짜는 2026-12-07 언론·위키백과로 확인, `verified` 열 참고)
+- [x] 정당 계보표 `data/party_lineage.csv` (진영 `camp`·`camp_wide` 열은 2026-12-14 사전 등록대로 채움; 날짜는 2026-12-07 언론·위키백과로 확인, `verified` 열 참고)
 - [x] 합성 주입 검증 틀을 공용 엔진으로 이식 (`src/core/synthetic.py`, 양성·음성 대조)
 - [x] 보고서 절 "LLM을 택하지 않은 이유" (`report/sections/why_not_llm.md`)
 - [x] 의원별 당적 변경표 `data/member_party_events.csv` (459건, 한국어 위키백과 의석 변동 표에서 파싱)
 - [x] 발언자 → 의원 → 날짜별 정당 조인 (`src/assembly/parties.py`; 의원 발언 99.99% 연결, 위키 의석수와 194일 중 183일 일치)
 - [x] 날짜별 위원회 소속(사보임 이력) `data/committee_membership.csv` (열린국회정보 위원회 경력 API; 위원·위원장 역할 발언의 99.97%와 일치)
 - [x] 토크나이저 선택: Kiwi 내용어 + 접두사 결합 + 기관명 사용자 사전 (`src/assembly/tokenizer.py`, 근거 `docs/TOKENIZER.md`)
-- [ ] 사전 등록: 개념어 목록·개념군(불공정→공정?), 경계 정당의 진영, 사건 날짜 (**팀 결정**)
+- [x] 사전 등록 1단계: 진영(주요 두 계열 + 민감도), 개념군(합치지 않음), 개념어 후보·선정 규칙, 사건 날짜, 가설 P1–P4 (`docs/PREREGISTRATION.md`)
+- [ ] 사전 등록 2단계: 의안 목록과 선정 기준 (의안 자료 수집 후, 의미 결과를 보기 전)
 - [x] 텍스트 수준 합성 주입 + 단위 테스트 (`src/assembly/text_inject.py`; 표본에서 R2 복원 100%, 조사 불일치 0. R1은 편집 비율 대신 손대지 않은 단어의 부수 손실로 판정(통과), `docs/LM_COMPARISON.md` 3.3절)
 - [ ] 언어모델 비교 모델 (설계 `docs/LM_COMPARISON.md`; L0 실측 → L1 DAPT)
 - [ ] 진영×시기 임베딩 → 비교 모델 대비 검증 → 보고서 생성기
