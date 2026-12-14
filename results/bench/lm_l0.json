@@ -1,0 +1,22 @@
+{
+ "model": "klue/roberta-base",
+ "n_params": 110651648,
+ "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+ "torch": "2.14.1+cu126",
+ "transformers": "5.27.1",
+ "speeches": 20000,
+ "chars": 2727649,
+ "klue_tokens": 1378449,
+ "tokens_per_char": 0.5054,
+ "seq": 128,
+ "batch": 32,
+ "train_steps": 300,
+ "train_tokens_per_s": 19529,
+ "train_peak_vram_gb": 4.45,
+ "inference_tokens_per_s": 100201,
+ "inference_peak_vram_gb": 3.36,
+ "G0_pass": true,
+ "dapt_hours_50M": 0.71,
+ "dapt_hours_20M": 0.28,
+ "seconds": 495
+}

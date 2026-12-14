@@ -1,0 +1,12 @@
+# Optional GPU stack for the LM comparison (docs/LM_COMPARISON.md). Not needed for the main pipeline (requirements.txt).
+# Install into a separate environment, e.g. a clone of the main one:
+#   conda create --clone <main-env> -n lm
+#   pip install --index-url https://download.pytorch.org/whl/cu126 torch==2.14.1
+#   pip install -r requirements-lm.txt
+# Versions as measured in L0 (2026-12-14, RTX 4060 Laptop, CUDA 12.6 wheels, driver 571.96).
+torch==2.14.1
+transformers==5.27.1
+accelerate==1.16.0
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface-hub==2.7.0
