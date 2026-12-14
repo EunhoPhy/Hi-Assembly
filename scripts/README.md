@@ -86,3 +86,7 @@ python scripts/p2_prep/gate_counts.py           # 장 반전 설계 관문: 후�
 ```
 Kiwi(`kiwipiepy`)와 비교용 `soynlp`가 필요합니다(`pip install kiwipiepy==0.25.1 soynlp`). 결과와 선택 근거는
 `docs/TOKENIZER.md`에 있습니다. 둘 다 `data/speeches.jsonl.gz`를 읽으므로 크롤링이 끝나면 다시 돌립니다.
+
+## `p3_bench/` — 합성 주입 벤치마크 (P1)
+
+사용법과 파일 설명은 [p3_bench/README.md](p3_bench/README.md)에 있습니다. 설계는 `docs/LM_COMPARISON.md` 3절(3.6절이 구현하면서 정한 것)입니다.

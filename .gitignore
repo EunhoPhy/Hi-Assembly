@@ -24,3 +24,4 @@ data/speeches.jsonl.gz
 models/
 lm_cache/
 data/tokens/
+data/bench/

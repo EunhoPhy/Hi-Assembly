@@ -7,11 +7,21 @@ are passed in and edited; group A is left as it is.
 
 Items (all words are common nouns, Kiwi tag NNG, as the tokenizer emits them):
   positive (t, d)   delete a fraction p of t's occurrences **with their whole sentence**; then rewrite as many
-                    occurrences of donor d as t occurrences were lost, so t's frequency is unchanged but that
-                    share of its B-usages now carries d's meaning. Planted split.
+                    occurrences of donor d as t lost through its own deletions, so that share of its B-usages now
+                    carries d's meaning. Planted split. Occurrences t loses because a sentence was deleted for another
+                    item are background thinning, as for every untouched word: they are not replaced, so t's
+                    frequency moves only by that background rate (2026-12-14; before, they were replaced too, which
+                    raised the planted share far above p when many items share a corpus).
   C2  thin w        delete a fraction p of w's occurrences with their sentences. Frequency moves, meaning not.
   C3  topic w       remove a fraction p of B's documents in the committee stratum where w is most frequent.
                     Mimics camps speaking in different committees; meaning does not change.
+  C3  strata {s: p} (benchmark form, 2026-12-14) remove a fraction p of B's documents of stratum s directly; the
+                    caller then takes the words most concentrated in s as C3 items. With ~20 strata, 100 per-word
+                    removals would take most of B away; a few stratum removals give many C3 items cheaply.
+
+``p`` is one fraction for all items or a mapping word → fraction (targets and C2 words), so one corpus can hold
+items at several p. ``parse`` (optional) replaces the serial parser: ``parse(items, words) -> {i: _Doc}`` for
+``items`` = [(doc index, text)], e.g. a process pool; the result must equal the serial one.
 
 Korean particles: the particle after a noun depends on its final consonant (복지가 / 정책이, 복지로 / 정책으로,
 노동으로 vs 물로). A donor rewritten into a target with another final class would leave a broken particle that a
@@ -132,7 +142,18 @@ def noun_stats(docs, tok, min_len=2):
     return n, free
 
 
-def inject_text(docs, tok, pairs=(), thin=(), topic=(), p=0.2, rng=None, stratum_key="stratum", max_reject=0.2):
+def parse_serial(items, words, tok):
+    """{doc index: _Doc} for the documents that contain one of ``words`` as NNG."""
+    out = {}
+    for i, text in items:
+        pd = _Doc(text, tok, words)
+        if pd.occ:
+            out[i] = pd
+    return out
+
+
+def inject_text(docs, tok, pairs=(), thin=(), topic=(), p=0.2, rng=None, stratum_key="stratum", max_reject=0.2,
+                strata=None, parse=None):
     """Edit group B's documents. ``docs``: list of dicts with "text" (masked speech) and, for C3, ``stratum_key``.
     Returns (new_docs, report). Input dicts are not modified; removed documents are left out of new_docs and
     edited ones get "edited": True. See the module docstring for the design.
@@ -142,6 +163,7 @@ def inject_text(docs, tok, pairs=(), thin=(), topic=(), p=0.2, rng=None, stratum
     (or that runs out of donor occurrences) is marked ``skipped``: its target lost occurrences but got no
     rewrites, so it is neither a positive nor a clean negative and the benchmark must leave it out."""
     rng = rng or np.random.default_rng(0)
+    pw = (lambda w: p[w]) if isinstance(p, dict) else (lambda w: p)
     pairs = [tuple(x) for x in pairs]
     for t, d in pairs:
         if final_class(t) is None or final_class(t) != final_class(d):
@@ -150,18 +172,25 @@ def inject_text(docs, tok, pairs=(), thin=(), topic=(), p=0.2, rng=None, stratum
     if len(words) != 2 * len(pairs) + len(thin) + len(topic):
         raise ValueError("a word is used in more than one role")
 
-    parsed = {}                                  # doc index -> _Doc, only docs that may contain a word
-    for i, doc in enumerate(docs):
-        if any(w in doc["text"] for w in words):
-            pd = _Doc(doc["text"], tok, words)
-            if pd.occ:
-                parsed[i] = pd
+    items = [(i, doc["text"]) for i, doc in enumerate(docs) if any(w in doc["text"] for w in words)]
+    parsed = parse(items, words) if parse else parse_serial(items, words, tok)  # doc index -> _Doc
+    parsed = dict(sorted(parsed.items()))
+    where = defaultdict(list)                    # word -> doc indices (ascending) that contain it
+    for i, pd in parsed.items():
+        for w in pd.occ:
+            where[w].append(i)
     n_before = Counter({w: sum(len(pd.occ[w]) for pd in parsed.values()) for w in words})
-    report = {"p": p, "items": [], "n_docs": len(docs), "removed_docs": 0,
+    report = {"p": p if not isinstance(p, dict) else "per-item", "items": [], "n_docs": len(docs), "removed_docs": 0,
               "deleted_sentences": 0, "deleted_tokens": 0, "rewritten_tokens": 0}
 
     # --- C3: drop a fraction p of the documents of each topic word's top stratum
     removed = set()
+    for s, ps in sorted((strata or {}).items()):
+        pool = [i for i, doc in enumerate(docs) if doc.get(stratum_key) == s and i not in removed]
+        k = int(round(ps * len(pool)))
+        drop = set(rng.choice(len(pool), k, replace=False).tolist()) if k else set()
+        removed |= {pool[j] for j in drop}
+        report["items"].append({"kind": "stratum", "stratum": s, "p": ps, "stratum_docs": len(pool), "docs_removed": k})
     for w in sorted(topic):
         by_stratum = Counter()
         for i, pd in parsed.items():
@@ -170,7 +199,7 @@ def inject_text(docs, tok, pairs=(), thin=(), topic=(), p=0.2, rng=None, stratum
             report["items"].append({"kind": "topic", "word": w, "n_before": 0}); continue
         top = sorted(by_stratum.items(), key=lambda kv: (-kv[1], str(kv[0])))[0][0]
         pool = [i for i, doc in enumerate(docs) if doc.get(stratum_key) == top and i not in removed]
-        k = int(round(p * len(pool)))
+        k = int(round(pw(w) * len(pool)))
         drop = set(rng.choice(len(pool), k, replace=False).tolist()) if k else set()
         removed |= {pool[j] for j in drop}
         report["items"].append({"kind": "topic", "word": w, "stratum": top, "stratum_docs": len(pool), "docs_removed": k})
@@ -179,34 +208,38 @@ def inject_text(docs, tok, pairs=(), thin=(), topic=(), p=0.2, rng=None, stratum
 
     # --- sentence deletions for targets and C2 words
     deleted = set()                              # (doc, sent)
-    lost = Counter()
+    lost = Counter()                             # all losses (own deletions + other items' sentences)
+    own = Counter()                              # occurrences lost through the word's own deletions
 
     def alive(w):
-        return [(i, s, a, b) for i, pd in parsed.items() if i not in removed
-                for (s, a, b) in pd.occ[w] if (i, s) not in deleted]
+        return [(i, s, a, b) for i in where[w] if i not in removed
+                for (s, a, b) in parsed[i].occ[w] if (i, s) not in deleted]
 
     n_alive0 = {w: len(alive(w)) for w in words}  # after C3, before deletions
     for w in sorted({t for t, _ in pairs} | set(thin)):
-        need = int(round(p * n_alive0[w]))
+        need = int(round(pw(w) * n_alive0[w]))
         sents = sorted({(i, s) for i, s, _, _ in alive(w)})
         order = rng.permutation(len(sents))
-        have = n_alive0[w] - len(alive(w))       # already lost through other words' deletions
-        for j in order:
+        have = 0                                 # own deletions only: losses through other items' sentences are
+        for j in order:                          # background thinning, as for every untouched word (2026-12-14)
             if have >= need:
                 break
             i, s = sents[j]
+            if (i, s) in deleted:
+                continue
             deleted.add((i, s))
             have += len([1 for (s2, _, _) in parsed[i].occ[w] if s2 == s])
+        own[w] = have
     for w in words:
         lost[w] = n_alive0[w] - len(alive(w))
 
-    # --- donor rewrites: as many as the target lost
+    # --- donor rewrites: as many as the target lost through its own deletions
     edits = defaultdict(list)                    # doc -> [(start, end, new_text, target, donor)]
     rewritten = Counter()
     n_cand, rejected = Counter(), {}
     skipped_pairs = []
     for t, d in pairs:
-        k = lost[t]
+        k = own[t]
         cand = [(i, s, a, b) for (i, s, a, b) in alive(d) if a in parsed[i].free]
         n_cand[d] = len(cand)
         chosen, rej = [], 0
@@ -252,16 +285,17 @@ def inject_text(docs, tok, pairs=(), thin=(), topic=(), p=0.2, rng=None, stratum
 
     for t, d in pairs:
         ok = (t, d) not in skipped_pairs
-        report["items"].append({"kind": "positive", "word": t, "donor": d, "skipped": not ok,
+        report["items"].append({"kind": "positive", "word": t, "donor": d, "skipped": not ok, "p": pw(t),
                                 "donor_rejected": rejected.get((t, d), 0),
-                                "n_before": n_alive0[t], "n_lost": lost[t], "n_rewritten": rewritten[t],
-                                "p_real": lost[t] / n_alive0[t] if n_alive0[t] else 0.0,
+                                "n_before": n_alive0[t], "n_lost": lost[t], "n_lost_own": own[t],
+                                "n_rewritten": rewritten[t],
+                                "p_real": own[t] / n_alive0[t] if n_alive0[t] else 0.0,
                                 "expect_after": n_alive0[t] - lost[t] + rewritten[t],
                                 "donor_before": n_alive0[d], "donor_free": n_cand[d],
                                 "donor_expect_after": n_alive0[d] - lost[d] - rewritten[d]})
     for w in sorted(thin):
-        report["items"].append({"kind": "thin", "word": w, "n_before": n_alive0[w], "n_lost": lost[w],
-                                "p_real": lost[w] / n_alive0[w] if n_alive0[w] else 0.0,
+        report["items"].append({"kind": "thin", "word": w, "p": pw(w), "n_before": n_alive0[w], "n_lost": lost[w],
+                                "n_lost_own": own[w], "p_real": own[w] / n_alive0[w] if n_alive0[w] else 0.0,
                                 "expect_after": n_alive0[w] - lost[w]})
     report["n_before_all"] = dict(n_before)
     report["rewrites"] = rewrites                # (new_doc index, char offset, target, donor)

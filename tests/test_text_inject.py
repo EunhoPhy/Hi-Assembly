@@ -110,9 +110,10 @@ def test_realised_counts(T, injected):
     for it in rep["items"]:
         if it["kind"] == "positive":
             assert not it["skipped"]
-            assert after[it["word"]] == it["expect_after"] == it["n_before"]     # target frequency unchanged
+            assert after[it["word"]] == it["expect_after"]
+            assert it["expect_after"] == it["n_before"] - (it["n_lost"] - it["n_lost_own"])  # only background loss
+            assert it["n_rewritten"] == it["n_lost_own"] >= round(0.3 * it["n_before"]) and it["p_real"] < 0.45
             assert after[it["donor"]] == it["donor_expect_after"]
-            assert it["n_lost"] >= round(0.3 * it["n_before"]) and it["p_real"] < 0.45
         elif it["kind"] == "thin":
             assert after[it["word"]] == it["expect_after"] < it["n_before"]
 
@@ -170,3 +171,27 @@ def test_collateral_random_thinning_passes_and_flags_outlier():
     r = collateral(nb, na, item_words=set())
     assert "w0" in [w for w, *_ in r["flagged_top"]]
     assert collateral(nb, na, item_words={"w0"})["flagged"] < r["flagged"]   # items are excluded
+
+
+def test_per_item_p_and_parse_hook_match_scalar(T):
+    """p given per word (all equal) and a custom parser give the same corpus as the scalar/serial call."""
+    from assembly.text_inject import parse_serial
+    docs = make_docs(80, seed=5)
+    kw = dict(pairs=[("복지", "의료")], thin=["안보"])
+    a, _ = inject_text(docs, T, p=0.3, rng=np.random.default_rng(2), **kw)
+    calls = []
+
+    def parse(items, words):
+        calls.append(len(items))
+        return parse_serial(items[::-1], words, T)       # order of the parser's output must not matter
+    b, rep = inject_text(docs, T, p={"복지": 0.3, "안보": 0.3}, rng=np.random.default_rng(2), parse=parse, **kw)
+    assert calls and [d["text"] for d in a] == [d["text"] for d in b]
+    assert {it["p"] for it in rep["items"] if "p" in it} == {0.3}
+
+
+def test_stratum_removal(T):
+    docs = make_docs(90, seed=6)
+    out, rep = inject_text(docs, T, strata={"국방": 0.5, "복지": 0.2}, rng=np.random.default_rng(0))
+    kept = Counter(d["stratum"] for d in out)
+    assert kept["국방"] == 30 - 15 and kept["복지"] == 30 - 6 and kept["환노"] == 30
+    assert rep["removed_docs"] == 21

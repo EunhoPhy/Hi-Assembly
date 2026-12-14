@@ -12,7 +12,8 @@
 |---|---|---|---|
 | `scripts/p0_feasibility/` | 국회 | Phase 0: 회의록 표본 60개로 규모·정당 조인 가능성 확인 | [scripts/README.md](scripts/README.md) |
 | `scripts/p1_collect/` | 국회 | Phase 1: 회의 목록(Open API) → 회의록 크롤링 → 발언 단위 파싱 | [scripts/README.md](scripts/README.md) |
-| `scripts/p2_prep/` | 국회 | Phase 2 준비: 토크나이저 비교, 기관명 사용자 사전 생성 | [scripts/README.md](scripts/README.md) |
+| `scripts/p2_prep/` | 국회 | Phase 2 준비: 토크나이저 비교, 기관명 사용자 사전 생성, 토큰 캐시, 개념어 관문 | [scripts/README.md](scripts/README.md) |
+| `scripts/p3_bench/` | 국회 | 합성 주입 벤치마크(P1): 주입 말뭉치 생성·점검, 계수 모델 채점 | [scripts/p3_bench/README.md](scripts/p3_bench/README.md) |
 | `data/` | 국회 | 회의 목록, API 카탈로그, 발언 표본(테스트 데이터) | [data/README.md](data/README.md) |
 | `docs/DATA_SOURCES.md` | 국회 | 데이터 출처 조사 결과, 이용 조건, 규모 추정 | |
 | `docs/api_specs/` | 국회 | 열린국회정보 Open API 명세서(xls) | |
@@ -50,7 +51,7 @@
 - [x] 날짜별 위원회 소속(사보임 이력) `data/committee_membership.csv` (열린국회정보 위원회 경력 API; 위원·위원장 역할 발언의 99.97%와 일치)
 - [x] 토크나이저 선택: Kiwi 내용어 + 접두사 결합 + 기관명 사용자 사전 (`src/assembly/tokenizer.py`, 근거 `docs/TOKENIZER.md`)
 - [x] 분석 계획: 진영(주요 두 계열 + 민감도), 개념군(합치지 않음), 개념어 후보·두 단계 관문(분석 대상 23개, 핵심 18개), 사건 날짜, 가설 P1–P4 (`docs/ANALYSIS_PLAN.md`)
-- [ ] 합성 벤치마크(P1): 개발 시드 0 → 시험 시드 1–3 (`scripts/p3_bench/`)
+- [ ] 합성 벤치마크(P1): 개발 시드 0 완료(점검 R1–R3 통과, 계수 모델 채점) → L0(GPU 환경)·L1 → 시험 시드 1–3 (`scripts/p3_bench/`)
 - [ ] 이징 모형 비교와 의안 단위 분석: 잠정, 남은 자원에 따라 범위 결정 (`docs/ANALYSIS_PLAN.md` 8절)
 - [x] 텍스트 수준 합성 주입 + 단위 테스트 (`src/assembly/text_inject.py`; 표본에서 R2 복원 100%, 조사 불일치 0. R1은 편집 비율 대신 손대지 않은 단어의 부수 손실로 판정(통과), `docs/LM_COMPARISON.md` 3.3절)
 - [ ] 언어모델 비교 모델 (설계 `docs/LM_COMPARISON.md`; L0 실측 → L1 DAPT)
