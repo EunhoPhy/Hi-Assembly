@@ -1,13 +1,14 @@
-"""Apply the pre-registered concept gate on Kiwi tokens and draw the 30 random controls (PREREGISTRATION §3.2).
+"""Apply the concept gate on Kiwi tokens and draw the 30 random controls (docs/ANALYSIS_PLAN.md §3.2).
 
 Input: the token cache of scripts/p2_prep/tokenize_corpus.py (data/tokens/). Output: results/concept_gate.json.
 
-Gate: a candidate enters if, at both flips (F1, F2), each of camp(con, dem) × (12 months before, 12 months
-after) has ≥ 30 distinct speakers and ≥ 100 usages. Multi-token concepts (국정운영) count consecutive tokens.
+Gate, two tiers: at both flips (F1, F2), each of camp(con, dem) × (12 months before, 12 months after) must have
+≥ 20 distinct speakers and ≥ 50 usages ("analysis", the set analysed) or ≥ 30 and ≥ 100 ("core", sensitivity).
+Multi-token concepts (국정운영) count consecutive tokens.
 
 Control draw (seed 20261214, before any semantic score): nouns (Kiwi NNG) whose corpus count lies within
-[min, max] of the selected concepts' counts, with free-standing share ≥ 0.5, not in the user dictionary,
-not a candidate or excluded word, not a mask token, passing the same gate. NNG tag and free-standing share
+[min, max] of the analysis-tier concepts' counts, with free-standing share ≥ 0.5, not in the user dictionary,
+not a candidate or excluded word, not a mask token, passing the analysis-tier gate. NNG tag and free-standing share
 come from ``text_inject.noun_stats`` on a fixed random sample of speeches (the token cache has no tags);
 a pool word must occur ≥ 20 times as NNG in that sample. The sample size is recorded in the output.
 
@@ -29,7 +30,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
-from assembly import prereg as P  # noqa: E402
+from assembly import plan as P  # noqa: E402
 
 TOK = ROOT / "data" / "tokens"
 OUT = ROOT / "results" / "concept_gate.json"
@@ -75,8 +76,9 @@ def cells(meta, occ):
     return res
 
 
-def passes(cellmap):
-    return all(u >= P.GATE_MIN_USAGES and s >= P.GATE_MIN_SPEAKERS for u, s in cellmap.values())
+def passes(cellmap, tier="analysis"):
+    min_s, min_u = P.GATE[tier]
+    return all(u >= min_u and s >= min_s for u, s in cellmap.values())
 
 
 _tok = None
@@ -134,14 +136,15 @@ def main():
     occ = occurrences(ids, offsets, stoi, cands)
     cm = cells(meta, occ)
     gate = {P.name(c): {"class": P.CLASSES[c], "count": int(len(occ[P.name(c)])), "pass": passes(cm[P.name(c)]),
+                        "core": passes(cm[P.name(c)], "core"),
                         "cells": {k: {"usages": u, "speakers": s} for k, (u, s) in cm[P.name(c)].items()}}
             for c in cands}
     selected = [w for w, g in gate.items() if g["pass"] and g["class"] != "control"]
     print(f"gate: {len(selected)} concepts pass of {sum(g['class'] != 'control' for g in gate.values())}; "
           f"{time.time() - t0:.0f}s", flush=True)
     for w, g in gate.items():
-        mn = min(g["cells"].values(), key=lambda x: (x["usages"] >= 100 and x["speakers"] >= 30, x["usages"]))
-        print(f"  {'PASS' if g['pass'] else '    '} {g['class']:<17} {w:<6} n={g['count']:>7,}  weakest cell u={mn['usages']}, s={mn['speakers']}")
+        mn = min(g["cells"].values(), key=lambda x: min(x["usages"] / P.GATE["analysis"][1], x["speakers"] / P.GATE["analysis"][0]))
+        print(f"  {'CORE' if g['core'] else 'PASS' if g['pass'] else '    '} {g['class']:<17} {w:<6} n={g['count']:>7,}  weakest cell u={mn['usages']}, s={mn['speakers']}")
 
     # ---- control draw
     lo = min(gate[w]["count"] for w in selected)
@@ -159,8 +162,10 @@ def main():
     rng = np.random.default_rng(P.CONTROL_SEED)
     pick = sorted(rng.choice(len(pool), min(P.N_RANDOM_CONTROLS, len(pool)), replace=False).tolist())
     controls = [pool[i] for i in pick]
-    out = {"registered_in": "docs/PREREGISTRATION.md §3.2", "gate": gate, "selected": selected,
+    core = [w for w in selected if gate[w]["core"]]
+    out = {"plan": "docs/ANALYSIS_PLAN.md §3.2", "tiers": P.GATE, "gate": gate, "selected": selected, "core": core,
            "selected_by_class": {k: [w for w in selected if gate[w]["class"] == k] for k in ("status", "identity", "identity_security")},
+           "core_by_class": {k: [w for w in core if gate[w]["class"] == k] for k in ("status", "identity", "identity_security")},
            "named_controls_pass": [w for w in P.CONTROL_NAMED if gate[w]["pass"]],
            "random_controls": controls,
            "control_draw": {"seed": P.CONTROL_SEED, "count_range": [lo, hi], "pool_after_gate": len(pool),

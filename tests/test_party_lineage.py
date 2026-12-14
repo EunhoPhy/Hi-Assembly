@@ -43,8 +43,8 @@ def test_satellites_end_in_their_main_party(rows):
             assert r["successor"] == r["satellite_of"], r["party"]
 
 
-def test_camps_as_preregistered(rows):
-    # docs/PREREGISTRATION.md §2 (2026-12-14): two main lineages only; the wide split is a sensitivity analysis
+def test_camps_as_planned(rows):
+    # docs/ANALYSIS_PLAN.md §2 (2026-12-14): two main lineages only; the wide split is a sensitivity analysis
     assert {r["camp"] for r in rows.values()} == {"con", "dem", "other"}
     assert {r["camp_wide"] for r in rows.values()} == {"con", "pro", "third", "none"}
     con = {p for p, r in rows.items() if r["camp"] == "con"}

@@ -103,7 +103,7 @@ class Lineage:
         return r["satellite_of"] or party_id
 
     def camp(self, party_id, wide=False):
-        """Camp of a party id, as pre-registered 2026-12-14 (docs/PREREGISTRATION.md §2).
+        """Camp of a party id, as fixed 2026-12-14 (docs/ANALYSIS_PLAN.md §2).
         Main analysis (``wide=False``): "con" (새누리당(2012)→자유한국당→미래통합당→국민의힘 + satellites),
         "dem" (더불어민주당 + satellites + 열린민주당), "other" (excluded). Sensitivity (``wide=True``):
         "con" / "pro" / "third" / "none" (무소속)."""

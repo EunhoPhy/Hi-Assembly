@@ -1,12 +1,12 @@
-"""src/assembly/prereg.py agrees with docs/PREREGISTRATION.md.  python -m pytest tests -q"""
+"""src/assembly/plan.py agrees with docs/ANALYSIS_PLAN.md.  python -m pytest tests -q"""
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from assembly import prereg as P  # noqa: E402
+from assembly import plan as P  # noqa: E402
 
-DOC = (ROOT / "docs" / "PREREGISTRATION.md").read_text(encoding="utf-8")
+DOC = (ROOT / "docs" / "ANALYSIS_PLAN.md").read_text(encoding="utf-8")
 
 
 def test_windows():
@@ -29,3 +29,8 @@ def test_classes_disjoint_and_excluded_absent():
 def test_dates_match_document():
     for d in list(P.FLIPS.values()) + list(P.EVENTS.values()) + list(P.IMPEACHMENT) + [P.BAREUN_SPLIT]:
         assert d in DOC, d
+
+
+def test_gate_tiers_in_document():
+    for s, u in P.GATE.values():
+        assert f"화자 {s}명 이상, 용례 {u}건 이상" in DOC

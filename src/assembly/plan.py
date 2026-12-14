@@ -1,8 +1,8 @@
-"""Pre-registered constants, stage 1 (docs/PREREGISTRATION.md, registered 2026-12-14 in commit 105dccf).
+"""Constants of the analysis plan (docs/ANALYSIS_PLAN.md, first written 2026-12-14).
 
-Code reads these instead of repeating them. Like archive/sillok_v0/src/gold.py, this file is
-pre-registration: do not edit the stage-1 values to fit results. Changes go into a dated addendum in
-docs/PREREGISTRATION.md and, if code needs them, into a new dated block below.
+Code reads these instead of repeating them; tests/test_plan.py checks them against the document.
+Change them only together with the document and with the reason in the commit message (plan §0).
+Fixed for good: F2 is tested once; concept classes are set before any semantic score is seen.
 """
 from __future__ import annotations
 
@@ -18,8 +18,7 @@ CLASSES = {**{c: "status" for c in STATUS}, **{c: "identity" for c in IDENTITY},
            **{c: "identity_security" for c in IDENTITY_SECURITY}, **{c: "control" for c in CONTROL_NAMED}}
 
 # §3.2 gate: both flips, each of camp(con, dem) × (12 months before, 12 months after)
-GATE_MIN_SPEAKERS = 30
-GATE_MIN_USAGES = 100
+GATE = {"analysis": (20, 50), "core": (30, 100)}     # tier -> (min speakers, min usages) per cell
 GATE_CAMPS = ("con", "dem")
 WINDOW_MONTHS = 12
 

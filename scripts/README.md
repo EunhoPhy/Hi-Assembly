@@ -80,7 +80,7 @@ python scripts/p1_collect/fetch_party_events.py --refresh  # 위키백과 최신
 python scripts/p2_prep/build_userdict.py        # data/tokenizer_userdict.txt (기관·직위명 NNP 사전) 다시 만들기
 python scripts/p2_prep/compare_tokenizers.py    # 후보 5개 비교 → results/tokenizers.json (약 3분)
 python scripts/p2_prep/tokenize_corpus.py --workers 12   # 분석 말뭉치 토큰 캐시: 의원 발언 → 발언일 정당·진영 → 마스킹 → Kiwi → data/tokens/ (약 25분, 워커당 0.7 GB)
-python scripts/p2_prep/concept_gate.py         # 사전 등록 관문(Kiwi 토큰 기준) + 무작위 대조어 30개 추출 → results/concept_gate.json
+python scripts/p2_prep/concept_gate.py         # 개념어 관문(Kiwi 토큰 기준, 두 단계) + 무작위 대조어 30개 추출 → results/concept_gate.json
 python scripts/p2_prep/inject_smoke.py         # 텍스트 주입 연기 시험: 발언 2만 건에 주입 → R1 편집 비율·R2 복원 → results/text_inject_smoke.json (약 2분)
 python scripts/p2_prep/gate_counts.py           # 장 반전 설계 관문: 후보 단어 × 임시 진영 × 교체 전후 화자·용례 수 → results/gate_counts.json (약 3분)
 ```

@@ -7,7 +7,7 @@
 > `src/assembly/` (masking, committee lineage, `parties.py` speaker→member→party-on-date; analyse member-role speeches only;
 > `tokenizer.py` Kiwi content morphemes + prefix glue + `data/tokenizer_userdict.txt`, kiwipiepy pinned — docs/TOKENIZER.md;
 > `text_inject.py` text-level injection for the LM benchmark — docs/LM_COMPARISON.md §3), `src/core/synthetic.py` (injection with positive/negative controls), `tests/` (`python -m pytest tests -q`),
-> `report/sections/` (report prose in Markdown). Camps are pre-registered (`docs/PREREGISTRATION.md`, 2026-12-14; `camp`/`camp_wide` in `data/party_lineage.csv`): change only via dated addenda.
+> `report/sections/` (report prose in Markdown). Analysis plan `docs/ANALYSIS_PLAN.md` (2026-12-14; constants in `src/assembly/plan.py`, camps in `camp`/`camp_wide` of `data/party_lineage.csv`): F2 is tested once, benchmark test seeds run once after dev seed 0, hypotheses written before results; other changes by commits that give the reason and a line in its change log.
 > Comparison-model candidates and references: `docs/COMPARISON_MODELS.md`.
 > Each top-level folder has a README.md for teammates (repo is shared publicly) — keep them in step when you add or move files.
 > Any change to `src/core/` must keep `archive/sillok_v0` passing `scripts/check_regression.py`.

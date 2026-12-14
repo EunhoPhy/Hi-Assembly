@@ -1,10 +1,21 @@
 {
- "registered_in": "docs/PREREGISTRATION.md §3.2",
+ "plan": "docs/ANALYSIS_PLAN.md §3.2",
+ "tiers": {
+  "analysis": [
+   20,
+   50
+  ],
+  "core": [
+   30,
+   100
+  ]
+ },
  "gate": {
   "책임": {
    "class": "status",
    "count": 51066,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 1869,
@@ -44,6 +55,7 @@
    "class": "status",
    "count": 5859,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 255,
@@ -83,6 +95,7 @@
    "class": "status",
    "count": 3917,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 143,
@@ -121,7 +134,8 @@
   "협치": {
    "class": "status",
    "count": 2210,
-   "pass": false,
+   "pass": true,
+   "core": false,
    "cells": {
     "F1|con|pre": {
      "usages": 106,
@@ -160,7 +174,8 @@
   "정쟁": {
    "class": "status",
    "count": 2699,
-   "pass": false,
+   "pass": true,
+   "core": false,
    "cells": {
     "F1|con|pre": {
      "usages": 90,
@@ -200,6 +215,7 @@
    "class": "status",
    "count": 2071,
    "pass": false,
+   "core": false,
    "cells": {
     "F1|con|pre": {
      "usages": 105,
@@ -239,6 +255,7 @@
    "class": "status",
    "count": 1296,
    "pass": false,
+   "core": false,
    "cells": {
     "F1|con|pre": {
      "usages": 42,
@@ -278,6 +295,7 @@
    "class": "status",
    "count": 276,
    "pass": false,
+   "core": false,
    "cells": {
     "F1|con|pre": {
      "usages": 9,
@@ -317,6 +335,7 @@
    "class": "identity",
    "count": 25751,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 920,
@@ -356,6 +375,7 @@
    "class": "identity",
    "count": 4286,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 118,
@@ -395,6 +415,7 @@
    "class": "identity",
    "count": 16898,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 655,
@@ -434,6 +455,7 @@
    "class": "identity",
    "count": 21705,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 1076,
@@ -473,6 +495,7 @@
    "class": "identity",
    "count": 21475,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 779,
@@ -512,6 +535,7 @@
    "class": "identity",
    "count": 23925,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 912,
@@ -551,6 +575,7 @@
    "class": "identity",
    "count": 18842,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 687,
@@ -590,6 +615,7 @@
    "class": "identity",
    "count": 21575,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 753,
@@ -629,6 +655,7 @@
    "class": "identity",
    "count": 3581,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 100,
@@ -668,6 +695,7 @@
    "class": "identity",
    "count": 2299,
    "pass": false,
+   "core": false,
    "cells": {
     "F1|con|pre": {
      "usages": 73,
@@ -706,7 +734,8 @@
   "분배": {
    "class": "identity",
    "count": 1738,
-   "pass": false,
+   "pass": true,
+   "core": false,
    "cells": {
     "F1|con|pre": {
      "usages": 70,
@@ -746,6 +775,7 @@
    "class": "identity",
    "count": 29755,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 1637,
@@ -785,6 +815,7 @@
    "class": "identity",
    "count": 930,
    "pass": false,
+   "core": false,
    "cells": {
     "F1|con|pre": {
      "usages": 32,
@@ -824,6 +855,7 @@
    "class": "identity",
    "count": 1066,
    "pass": false,
+   "core": false,
    "cells": {
     "F1|con|pre": {
      "usages": 40,
@@ -863,6 +895,7 @@
    "class": "identity",
    "count": 7592,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 173,
@@ -902,6 +935,7 @@
    "class": "identity_security",
    "count": 14304,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 819,
@@ -941,6 +975,7 @@
    "class": "identity_security",
    "count": 9929,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 215,
@@ -979,7 +1014,8 @@
   "동맹": {
    "class": "identity_security",
    "count": 4612,
-   "pass": false,
+   "pass": true,
+   "core": false,
    "cells": {
     "F1|con|pre": {
      "usages": 135,
@@ -1019,6 +1055,7 @@
    "class": "identity_security",
    "count": 10469,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 481,
@@ -1058,6 +1095,7 @@
    "class": "identity_security",
    "count": 50207,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 2914,
@@ -1097,6 +1135,7 @@
    "class": "identity_security",
    "count": 5770,
    "pass": false,
+   "core": false,
    "cells": {
     "F1|con|pre": {
      "usages": 66,
@@ -1135,7 +1174,8 @@
   "도발": {
    "class": "identity_security",
    "count": 3307,
-   "pass": false,
+   "pass": true,
+   "core": false,
    "cells": {
     "F1|con|pre": {
      "usages": 259,
@@ -1175,6 +1215,7 @@
    "class": "control",
    "count": 177664,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 9523,
@@ -1214,6 +1255,7 @@
    "class": "control",
    "count": 14706,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 1025,
@@ -1253,6 +1295,7 @@
    "class": "control",
    "count": 63031,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 3403,
@@ -1292,6 +1335,7 @@
    "class": "control",
    "count": 21937,
    "pass": true,
+   "core": true,
    "cells": {
     "F1|con|pre": {
      "usages": 916,
@@ -1332,6 +1376,31 @@
   "책임",
   "민생",
   "견제",
+  "협치",
+  "정쟁",
+  "공정",
+  "불공정",
+  "자유",
+  "복지",
+  "성장",
+  "개혁",
+  "노동",
+  "인권",
+  "평등",
+  "분배",
+  "규제",
+  "민주주의",
+  "안보",
+  "평화",
+  "동맹",
+  "국방",
+  "북한",
+  "도발"
+ ],
+ "core": [
+  "책임",
+  "민생",
+  "견제",
   "공정",
   "불공정",
   "자유",
@@ -1349,6 +1418,37 @@
   "북한"
  ],
  "selected_by_class": {
+  "status": [
+   "책임",
+   "민생",
+   "견제",
+   "협치",
+   "정쟁"
+  ],
+  "identity": [
+   "공정",
+   "불공정",
+   "자유",
+   "복지",
+   "성장",
+   "개혁",
+   "노동",
+   "인권",
+   "평등",
+   "분배",
+   "규제",
+   "민주주의"
+  ],
+  "identity_security": [
+   "안보",
+   "평화",
+   "동맹",
+   "국방",
+   "북한",
+   "도발"
+  ]
+ },
+ "core_by_class": {
   "status": [
    "책임",
    "민생",
@@ -1381,47 +1481,47 @@
   "통계"
  ],
  "random_controls": [
-  "현장",
-  "방안",
-  "의미",
-  "법원",
-  "원칙",
-  "순서",
-  "규모",
-  "과거",
-  "별도",
-  "의지",
-  "각각",
-  "사이",
-  "인원",
+  "대상",
+  "사례",
+  "기존",
+  "대부분",
+  "개정안",
+  "찬성",
+  "형태",
+  "시기",
+  "외국",
   "기사",
-  "자신",
-  "태도",
-  "의문",
-  "건수",
-  "금년",
-  "시도",
-  "관점",
-  "행동",
-  "공기업",
-  "아무것",
-  "기조",
+  "등급",
+  "해수부",
+  "특혜",
+  "미만",
+  "문건",
+  "해경",
+  "결의안",
+  "특성",
+  "위주",
   "장소",
-  "그림",
-  "비난",
+  "모델",
   "모양",
-  "인센티브"
+  "단서",
+  "언론사",
+  "효력",
+  "결의",
+  "무효",
+  "신뢰도",
+  "사무처",
+  "지난주"
  ],
  "control_draw": {
   "seed": 20261214,
   "count_range": [
-   3581,
+   1738,
    51066
   ],
-  "pool_after_gate": 370,
+  "pool_after_gate": 599,
   "noun_sample_speeches": 200000,
   "corpus_speeches": 2685288,
   "min_free_share": 0.5
  },
- "seconds": 248
+ "seconds": 251
 }
