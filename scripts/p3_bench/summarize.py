@@ -1,0 +1,88 @@
+"""Pool the test seeds (1–3) of the benchmark: AUCs with DeLong SEs and paired DeLong tests → results/bench/summary_test.json.
+
+    python scripts/p3_bench/summarize.py [--seeds 1 2 3] [--source count]
+
+Items of the test seeds are pooled (docs/LM_COMPARISON.md §4: "시험 시드를 합친 항목"); per-seed AUCs are reported
+too (mean ± sd). Contrasts: positives vs C1, vs C2, vs C3 — over all items and in the main region (near donor,
+p ≤ 0.2; C2/C3 also restricted to p ≤ 0.2), and per p level. Paired tests compare methods on the same items.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+from core.stats import auc_se, delong_paired  # noqa: E402
+
+RES = ROOT / "results" / "bench"
+PAIRS = [("tr", "freq"), ("tr", "fightin"), ("procrustes", "freq"), ("procrustes", "fightin"), ("tr_ln", "freq"),
+         ("tr_ln", "fightin"), ("tr", "procrustes"), ("tr", "tr_ln"), ("tr", "ppmi_raw")]
+
+
+def masks(items, region, p_level=None):
+    role = np.array([it["role"] for it in items])
+    p = np.array([it.get("p", np.nan) for it in items], dtype=float)
+    kind = np.array([it.get("donor_kind", "") for it in items])
+    pos = role == "positive"
+    if region == "main":
+        pos &= (kind == "near") & (p <= 0.2)
+        neg = {"c1": role == "c1", "c2": (role == "c2") & (p <= 0.2), "c3": (role == "c3") & (p <= 0.2)}
+    elif region == "p":
+        pos &= p == p_level
+        neg = {"c1": role == "c1", "c2": (role == "c2") & (p == p_level), "c3": (role == "c3") & (p == p_level)}
+    else:
+        neg = {c: role == c for c in ("c1", "c2", "c3")}
+    return pos, neg
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seeds", type=int, nargs="+", default=[1, 2, 3])
+    ap.add_argument("--source", default="count")
+    a = ap.parse_args()
+    runs = [json.loads((RES / f"{a.source}_seed{s}.json").read_text(encoding="utf-8")) for s in a.seeds]
+    methods = list(runs[0]["methods"])
+    items = [it for r in runs for it in r["items"]]
+    scores = {m: np.concatenate([np.asarray(r["methods"][m]["scores"]) for r in runs]) for m in methods}
+    out = {"seeds": a.seeds, "n_items": {k: sum(r["n_items"][k] for r in runs) for k in runs[0]["n_items"]},
+           "methods": {}, "paired": {}, "per_seed": {}}
+    regions = [("all", None), ("main", None)] + [("p", lv) for lv in sorted({it["p"] for it in items if it["role"] == "positive"})]
+    for m in methods:
+        out["methods"][m] = {"label": runs[0]["methods"][m]["label"]}
+        for reg, lv in regions:
+            pos, neg = masks(items, reg, lv)
+            key = reg if lv is None else f"p{lv}"
+            out["methods"][m][key] = {}
+            for c, nm in neg.items():
+                y = np.r_[np.ones(pos.sum()), np.zeros(nm.sum())]
+                auc, se = auc_se(y, np.r_[scores[m][pos], scores[m][nm]])
+                out["methods"][m][key][c] = {"auc": round(auc, 4), "se": round(se, 4), "n_pos": int(pos.sum()), "n_neg": int(nm.sum())}
+        out["per_seed"][m] = {reg: {c: [r["methods"][m]["auc"][reg][c] for r in runs] for c in ("c1", "c2", "c3")}
+                              for reg in ("all", "main")}
+    for m1, m2 in PAIRS:
+        for reg in ("all", "main"):
+            pos, neg = masks(items, reg)
+            for c, nm in neg.items():
+                y = np.r_[np.ones(pos.sum()), np.zeros(nm.sum())]
+                r = delong_paired(y, np.r_[scores[m1][pos], scores[m1][nm]], np.r_[scores[m2][pos], scores[m2][nm]])
+                out["paired"][f"{m1} vs {m2} | {reg} | {c}"] = {k: round(v, 4) for k, v in r.items()}
+    f = RES / f"summary_test_{a.source}.json"
+    f.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("n items", out["n_items"])
+    for m in methods:
+        t = out["methods"][m]
+        print(f"{m:<10} all " + " ".join(f"{c} {t['all'][c]['auc']:.3f}±{t['all'][c]['se']:.3f}" for c in ("c1", "c2", "c3"))
+              + " | main " + " ".join(f"{c} {t['main'][c]['auc']:.3f}" for c in ("c1", "c2", "c3")))
+    for k, v in out["paired"].items():
+        if "| c1" in k:
+            print(f"  {k:<36} diff {v['diff']:+.3f} se {v['se']:.3f} p {v['p']:.4f}")
+    print("→", f.relative_to(ROOT))
+
+
+if __name__ == "__main__":
+    main()

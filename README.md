@@ -51,7 +51,7 @@
 - [x] 날짜별 위원회 소속(사보임 이력) `data/committee_membership.csv` (열린국회정보 위원회 경력 API; 위원·위원장 역할 발언의 99.97%와 일치)
 - [x] 토크나이저 선택: Kiwi 내용어 + 접두사 결합 + 기관명 사용자 사전 (`src/assembly/tokenizer.py`, 근거 `docs/TOKENIZER.md`)
 - [x] 분석 계획: 진영(주요 두 계열 + 민감도), 개념군(합치지 않음), 개념어 후보·두 단계 관문(분석 대상 23개, 핵심 18개), 사건 날짜, 가설 P1–P4 (`docs/ANALYSIS_PLAN.md`)
-- [ ] 합성 벤치마크(P1): 개발 시드 0 완료(점검 R1–R3 통과, 계수 모델 채점) → L0(GPU 환경)·L1 → 시험 시드 1–3 (`scripts/p3_bench/`)
+- [ ] 합성 벤치마크(P1): 개발 시드 0, 시험 시드 1–3 계수 모델 채점 완료(`docs/LM_COMPARISON.md` 3.6절) → L0(GPU 환경)·L1 (`scripts/p3_bench/`)
 - [ ] 이징 모형 비교와 의안 단위 분석: 잠정, 남은 자원에 따라 범위 결정 (`docs/ANALYSIS_PLAN.md` 8절)
 - [x] 텍스트 수준 합성 주입 + 단위 테스트 (`src/assembly/text_inject.py`; 표본에서 R2 복원 100%, 조사 불일치 0. R1은 편집 비율 대신 손대지 않은 단어의 부수 손실로 판정(통과), `docs/LM_COMPARISON.md` 3.3절)
 - [ ] 언어모델 비교 모델 (설계 `docs/LM_COMPARISON.md`; L0 실측 → L1 DAPT)
