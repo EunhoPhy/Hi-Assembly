@@ -26,7 +26,7 @@
 | `docs/physics_primer/` | 국회 | 입문서 그림(`make_figures.py`)과 팀 발표 자료(`물리_입문_발표.pptx`, `build_deck.js`) | |
 | `results/` | 국회 | 실험 결과 JSON(`tokenizers.json` 등) | [results/README.md](results/README.md) |
 | `src/core/` | 공용 | PPMI → SVD 임베딩, 시기 정렬, 비교 모델(B0–B3), 합성 주입 검증(`synthetic.py`) | [src/core/README.md](src/core/README.md) |
-| `src/assembly/` | 국회 | 정당명 마스킹(`masking.py`), 위원회 계보(`committees.py`), 발언자→의원→날짜별 정당(`parties.py`), 토크나이저(`tokenizer.py`), LM 벤치마크용 텍스트 수준 합성 주입(`text_inject.py`) | 각 파일 머리 주석 |
+| `src/assembly/` | 국회 | 사전 등록 상수(`prereg.py`), 정당명 마스킹(`masking.py`), 위원회 계보(`committees.py`), 발언자→의원→날짜별 정당(`parties.py`), 토크나이저(`tokenizer.py`), LM 벤치마크용 텍스트 수준 합성 주입(`text_inject.py`) | 각 파일 머리 주석 |
 | `tests/` | 국회 | 단위 테스트(`python -m pytest tests -q`) | |
 | `report/sections/` | 국회 | 보고서 원고 절(마크다운). docx 생성기가 가져다 씀 | |
 | `archive/sillok_v0/` | 실록(보관) | 실록 v0 코드·결과·보고서 | [archive/README.md](archive/README.md) |
