@@ -29,14 +29,15 @@ def masks(items, region, p_level=None):
     p = np.array([it.get("p", np.nan) for it in items], dtype=float)
     kind = np.array([it.get("donor_kind", "") for it in items])
     pos = role == "positive"
+    ctl = [c for c in ("c1", "c2", "c3", "c4") if (role == c).any()]
     if region == "main":
         pos &= (kind == "near") & (p <= 0.2)
-        neg = {"c1": role == "c1", "c2": (role == "c2") & (p <= 0.2), "c3": (role == "c3") & (p <= 0.2)}
+        neg = {c: (role == c) & ((p <= 0.2) if c != "c1" else True) for c in ctl}
     elif region == "p":
         pos &= p == p_level
-        neg = {"c1": role == "c1", "c2": (role == "c2") & (p == p_level), "c3": (role == "c3") & (p == p_level)}
+        neg = {c: (role == c) & ((p == p_level) if c != "c1" else True) for c in ctl}
     else:
-        neg = {c: role == c for c in ("c1", "c2", "c3")}
+        neg = {c: role == c for c in ctl}
     return pos, neg
 
 
@@ -62,7 +63,7 @@ def main():
                 y = np.r_[np.ones(pos.sum()), np.zeros(nm.sum())]
                 auc, se = auc_se(y, np.r_[scores[m][pos], scores[m][nm]])
                 out["methods"][m][key][c] = {"auc": round(auc, 4), "se": round(se, 4), "n_pos": int(pos.sum()), "n_neg": int(nm.sum())}
-        out["per_seed"][m] = {reg: {c: [r["methods"][m]["auc"][reg][c] for r in runs] for c in ("c1", "c2", "c3")}
+        out["per_seed"][m] = {reg: {c: [r["methods"][m]["auc"][reg].get(c) for r in runs] for c in masks(items, "all")[1]}
                               for reg in ("all", "main")}
     for m1, m2 in PAIRS:
         for reg in ("all", "main"):

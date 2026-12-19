@@ -8,6 +8,7 @@ Seed 0 is the development seed; seeds 1–3 are the test seeds.
 Shared, seed-independent preparation (cached in data/bench/shared/, rebuilt if missing):
   noun_stats.json   NNG and free-standing counts of every noun in B (masked text, Kiwi)
   space.npz         one PPMI–SVD space (dim 100, window 3) of the untouched cell, for near donors
+C4 (rewrite null, 2026-12-15) is drawn with C1 and C2 from one frequency-matched order (cycle C1, C2, C4, C2).
 Per seed (data/bench/seed{S}/, gitignored): roles.json (items and their p), report.json (inject_text report
 without the per-rewrite list), B_rows.npy (meta rows of B kept, in order), B_ids.npy/B_offsets.npy (global ids;
 new tokens appended to the vocab in extra_vocab.txt), edited.jsonl.gz (meta row, text of every edited B speech,
@@ -37,7 +38,9 @@ SHARED = BENCH / "shared"
 RES = ROOT / "results" / "bench"
 DAE, A, B = 21, "dem", "con"
 P_LEVELS = [0.05, 0.1, 0.2, 0.35, 0.5]
-N_POS_NEAR, N_POS_FAR, N_C2, N_C1 = 10, 10, 20, 100          # per p level (C1: total)
+N_POS_NEAR, N_POS_FAR, N_C2, N_C1 = 10, 10, 20, 50           # per p level (C1: total; 100 before C4 took half)
+N_C4 = 10                     # C4 rewrite null per p level (2026-12-15)
+CYCLE = ("c1", "c2", "c4", "c2")  # C2 keeps the positions it had in the two-way draw; old C1 = new C1 + C4
 N_C3_STRATA, N_C3_PER_STRATUM, C3_MIN_SHARE = 5, 20, 0.04
 NEAR_RANKS = (11, 50)
 DONOR_MARGIN = 1.6            # donor free occurrences ≥ 1.6 · p · n(target): ~20 % of them go with C3 documents and
@@ -177,16 +180,25 @@ def assign_roles(seed, pool_words, donor_pool, cnt_b, nng_b, free_b, strat, stra
                 got += 1
             if got < n:
                 raise RuntimeError(f"only {got} {kind} pairs at p={p}")
-    # C1 and C2 alternately from a fresh frequency-matched order of what is left, so neither gets only leftovers
+    # C1, C2 and C4 in the cycle CYCLE from a fresh frequency-matched order of what is left, so none gets only
+    # leftovers. 2026-12-15: C4 from the leftovers, and a three-way split of 300, both failed R3 (the pool has
+    # too few high-frequency words); the cycle uses the same 200 words as the earlier C1/C2 draw.
     rest = matched_order([w for w in pool_words if w not in used], cnt_b, edges, rng)
-    n_c2 = len(P_LEVELS) * N_C2
-    c1_words, c2_words = rest[0::2][:N_C1], rest[1::2][:n_c2]
-    if len(c1_words) < N_C1 or len(c2_words) < n_c2:
-        raise RuntimeError(f"pool too small: C1 {len(c1_words)}, C2 {len(c2_words)}")
+    n_c2, n_c4 = len(P_LEVELS) * N_C2, len(P_LEVELS) * N_C4
+    want = {"c1": N_C1, "c2": n_c2, "c4": n_c4}
+    got = {r: [] for r in want}
+    for j, w in enumerate(rest):
+        r = CYCLE[j % len(CYCLE)]
+        if len(got[r]) < want[r]:
+            got[r].append(w)
+    c1_words, c2_words, c4_words = got["c1"], got["c2"], got["c4"]
+    if any(len(got[r]) < want[r] for r in want):
+        raise RuntimeError(f"pool too small: {[(r, len(v)) for r, v in got.items()]}")
     c2 = [{"word": w, "p": P_LEVELS[k // N_C2]} for k, w in enumerate(c2_words)]
+    c4 = [{"word": w, "p": P_LEVELS[k // N_C4]} for k, w in enumerate(c4_words)]
     c1 = [{"word": w} for w in c1_words]
     return {"c3_strata": [{"stratum": s, "p": p} for s, p in zip(pick, ps)], "positive": pos, "c2": c2, "c3": c3,
-            "c1": c1, "untouched_rest": len(rest) - N_C1 - n_c2}
+            "c1": c1, "c4": c4, "untouched_rest": len(rest) - N_C1 - n_c2 - n_c4}
 
 
 # ------------------------------------------------------------------ main
@@ -257,14 +269,14 @@ def main():
                   "p_levels": P_LEVELS})
     (out / "roles.json").write_text(json.dumps(roles, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"roles: {len(roles['positive'])} positives, {len(roles['c1'])} C1, {len(roles['c2'])} C2, "
-          f"{len(roles['c3'])} C3 ({[s['stratum'] for s in roles['c3_strata']]}); {time.time() - t0:.0f}s", flush=True)
+          f"{len(roles['c4'])} C4, {len(roles['c3'])} C3 ({[s['stratum'] for s in roles['c3_strata']]}); {time.time() - t0:.0f}s", flush=True)
 
     # ---- inject
     from assembly.text_inject import check_r2, collateral, inject_text
     from assembly.tokenizer import Tokenizer
     tok = Tokenizer(num_workers=1)
     docs = [{"text": texts_b[k], "stratum": s, "row": int(k)} for k, s in zip(rows_b, strata_b)]
-    pmap = {x["word"]: x["p"] for x in roles["positive"] + roles["c2"]}
+    pmap = {x["word"]: x["p"] for x in roles["positive"] + roles["c2"] + roles["c4"]}
 
     def parse(items, words):
         res = {}
@@ -273,9 +285,10 @@ def main():
         return res
     new_docs, rep = inject_text(docs, tok, pairs=[(x["word"], x["donor"]) for x in roles["positive"]],
                                 thin=[x["word"] for x in roles["c2"]], p=pmap, rng=np.random.default_rng([a.seed, 1]),
-                                strata={s["stratum"]: s["p"] for s in roles["c3_strata"]}, parse=parse)
+                                strata={s["stratum"]: s["p"] for s in roles["c3_strata"]}, parse=parse,
+                                resample=[x["word"] for x in roles["c4"]], resample_rng=np.random.default_rng([a.seed, 5]))
     print(f"injected: {rep['removed_docs']:,} docs removed, {rep['deleted_sentences']:,} sentences deleted, "
-          f"{rep['rewritten_tokens']:,} rewrites; {time.time() - t0:.0f}s", flush=True)
+          f"{rep['rewritten_tokens']:,} rewrites, {rep['inserted_sentences']:,} C4 copies; {time.time() - t0:.0f}s", flush=True)
     r2 = check_r2(new_docs, rep, tok)
 
     # ---- re-tokenise edited docs; unedited docs keep their cached ids
@@ -319,14 +332,14 @@ def main():
     before = tokcache.doc_ids(ids, offsets, kept_rows)
     cb = np.bincount(before[before >= 0], minlength=len(itos))
     ca = np.bincount(new_b[new_b >= 0], minlength=len(itos) + len(extra))[:len(itos)]
-    item_words = ({x["word"] for k in ("positive", "c2", "c3") for x in roles[k]}
+    item_words = ({x["word"] for k in ("positive", "c2", "c3", "c4") for x in roles[k]}
                   | {x["donor"] for x in roles["positive"]})
     nz = np.flatnonzero(cb)
     r1 = collateral({itos[i]: int(cb[i]) for i in nz}, {itos[i]: int(ca[i]) for i in nz}, item_words)
     from scipy.stats import ks_2samp
     r3 = {}
-    for name, roles_in in (("all", ("positive", "c1", "c2", "c3")), ("positive", ("positive",)), ("c1", ("c1",)),
-                           ("c2", ("c2",)), ("c3", ("c3",))):
+    for name, roles_in in (("all", ("positive", "c1", "c2", "c3", "c4")), ("positive", ("positive",)), ("c1", ("c1",)),
+                           ("c2", ("c2",)), ("c3", ("c3",)), ("c4", ("c4",))):
         words = [x["word"] for k in roles_in for x in roles[k]]
         r3[name] = {}
         for g, c in (("A", cnt_a), ("B", cnt_b)):
@@ -338,6 +351,8 @@ def main():
     skipped = [x for x in rep["items"] if x["kind"] == "positive" and x["skipped"]]
     checks = {"seed": a.seed, "R1": r1, "R2": {k: v for k, v in r2.items() if k != "failures"},
               "R2_failures": r2["failures"][:10], "R3": r3, "skipped_pairs": [(x["word"], x["donor"]) for x in skipped],
+              "skipped_c4": [x["word"] for x in rep["items"] if x["kind"] == "resample" and x["skipped"]],
+              "c4_inserted": rep["inserted_sentences"],
               "edited_docs": len(edited), "new_tokens": len(extra), "seconds": round(time.time() - t0)}
     (RES / f"checks_seed{a.seed}.json").write_text(json.dumps(checks, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({k: checks[k] for k in ("R2", "R3", "edited_docs", "new_tokens", "seconds")}, ensure_ascii=False))

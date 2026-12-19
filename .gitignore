@@ -25,3 +25,4 @@ models/
 lm_cache/
 data/tokens/
 data/bench/
+data/lm/

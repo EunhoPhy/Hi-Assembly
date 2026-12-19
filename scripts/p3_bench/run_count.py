@@ -36,25 +36,30 @@ def auc(pos, neg):
 
 
 def tables(items, scores):
-    """AUC tables for one method. items: list of dicts with role/p/donor_kind; scores aligned."""
+    """AUC tables for one method. items: list of dicts with role/p/donor_kind; scores aligned.
+    Controls with a p level (C2, C3, C4) are compared at the same p; C1 has none. "c4_vs_c1" (and per p) is the
+    editing check: C4 against C1, which should be near 0.5 if a method reads meaning rather than the editing."""
     s = np.asarray(scores, dtype=float)
     role = np.array([it["role"] for it in items])
     p = np.array([it.get("p", np.nan) for it in items], dtype=float)
     kind = np.array([it.get("donor_kind", "") for it in items])
     pos = role == "positive"
-    out = {"all": {c: auc(s[pos], s[role == c]) for c in ("c1", "c2", "c3")}}
-    main = pos & (kind == MAIN_REGION["donor_kind"]) & (p <= MAIN_REGION["p_max"])
-    out["main"] = {"c1": auc(s[main], s[role == "c1"]),
-                   "c2": auc(s[main], s[(role == "c2") & (p <= MAIN_REGION["p_max"])]),
-                   "c3": auc(s[main], s[(role == "c3") & (p <= MAIN_REGION["p_max"])]),
-                   "n_pos": int(main.sum())}
+    ctl = [c for c in ("c1", "c2", "c3", "c4") if (role == c).any()]
+    pmax = MAIN_REGION["p_max"]
+    out = {"all": {c: auc(s[pos], s[role == c]) for c in ctl}}
+    main = pos & (kind == MAIN_REGION["donor_kind"]) & (p <= pmax)
+    out["main"] = {c: auc(s[main], s[(role == c) & ((p <= pmax) if c != "c1" else True)]) for c in ctl}
+    out["main"]["n_pos"] = int(main.sum())
     out["by_p"] = {}
     for lv in sorted(set(p[pos])):
         sel = pos & (p == lv)
-        out["by_p"][str(lv)] = {"c1": auc(s[sel], s[role == "c1"]), "c2": auc(s[sel], s[(role == "c2") & (p == lv)]),
-                                "c3": auc(s[sel], s[(role == "c3") & (p == lv)]),
-                                "near_c1": auc(s[sel & (kind == "near")], s[role == "c1"]),
-                                "far_c1": auc(s[sel & (kind == "far")], s[role == "c1"])}
+        out["by_p"][str(lv)] = {c: auc(s[sel], s[(role == c) & ((p == lv) if c != "c1" else True)]) for c in ctl}
+        out["by_p"][str(lv)].update({"near_c1": auc(s[sel & (kind == "near")], s[role == "c1"]),
+                                     "far_c1": auc(s[sel & (kind == "far")], s[role == "c1"])})
+    if "c4" in ctl:
+        c4 = role == "c4"
+        out["c4_vs_c1"] = {"all": auc(s[c4], s[role == "c1"]),
+                           **{str(lv): auc(s[c4 & (p == lv)], s[role == "c1"]) for lv in sorted(set(p[c4]))}}
     return out
 
 
@@ -88,20 +93,23 @@ def main():
     print(f"fitted in {time.time() - t0:.0f}s", flush=True)
 
     skipped = {x["word"] for x in rep["items"] if x["kind"] == "positive" and x["skipped"]}
+    skip_c4 = {x["word"] for x in rep["items"] if x["kind"] == "resample" and x["skipped"]}
     items = ([{"role": "positive", **x} for x in roles["positive"] if x["word"] not in skipped]
              + [{"role": "c1", **x} for x in roles["c1"]] + [{"role": "c2", **x} for x in roles["c2"]]
-             + [{"role": "c3", **x} for x in roles["c3"]])
+             + [{"role": "c3", **x} for x in roles["c3"]]
+             + [{"role": "c4", **x} for x in roles.get("c4", []) if x["word"] not in skip_c4])
     idx = np.array([stoi[it["word"]] for it in items])
     rng = np.random.default_rng([a.seed, 2])
     res = {"seed": a.seed, "dev": a.seed == 0, "V": len(stoi), "n_items": {r: sum(it["role"] == r for it in items)
-                                                                       for r in ("positive", "c1", "c2", "c3")},
+                                                                       for r in ("positive", "c1", "c2", "c3", "c4")},
            "skipped_pairs": sorted(skipped), "main_region": MAIN_REGION, "methods": {}, "items": items}
     for m in METHODS:
         s = np.nan_to_num(f.scores(m, A, B, rng=rng))[idx]
         res["methods"][m] = {"label": METHOD_LABEL[m], "auc": tables(items, s), "scores": [round(float(x), 6) for x in s]}
         t = res["methods"][m]["auc"]
         print(f"  {m:<10} all c1 {t['all']['c1']:.3f} c2 {t['all']['c2']:.3f} c3 {t['all']['c3']:.3f} | "
-              f"main c1 {t['main']['c1']:.3f} c2 {t['main']['c2']:.3f} c3 {t['main']['c3']:.3f}", flush=True)
+              f"main c1 {t['main']['c1']:.3f} c2 {t['main']['c2']:.3f} c3 {t['main']['c3']:.3f} c4 {t['main']['c4']:.3f}"
+              f" | C4 vs C1 {t['c4_vs_c1']['all']:.3f}", flush=True)
     res["seconds"] = round(time.time() - t0)
     RES.mkdir(parents=True, exist_ok=True)
     (RES / f"count_seed{a.seed}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")

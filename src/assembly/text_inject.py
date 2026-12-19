@@ -15,6 +15,14 @@ Items (all words are common nouns, Kiwi tag NNG, as the tokenizer emits them):
   C2  thin w        delete a fraction p of w's occurrences with their sentences. Frequency moves, meaning not.
   C3  topic w       remove a fraction p of B's documents in the committee stratum where w is most frequent.
                     Mimics camps speaking in different committees; meaning does not change.
+  C4  resample w     (2026-12-15) the rewrite null: delete a fraction p of w's sentences as for a target, then put
+                    in each deleted sentence's place verbatim copies of other B sentences in which w stands free
+                    (once, and with no other item word), one copy per occurrence lost. Sources are used once each
+                    before any is used again (at large p a word has fewer such sentences than it lost).
+                    Same deletion (with the targets, any sentence), the same number of new free-standing
+                    occurrences as a target gets, but drawn from B's own usage of w: the editing is the same, the
+                    meaning is not changed. A model that scores C4 above C1 reads the editing, not the meaning.
+                    Copies are drawn with ``resample_rng`` (default ``rng``).
   C3  strata {s: p} (benchmark form, 2026-12-14) remove a fraction p of B's documents of stratum s directly; the
                     caller then takes the words most concentrated in s as C3 items. With ~20 strata, 100 per-word
                     removals would take most of B away; a few stratum removals give many C3 items cheaply.
@@ -153,7 +161,7 @@ def parse_serial(items, words, tok):
 
 
 def inject_text(docs, tok, pairs=(), thin=(), topic=(), p=0.2, rng=None, stratum_key="stratum", max_reject=0.2,
-                strata=None, parse=None):
+                strata=None, parse=None, resample=(), resample_rng=None):
     """Edit group B's documents. ``docs``: list of dicts with "text" (masked speech) and, for C3, ``stratum_key``.
     Returns (new_docs, report). Input dicts are not modified; removed documents are left out of new_docs and
     edited ones get "edited": True. See the module docstring for the design.
@@ -168,8 +176,8 @@ def inject_text(docs, tok, pairs=(), thin=(), topic=(), p=0.2, rng=None, stratum
     for t, d in pairs:
         if final_class(t) is None or final_class(t) != final_class(d):
             raise ValueError(f"pair ({t}, {d}) differs in final-consonant class")
-    words = {w for pr in pairs for w in pr} | set(thin) | set(topic)
-    if len(words) != 2 * len(pairs) + len(thin) + len(topic):
+    words = {w for pr in pairs for w in pr} | set(thin) | set(topic) | set(resample)
+    if len(words) != 2 * len(pairs) + len(thin) + len(topic) + len(resample):
         raise ValueError("a word is used in more than one role")
 
     items = [(i, doc["text"]) for i, doc in enumerate(docs) if any(w in doc["text"] for w in words)]
@@ -210,14 +218,16 @@ def inject_text(docs, tok, pairs=(), thin=(), topic=(), p=0.2, rng=None, stratum
     deleted = set()                              # (doc, sent)
     lost = Counter()                             # all losses (own deletions + other items' sentences)
     own = Counter()                              # occurrences lost through the word's own deletions
+    slots = {}                                   # word -> its own deleted sentences [(doc, sent, occurrences)]
 
     def alive(w):
         return [(i, s, a, b) for i in where[w] if i not in removed
                 for (s, a, b) in parsed[i].occ[w] if (i, s) not in deleted]
 
     n_alive0 = {w: len(alive(w)) for w in words}  # after C3, before deletions
-    for w in sorted({t for t, _ in pairs} | set(thin)):
+    for w in sorted({t for t, _ in pairs} | set(thin) | set(resample)):
         need = int(round(pw(w) * n_alive0[w]))
+        dels = []
         sents = sorted({(i, s) for i, s, _, _ in alive(w)})
         order = rng.permutation(len(sents))
         have = 0                                 # own deletions only: losses through other items' sentences are
@@ -228,8 +238,34 @@ def inject_text(docs, tok, pairs=(), thin=(), topic=(), p=0.2, rng=None, stratum
             if (i, s) in deleted:
                 continue
             deleted.add((i, s))
-            have += len([1 for (s2, _, _) in parsed[i].occ[w] if s2 == s])
-        own[w] = have
+            c = len([1 for (s2, _, _) in parsed[i].occ[w] if s2 == s])
+            have += c
+            dels.append((i, s, c))
+        own[w], slots[w] = have, dels
+
+    # --- C4: copies of free-standing w-sentences (w once, no other item word) into w's own deleted sentences
+    rrng = resample_rng if resample_rng is not None else rng
+    fill = defaultdict(list)                     # (doc, sent) -> texts put in place of the deleted sentence
+    inserted, short_c4, max_reuse = Counter(), [], Counter()
+
+    def alone(i, s, w):                          # sentence s of doc i holds no item word but w
+        return all(v == w or all(s2 != s for s2, _, _ in parsed[i].occ[v]) for v in parsed[i].occ)
+
+    for w in sorted(resample):
+        src = [(i, s) for i, s, a, b in alive(w) if a in parsed[i].free and alone(i, s, w)
+               and sum(1 for s2, _, _ in parsed[i].occ[w] if s2 == s) == 1]
+        if own[w] and not src:
+            short_c4.append(w); continue
+        reps = -(-own[w] // len(src)) if src else 0      # every source once before any twice
+        pick = np.concatenate([rrng.permutation(len(src)) for _ in range(reps)])[:own[w]] if reps else []
+        max_reuse[w] = reps
+        k = 0
+        for i, s, c in slots[w]:
+            for _ in range(c):
+                i2, s2 = src[pick[k]]; k += 1
+                sa, sb = parsed[i2].sents[s2]
+                fill[(i, s)].append(parsed[i2].text[sa:sb])
+        inserted[w] = own[w]
     for w in words:
         lost[w] = n_alive0[w] - len(alive(w))
 
@@ -271,7 +307,7 @@ def inject_text(docs, tok, pairs=(), thin=(), topic=(), p=0.2, rng=None, stratum
         dels = [s for s in range(len(pd.sents)) if (i, s) in deleted]
         report["deleted_sentences"] += len(dels)
         report["deleted_tokens"] += sum(pd.ntok[s] for s in dels)
-        ops = _merge([_cut_range(pd, s) for s in dels]) + [(a, b, new) for a, b, new, _, _ in edits[i]]
+        ops = _merge([_cut_range(pd, s, fill.get((i, s))) for s in dels]) + [(a, b, new) for a, b, new, _, _ in edits[i]]
         ops.sort()
         text, delta, pos = pd.text, 0, []
         for (a, b, new), meta in zip(ops, [_meta(edits[i], a) for a, _, _ in ops]):
@@ -297,28 +333,42 @@ def inject_text(docs, tok, pairs=(), thin=(), topic=(), p=0.2, rng=None, stratum
         report["items"].append({"kind": "thin", "word": w, "p": pw(w), "n_before": n_alive0[w], "n_lost": lost[w],
                                 "n_lost_own": own[w], "p_real": own[w] / n_alive0[w] if n_alive0[w] else 0.0,
                                 "expect_after": n_alive0[w] - lost[w]})
+    for w in sorted(resample):
+        report["items"].append({"kind": "resample", "word": w, "p": pw(w), "skipped": w in short_c4,
+                                "n_before": n_alive0[w], "n_lost": lost[w], "n_lost_own": own[w],
+                                "n_inserted": inserted[w], "max_reuse": max_reuse[w],
+                                "p_real": own[w] / n_alive0[w] if n_alive0[w] else 0.0,
+                                "expect_after": n_alive0[w] - lost[w] + inserted[w]})
+    report["inserted_sentences"] = sum(inserted.values())
     report["n_before_all"] = dict(n_before)
     report["rewrites"] = rewrites                # (new_doc index, char offset, target, donor)
     return new_docs, report
 
 
-def _cut_range(pd, s):
-    """Sentence s together with the separator after it (or, for the last sentence, the one before it)."""
+def _sep(t):
+    return " " if t[-1:] in ".?!…" else "\n"
+
+
+def _cut_range(pd, s, fill=None):
+    """Sentence s together with the separator after it (or, for the last sentence, the one before it), replaced
+    by ``fill`` (C4 copies, each kept a sentence of its own) or by nothing."""
     a, b = pd.sents[s]
+    fill = fill or []
     if s + 1 < len(pd.sents):
-        return (a, pd.sents[s + 1][0], "")
+        return (a, pd.sents[s + 1][0], "".join(t + _sep(t) for t in fill))
     if s > 0:
-        return (pd.sents[s - 1][1], b, "")
-    return (0, len(pd.text), "")
+        return (pd.sents[s - 1][1], b, "".join(_sep(pd.text[:pd.sents[s - 1][1]]) + t for t in fill))
+    return (0, len(pd.text), "".join(t + _sep(t) for t in fill).rstrip())
 
 
 def _merge(cuts):
+    """Merge overlapping cuts; their replacement texts are joined in order."""
     out = []
-    for a, b, _ in sorted(cuts):
+    for a, b, new in sorted(cuts):
         if out and a <= out[-1][1]:
-            out[-1] = (out[-1][0], max(out[-1][1], b), "")
+            out[-1] = (out[-1][0], max(out[-1][1], b), out[-1][2] + new)
         else:
-            out.append((a, b, ""))
+            out.append((a, b, new))
     return out
 
 

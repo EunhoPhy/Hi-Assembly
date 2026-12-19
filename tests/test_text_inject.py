@@ -195,3 +195,28 @@ def test_stratum_removal(T):
     kept = Counter(d["stratum"] for d in out)
     assert kept["국방"] == 30 - 15 and kept["복지"] == 30 - 6 and kept["환노"] == 30
     assert rep["removed_docs"] == 21
+
+
+def test_resample_c4(T):
+    """C4: realised count back to n_before minus background loss; copies are verbatim input sentences in which the
+    word stands alone; sources are reused only when a word lost more than it has; other items still check out."""
+    docs = make_docs(240, seed=8)
+    out, rep = inject_text(docs, T, pairs=[("복지", "의료")], thin=["안보"], resample=["경제", "정책"],
+                           p={"복지": 0.3, "안보": 0.3, "경제": 0.3, "정책": 0.6}, rng=np.random.default_rng(3),
+                           resample_rng=np.random.default_rng(9))
+    after = counts(out, T, set(NOUNS))
+    c4 = [it for it in rep["items"] if it["kind"] == "resample"]
+    assert len(c4) == 2
+    for it in c4:
+        assert not it["skipped"] and it["n_inserted"] == it["n_lost_own"] >= round(it["p"] * it["n_before"])
+        assert after[it["word"]] == it["expect_after"] == it["n_before"] - (it["n_lost"] - it["n_lost_own"])
+    assert {it["word"]: it["max_reuse"] for it in c4}["경제"] == 1
+    for it in rep["items"]:
+        if it["kind"] == "positive":
+            assert after[it["word"]] == it["expect_after"] and after[it["donor"]] == it["donor_expect_after"]
+        elif it["kind"] == "thin":
+            assert after[it["word"]] == it["expect_after"]
+    src = {tuple(s) for d in docs for s in T.segments(d["text"])}
+    for d in out:
+        for s in T.segments(d["text"]):
+            assert tuple(s) in src or "복지" in s     # new sentences are input copies or donor rewrites
