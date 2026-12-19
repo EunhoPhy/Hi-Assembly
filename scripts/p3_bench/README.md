@@ -15,7 +15,8 @@ python scripts/p3_bench/summarize.py --seeds 1 2 3       # 시험 시드를 합�
 python scripts/p3_bench/lm_dapt.py --seed 0              # klue/roberta-base DAPT(MLM, 5천만 토큰) → data/lm/seed0/dapt, results/bench/lm_dapt_seed0.json
 python scripts/p3_bench/lm_score.py --seed 0 --model dapt --workers 4   # L1 출현 임베딩·PRT/APD → results/bench/lm_score_dapt_seed0.json
 python scripts/p3_bench/lm_score.py --seed 0 --model base --workers 4   # L1-base (DAPT 없음) → results/bench/lm_score_base_seed0.json
-python scripts/p3_bench/summarize.py --source lm_score_dapt             # L1 시험 시드 합산
+python scripts/p3_bench/summarize.py --source count lm_score_dapt lm_score_base   # 시드마다 항목별로 합쳐 L1 vs M2, L1 vs L1-base 쌍체 검정
+                                                                                  # → results/bench/summary_test_count+lm_score_dapt+lm_score_base.json
 ```
 
 긴 작업은 Claude Code 밖의 별도 터미널에서 돌린다. 메모리가 잠깐 부족해지면 Claude Code가 백그라운드 작업을 끊는다.
@@ -31,6 +32,6 @@ python scripts/p3_bench/summarize.py --source lm_score_dapt             # L1 시
 | `lm_dapt.py` | L1 1단계: 주입 말뭉치(두 진영)로 klue/roberta-base를 MLM 15%로 추가 학습. 30분마다 체크포인트(`--resume`) |
 | `lm_score.py` | L1 2단계: 항목마다 진영별 출현 ≤ 500개를 뽑아 Kiwi 글자 위치로 찾고, 하위어 창 128로 임베딩해 PRT/APD 점수와 분할 신뢰도를 계산. 임베딩은 `data/lm/seed{S}/`에 캐시 |
 | `run_rebuild.sh`, `run_test_lm.sh` | 위 단계를 묶은 실행 스크립트(별도 터미널용) |
-| `summarize.py` | 시험 시드를 합쳐 AUC(DeLong 표준오차)와 방법 간 쌍체 검정(`src/core/stats.py`)을 계산 |
+| `summarize.py` | 시험 시드를 합쳐 AUC(DeLong 표준오차)와 방법 간 쌍체 검정(`src/core/stats.py`)을 계산. `--source`를 여러 개 주면 시드마다 항목 목록이 같은지 확인하고 합친다 |
 
 `data/bench/`와 `data/lm/`(학습한 가중치, 임베딩 캐시)은 커밋하지 않는다(다시 만들 수 있고 크다). 고친 발언의 텍스트는 `data/bench/seed{S}/edited.jsonl.gz`에 있고, LM이 이것을 읽는다.
