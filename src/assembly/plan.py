@@ -49,3 +49,33 @@ def shift_months(date: str, months: int) -> str:
 def windows(flip: str, months: int = WINDOW_MONTHS):
     """((pre_start, flip), (flip, post_end)) as half-open ISO date ranges [start, end)."""
     return (shift_months(flip, -months), flip), (flip, shift_months(flip, months))
+
+
+# §6.1 P2 implementation details (fixed 2026-12-20, before any real-concept semantic score)
+P2_SEED = 20261220
+OCC_CAP_PER_MONTH = 150          # occurrences per word × camp × calendar month
+PCA_DIM, GMM_Q, GMM_INIT = 20, 2, 10
+MIN_STRATUM = 20                 # usages of a stratum in one word × flip, else pooled into "other"
+N_PERM, ALPHA = 999, 0.05
+GLMM_AGQ, PRIOR_SD = 7, 5.0
+CLF_WINDOW, CLF_MIN_DF, CLF_C, CLF_MIN_CV, CLF_FOLDS = 10, 5, 1.0, 0.55, 5
+PRT_MAX_OCC = 500
+F1_DATA_END = "2021-05-10"       # the F1 phase looks only at results computed from dates before this
+DATA_RANGE = ("2016-05-30", "2024-05-30")   # half-open
+
+
+def placebo_dates(until: str | None = None) -> list[str]:
+    """§6.1 fake flip dates: the 10th of every month ≥ 12 months from both real flips whose ±12-month windows lie in
+    the data. ``until``: keep only dates whose post window ends on or before it (F1 phase: F1_DATA_END)."""
+    out = []
+    for y in range(2016, 2025):
+        for m in range(1, 13):
+            d = f"{y:04d}-{m:02d}-10"
+            (lo, _), (_, hi) = windows(d)
+            if lo < DATA_RANGE[0] or hi > DATA_RANGE[1]:
+                continue
+            if any(shift_months(f, -12) < d < shift_months(f, 12) for f in FLIPS.values()):
+                continue
+            if until is None or hi <= until:
+                out.append(d)
+    return out

@@ -90,3 +90,7 @@ Kiwi(`kiwipiepy`)와 비교용 `soynlp`가 필요합니다(`pip install kiwipiep
 ## `p3_bench/` — 합성 주입 벤치마크 (P1)
 
 사용법과 파일 설명은 [p3_bench/README.md](p3_bench/README.md)에 있습니다. 설계는 `docs/LM_COMPARISON.md` 3절(3.6절이 구현하면서 정한 것)입니다.
+
+## `p4_real/` — 실제 개념어 분석 (P2 장 반전)
+
+사용법과 파일 설명은 [p4_real/README.md](p4_real/README.md)에 있습니다. 구현 세부는 `docs/ANALYSIS_PLAN.md` 6.1절입니다. F2 검정은 한 번만 실행합니다.

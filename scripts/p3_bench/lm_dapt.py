@@ -36,10 +36,14 @@ N_HELDOUT = 2000
 CKPT_EVERY_S = 1800
 
 
-def build_blocks(c, tok, seed):
+def corpus_texts(c):
+    """Texts of one benchmark corpus: camp A untouched, camp B after injection."""
     ta = c.texts(c.rows_a, "A")
     tb = c.texts(c.rows_b, "B")
-    texts = [ta[int(r)] for r in c.rows_a] + [tb[int(r)] for r in c.rows_b]
+    return [ta[int(r)] for r in c.rows_a] + [tb[int(r)] for r in c.rows_b]
+
+
+def build_blocks(texts, tok, seed):
     order = np.random.default_rng([seed, 4]).permutation(len(texts))
     body = SEQ - 2
     parts = []
@@ -85,40 +89,35 @@ def heldout_loss(model, blocks, tok, dev):
     return tot / n
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--seed", type=int, required=True)
-    ap.add_argument("--tokens", type=float, default=50e6)
-    ap.add_argument("--resume", action="store_true")
-    a = ap.parse_args()
+def train(texts, out, res_f, seed, tokens=50e6, resume=False, t0=None):
+    """DAPT on ``texts`` (fixed recipe above) → ``out``/dapt and the run log ``res_f``. Used by the benchmark
+    (one injected corpus per seed) and by the real analysis (scripts/p4_real/dapt_real.py)."""
     from transformers import AutoModelForMaskedLM, AutoTokenizer, get_linear_schedule_with_warmup
-    t0 = time.time()
-    out = ROOT / "data" / "lm" / f"seed{a.seed}"
+    t0 = t0 or time.time()
     out.mkdir(parents=True, exist_ok=True)
-    res_f = ROOT / "results" / "bench" / f"lm_dapt_seed{a.seed}.json"
     tok = AutoTokenizer.from_pretrained(MODEL)
-    c = load_corpus(a.seed)
-    blocks, n_chars = build_blocks(c, tok, a.seed)
-    rng = np.random.default_rng([a.seed, 5])
+    blocks, n_chars = build_blocks(texts, tok, seed)
+    del texts
+    rng = np.random.default_rng([seed, 5])
     perm = rng.permutation(len(blocks))
     held = blocks[perm[:N_HELDOUT]]
-    n_train = min(int(a.tokens // SEQ), len(blocks) - N_HELDOUT)
+    n_train = min(int(tokens // SEQ), len(blocks) - N_HELDOUT)
     train = blocks[perm[N_HELDOUT:N_HELDOUT + n_train]]
     steps = n_train // BATCH
     print(f"corpus {n_chars:,} chars → {len(blocks):,} blocks ({len(blocks) * SEQ / 1e6:.1f}M tokens); "
           f"train {n_train:,} blocks = {steps:,} steps; {time.time() - t0:.0f}s", flush=True)
 
     dev = torch.device("cuda")
-    torch.manual_seed(a.seed)
+    torch.manual_seed(seed)
     model = AutoModelForMaskedLM.from_pretrained(MODEL).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=LR)
     sched = get_linear_schedule_with_warmup(opt, int(WARMUP * steps), steps)
     scaler = torch.amp.GradScaler("cuda")
-    gen = torch.Generator().manual_seed(a.seed)
+    gen = torch.Generator().manual_seed(seed)
     start, log = 0, []
     loss0 = heldout_loss(model, held, tok, dev)
     ck = out / "ckpt.pt"
-    if a.resume and ck.exists():
+    if resume and ck.exists():
         s = torch.load(ck, weights_only=False)
         model.load_state_dict(s["model"]); opt.load_state_dict(s["opt"]); sched.load_state_dict(s["sched"])
         scaler.load_state_dict(s["scaler"]); gen.set_state(s["gen"]); start, log, loss0 = s["step"], s["log"], s["loss0"]
@@ -158,7 +157,7 @@ def main():
         ck.unlink()
     tps = [r["tokens_per_s"] for r in log]
     q = max(1, len(tps) // 4)
-    res = {"seed": a.seed, "model": MODEL, "corpus_chars": n_chars, "blocks": len(blocks), "train_blocks": n_train,
+    res = {"seed": seed, "model": MODEL, "corpus_chars": n_chars, "blocks": len(blocks), "train_blocks": n_train,
            "train_tokens": n_train * SEQ, "epochs": round(n_train / (len(blocks) - N_HELDOUT), 3), "steps": steps,
            "lr": LR, "batch": BATCH, "seq": SEQ, "heldout_loss_before": round(loss0, 4), "heldout_loss_after": round(loss1, 4),
            "tokens_per_s_first_quarter": round(float(np.mean(tps[:q]))) if tps else None,
@@ -166,6 +165,18 @@ def main():
            "hours": round((time.time() - t0) / 3600, 2), "log": log}
     res_f.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"held-out loss {loss0:.4f} → {loss1:.4f}; {res['hours']} h → {out / 'dapt'}")
+    return res
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seed", type=int, required=True)
+    ap.add_argument("--tokens", type=float, default=50e6)
+    ap.add_argument("--resume", action="store_true")
+    a = ap.parse_args()
+    t0 = time.time()
+    train(corpus_texts(load_corpus(a.seed)), ROOT / "data" / "lm" / f"seed{a.seed}",
+          ROOT / "results" / "bench" / f"lm_dapt_seed{a.seed}.json", a.seed, a.tokens, a.resume, t0)
 
 
 if __name__ == "__main__":
