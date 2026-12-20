@@ -272,3 +272,52 @@ def step_vs_delay(q, m, bic_margin=6.0):
     verdict = "step" if d <= bic_margin else ("indistinguishable" if tau == taus[-1] else "delay")
     return {"n": n, "bic_const": b_const, "bic_step": b_step, "bic_delay": b_delay, "delta_bic": float(d),
             "tau": int(tau), "tau_max": int(taus[-1]), "jump_step": jump0, "jump_delay": fits[tau][1], "verdict": verdict}
+
+
+# ------------------------------------------------------------------ P3 event symmetry (plan §6.3)
+def speaker_ms(d):
+    """m_s of rows d (s, camp, naas_cd): speaker means → camp means → (m_con − m_dem)/2."""
+    sp = d.groupby(["camp", "naas_cd"]).s.mean()
+    return float((sp.get("con", pd.Series(dtype=float)).mean() - sp.get("dem", pd.Series(dtype=float)).mean()) / 2)
+
+
+def _boot_ms(d, rng, n_boot):
+    """Speaker-block bootstrap of speaker_ms: speakers resampled with replacement within each camp."""
+    sp = d.groupby(["camp", "naas_cd"]).s.mean()
+    c, m = sp.get("con").to_numpy(), sp.get("dem").to_numpy()
+    bc = c[rng.integers(0, len(c), (n_boot, len(c)))].mean(1)
+    bm = m[rng.integers(0, len(m), (n_boot, len(m)))].mean(1)
+    return (bc - bm) / 2
+
+
+def event_delta(d, X, event, n_boot=P.P3_BOOT, seed=P.P2_SEED):
+    """d: one word's rows (date, camp, naas_cd), X their vectors. Camp axis learned on [axis_start, pre_start)
+    (out of fold there, unused), event rows scored by the mean of the fold models. Δm_s = m_s(after) − m_s(before)
+    with a speaker-block bootstrap. Returns (summary dict, bootstrap Δ array)."""
+    a0, pre, post = P.event_windows(event)
+    sel = (d.date >= a0) & (d.date < post)
+    t = d[sel].copy()
+    t["post"] = (t.date >= pre).astype(int)                     # 'post' = the scored rows (event windows)
+    s, info = camp_axis_labels(t, X[np.flatnonzero(sel.to_numpy())])
+    t["s"] = s
+    before = t[(t.date >= pre) & (t.date < event)]
+    after = t[t.date >= event]
+    rng = np.random.default_rng([seed, int(event.replace("-", ""))])
+    boot = _boot_ms(after, rng, n_boot) - _boot_ms(before, rng, n_boot)
+    out = {"axis": info, "m_s_before": speaker_ms(before), "m_s_after": speaker_ms(after),
+           "n_before": int(len(before)), "n_after": int(len(after)),
+           "speakers_before": before.groupby("camp").naas_cd.nunique().to_dict(),
+           "speakers_after": after.groupby("camp").naas_cd.nunique().to_dict()}
+    out["delta"] = out["m_s_after"] - out["m_s_before"]
+    out["delta_ci90"] = [float(np.quantile(boot, 0.05)), float(np.quantile(boot, 0.95))]
+    return out, boot
+
+
+def tost_sum(boot_a, boot_b, real, margin=P.P3_MARGIN):
+    """Mirror test Δa + Δb = 0: TOST with ±margin on the bootstrap of the sum (independent events).
+    Equivalent at α = 0.05 iff the 90% interval lies inside (−margin, margin)."""
+    b = boot_a + boot_b
+    lo, hi = float(np.quantile(b, 0.05)), float(np.quantile(b, 0.95))
+    p = max(float(np.mean(b <= -margin)), float(np.mean(b >= margin)))
+    return {"sum": real, "ci90": [lo, hi], "p_tost": p, "equivalent": bool(-margin < lo and hi < margin),
+            "asymmetry": abs(real)}

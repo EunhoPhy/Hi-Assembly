@@ -157,3 +157,39 @@ def test_step_vs_delay_recovers_shape():
     delay = np.where(q >= 6, -0.3, 0.3) + rng.normal(0, 0.05, len(q))
     r = FR.step_vs_delay(q, delay)
     assert r["verdict"] == "delay" and r["tau"] == 6
+
+
+# ------------------------------------------------------------------ P3 (plan §6.3)
+def test_event_windows():
+    a0, pre, post = P.event_windows("2019-08-09")
+    assert (a0, pre, post) == ("2018-06-14", "2019-06-14", "2019-11-01")
+
+
+def test_event_delta_and_tost():
+    """Camp-split usage that grows after the event by +0.3 in m_s for event A and shrinks by the same for B."""
+    rng = np.random.default_rng(9)
+
+    def make(event, shift):
+        a0, pre, post = P.event_windows(event)
+        days = pd.date_range(a0, post, inclusive="left").strftime("%Y-%m-%d").to_numpy()
+        rows, Xs = [], []
+        centre = rng.normal(0, 1, 16)
+        for i in range(120):
+            camp = "con" if i % 2 else "dem"
+            for _ in range(20):
+                date = days[rng.integers(len(days))]
+                p = 0.7 if camp == "con" else 0.3
+                if date >= event:
+                    p = np.clip(p + (shift if camp == "con" else -shift), 0.02, 0.98)
+                s = 1 if rng.random() < p else -1
+                rows.append({"date": date, "camp": camp, "naas_cd": f"S{i}"})
+                Xs.append(s * centre + rng.normal(0, 0.7, 16))
+        return pd.DataFrame(rows), np.array(Xs)
+
+    da, Xa = make("2019-08-09", 0.15)
+    db, Xb = make("2022-04-10", -0.15)
+    ra, ba = FR.event_delta(da, Xa, "2019-08-09", n_boot=500)
+    rb, bb = FR.event_delta(db, Xb, "2022-04-10", n_boot=500)
+    assert ra["delta"] > 0.1 and rb["delta"] < -0.1
+    t = FR.tost_sum(ba, bb, ra["delta"] + rb["delta"], margin=0.15)
+    assert abs(t["sum"]) < 0.1 and t["ci90"][0] < t["sum"] < t["ci90"][1]

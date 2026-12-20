@@ -3,7 +3,14 @@
 
 Runs in the `lm` environment, in an external terminal (Kiwi on many speeches + GPU, about 1 h):
 
-    python scripts/p4_real/embed_real.py [--workers 8]
+    python scripts/p4_real/embed_real.py [--workers 8]            # main sample → data/lm/real/
+    python scripts/p4_real/embed_real.py --set wide                # S1: wide camps (con vs pro) → data/lm/real/wide/
+    python scripts/p4_real/embed_real.py --set p3                  # P3: every occurrence of the identity words
+                                                                   #     around E2 and E3 → data/lm/real/p3/
+
+--set wide: the same sampling with camp_wide (con / pro; pro is written as 'dem'), plan §2 S1.
+--set p3: no cap, the identity-class analysis concepts, dates in [E − 8 weeks − 12 months, E + 12 weeks) for E2, E3
+(plan §6.3); camps con / dem.
 
 Sample: per word, member-role speeches of con and dem over the whole period; per (camp × calendar month) at most
 150 occurrences, seeded. Each occurrence is located by its Kiwi character span in the masked speech and embedded
@@ -56,38 +63,70 @@ def words():
     return g["selected"], g["named_controls_pass"] + g["random_controls"]
 
 
-def sample(meta, ids, offsets, itos, wlist):
+def sample(meta, ids, offsets, itos, wlist, camp_col="camp", camps=("con", "dem"), cap=P.OCC_CAP_PER_MONTH,
+           ranges=None):
+    """Per word: occurrences in speeches whose ``camp_col`` is in ``camps`` (and whose date is in one of ``ranges``,
+    half-open, if given); at most ``cap`` per (camp × calendar month), seeded (no cap if None)."""
     stoi = {w: i for i, w in enumerate(itos)}
-    camp = meta.camp.to_numpy()
+    camp = meta[camp_col].to_numpy()
     month = meta.date.str[:7].to_numpy()
+    date = meta.date.to_numpy()
     parts, counts = [], {}
     for wi, w in enumerate(wlist):
         doc, k = occurrence_index(ids, offsets, stoi[w])
         pos = np.flatnonzero(ids == stoi[w])
-        ok = np.isin(camp[doc], ["con", "dem"])
+        ok = np.isin(camp[doc], list(camps))
+        if ranges is not None:
+            ok &= np.logical_or.reduce([(date[doc] >= lo) & (date[doc] < hi) for lo, hi in ranges])
         doc, k, pos = doc[ok], k[ok], pos[ok]
-        key = pd.Series(camp[doc]).str.cat(pd.Series(month[doc]), sep="|").to_numpy()
-        rng = np.random.default_rng([P.P2_SEED, wi])
-        pick = []
-        for kk in np.unique(key):
-            j = np.flatnonzero(key == kk)
-            pick.append(j if len(j) <= P.OCC_CAP_PER_MONTH else rng.choice(j, P.OCC_CAP_PER_MONTH, replace=False))
-        j = np.sort(np.concatenate(pick))
-        counts[w] = {"con_dem": int(len(doc)), "sampled": int(len(j))}
+        if cap is None:
+            j = np.arange(len(doc))
+        else:
+            key = pd.Series(camp[doc]).str.cat(pd.Series(month[doc]), sep="|").to_numpy()
+            rng = np.random.default_rng([P.P2_SEED, wi])
+            pick = []
+            for kk in np.unique(key):
+                jj = np.flatnonzero(key == kk)
+                pick.append(jj if len(jj) <= cap else rng.choice(jj, cap, replace=False))
+            j = np.sort(np.concatenate(pick))
+        counts[w] = {"in_camps": int(len(doc)), "sampled": int(len(j))}
         parts.append(pd.DataFrame({"word": w, "row": doc[j], "k": k[j], "pos": pos[j]}))
     return pd.concat(parts, ignore_index=True), counts
+
+
+def p3_words():
+    g = json.loads((ROOT / "results" / "concept_gate.json").read_text(encoding="utf-8"))
+    return list(g["selected_by_class"]["identity"])
+
+
+def p3_ranges():
+    out = []
+    for e in ("E2", "E3"):
+        lo, _, hi = P.event_windows(P.EVENTS[e])
+        out.append((lo, hi))
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--model", default=str(OUT / "dapt"))
+    ap.add_argument("--set", choices=["main", "wide", "p3"], default="main")
     a = ap.parse_args()
     t0 = time.time()
-    concepts, controls = words()
-    wlist = concepts + controls
     meta, ids, offsets, itos = tokcache.load()
-    occ, counts = sample(meta, ids, offsets, itos, wlist)
+    out_dir, camp_col = OUT, "camp"
+    if a.set == "p3":
+        wlist, out_dir = p3_words(), OUT / "p3"
+        occ, counts = sample(meta, ids, offsets, itos, wlist, cap=None, ranges=p3_ranges())
+    else:
+        concepts, controls = words()
+        wlist = concepts + controls
+        if a.set == "wide":
+            out_dir, camp_col = OUT / "wide", "camp_wide"
+            occ, counts = sample(meta, ids, offsets, itos, wlist, camp_col="camp_wide", camps=("con", "pro"))
+        else:
+            occ, counts = sample(meta, ids, offsets, itos, wlist)
     del ids
     print(f"sampled {len(occ):,} occurrences of {len(wlist)} words in {occ.row.nunique():,} speeches; "
           f"{time.time() - t0:.0f}s", flush=True)
@@ -121,18 +160,22 @@ def main():
     torch.cuda.empty_cache()
     print(f"embedded {len(emb):,}; {time.time() - t0:.0f}s", flush=True)
 
-    m = meta.loc[occ.row.to_numpy(), ["date", "camp", "naas_cd", "stratum", "dae"]].reset_index(drop=True)
+    m = meta.loc[occ.row.to_numpy(), ["date", camp_col, "naas_cd", "stratum", "dae"]].reset_index(drop=True)
+    m = m.rename(columns={camp_col: "camp"})
+    m["camp"] = m.camp.replace({"pro": "dem"})                  # S1: the wide progressive camp takes the dem slot
     occ = pd.concat([occ.drop(columns="span"), m], axis=1)
-    OUT.mkdir(parents=True, exist_ok=True)
-    np.save(OUT / "emb_last.npy", emb)
-    occ.to_csv(OUT / "occ.csv.gz", index=False)
-    res = {"plan": "docs/ANALYSIS_PLAN.md §6.1", "model": a.model, "cap_per_camp_month": P.OCC_CAP_PER_MONTH,
+    out_dir.mkdir(parents=True, exist_ok=True)
+    np.save(out_dir / "emb_last.npy", emb)
+    occ.to_csv(out_dir / "occ.csv.gz", index=False)
+    res = {"plan": "docs/ANALYSIS_PLAN.md §6.1", "set": a.set, "model": a.model,
+           "cap_per_camp_month": None if a.set == "p3" else P.OCC_CAP_PER_MONTH,
            "seed": P.P2_SEED, "occurrences": int(len(occ)), "spans_not_found": missing, "words": counts,
            "seconds": round(time.time() - t0)}
     (ROOT / "results" / "real").mkdir(parents=True, exist_ok=True)
-    (ROOT / "results" / "real" / "embed_real.json").write_text(json.dumps(res, ensure_ascii=False, indent=1),
+    suffix = "" if a.set == "main" else f"_{a.set}"
+    (ROOT / "results" / "real" / f"embed_real{suffix}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1),
                                                                encoding="utf-8")
-    print(f"→ {OUT / 'emb_last.npy'}, {OUT / 'occ.csv.gz'}; {res['seconds']}s")
+    print(f"→ {out_dir / 'emb_last.npy'}, {out_dir / 'occ.csv.gz'}; {res['seconds']}s")
 
 
 if __name__ == "__main__":

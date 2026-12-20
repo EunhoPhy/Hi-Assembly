@@ -79,3 +79,17 @@ def placebo_dates(until: str | None = None) -> list[str]:
             if until is None or hi <= until:
                 out.append(d)
     return out
+
+
+# §6.3 P3 implementation details (fixed 2026-12-20, before any P3 score)
+P3_PRE_WEEKS, P3_POST_WEEKS, P3_MARGIN, P3_BOOT = 8, 12, 0.1, 2000
+
+
+def event_windows(event: str):
+    """(axis_start, pre_start, post_end) for an event date: the camp axis is learned on [axis_start, pre_start)
+    (12 months), Δm_s compares [pre_start, event) (8 weeks) with [event, post_end) (12 weeks)."""
+    from datetime import date, timedelta
+    e = date.fromisoformat(event)
+    pre = (e - timedelta(weeks=P3_PRE_WEEKS)).isoformat()
+    post = (e + timedelta(weeks=P3_POST_WEEKS)).isoformat()
+    return shift_months(pre, -WINDOW_MONTHS), pre, post
