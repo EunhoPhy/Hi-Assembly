@@ -138,10 +138,14 @@ def tests(per_f1, per_f2, cls, core):
     concepts = [w for w in per_f2 if cls[w] != "control"]
     out = {}
     for tier, ws in (("analysis", concepts), ("core", [w for w in concepts if w in core])):
-        elig = [w for w in ws if per_f1[w]["perm_pre"]["p"] < P.ALPHA and per_f2[w]["perm_pre"]["p"] < P.ALPHA
-                and np.isfinite(per_f1[w]["fit"].get("r", np.nan)) and np.isfinite(per_f2[w]["fit"].get("r", np.nan))]
+        # eligible: pre-flip camp permutation p < α AND a positive camp coefficient at both flips (the camp axis
+        # is built so that s = +1 is con-like; a negative one is out-of-fold anti-learning, change log 2026-12-20)
+        ok = lambda f, w: (f[w]["perm_pre"].get("p", 1) < P.ALPHA and f[w]["perm_pre"].get("beta_obs", 0) > 0  # noqa: E731
+                           and np.isfinite(f[w]["fit"].get("r", np.nan)))
+        elig = [w for w in ws if ok(per_f1, w) and ok(per_f2, w)]
         agree = [w for w in elig if np.sign(per_f1[w]["fit"]["r"]) == np.sign(per_f2[w]["fit"]["r"])]
-        res = {"eligible": elig, "agree": agree, "k": len(agree), "n": len(elig)}
+        res = {"eligible": elig, "agree": agree, "k": len(agree), "n": len(elig),
+               "can_reach_alpha": bool(len(elig) >= 5)}               # 4/4 gives p = 0.0625 (plan change log)
         if elig:
             b = binomtest(len(agree), len(elig), 0.5, alternative="greater")
             res.update({"share": len(agree) / len(elig), "p_binom_one_sided": float(b.pvalue)})
@@ -181,6 +185,18 @@ def summary(per, cls, placebos):
         pv = [x for x in plac if x is not None]
         out[g] = {"n": len(ws), "share_r_neg_real": real, "share_r_neg_placebo": dict(zip(placebos, plac)),
                   "placebo_quantile_of_real": (float(np.mean(np.array(pv) >= real)) if pv and real is not None else None)}
+    # exploratory (fixed before F2): class share minus control share, real flip vs the same on each placebo date
+    for g in ("status", "identity"):
+        a, c = out[g], out["control"]
+        if a["share_r_neg_real"] is None or c["share_r_neg_real"] is None:
+            continue
+        real = a["share_r_neg_real"] - c["share_r_neg_real"]
+        plac = {d: (a["share_r_neg_placebo"][d] - c["share_r_neg_placebo"][d]
+                    if a["share_r_neg_placebo"][d] is not None and c["share_r_neg_placebo"][d] is not None else None)
+                for d in placebos}
+        pv = np.array([x for x in plac.values() if x is not None])
+        out[f"{g}_minus_control"] = {"real": real, "placebo": plac,
+                                     "placebo_quantile_of_real": float(np.mean(pv >= real)) if len(pv) else None}
     return out
 
 
