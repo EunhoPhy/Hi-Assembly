@@ -223,3 +223,52 @@ def holm(p):
         run = max(run, min(1.0, (m - i) * p[j]))
         out[j] = run
     return out
+
+
+# ------------------------------------------------------------------ P4 time shape (plan §6.2)
+def quarter_of(dates, flip):
+    """Quarter index relative to ``flip``: 0 = [flip, flip + 3 months), −1 = the quarter before, …"""
+    dt = pd.to_datetime(pd.Series(np.asarray(dates)))
+    f = pd.Timestamp(flip)
+    months = (dt.dt.year - f.year) * 12 + (dt.dt.month - f.month) - (dt.dt.day < f.day).astype(int)
+    return np.floor_divide(months.to_numpy(), 3)
+
+
+def quarterly_ms(d, flip, min_speakers=3):
+    """d: rows with date, camp, naas_cd, s. m_s per quarter (plan §5.3): speaker means → camp means of speakers →
+    (m_con − m_dem)/2. Quarters with < min_speakers in a camp are dropped."""
+    t = d.assign(q=quarter_of(d.date, flip))
+    sp = t.groupby(["q", "camp", "naas_cd"]).s.mean().reset_index()
+    g = sp.groupby(["q", "camp"]).s.agg(["mean", "size"]).unstack("camp")
+    g = g[(g["size"].get("con", 0) >= min_speakers) & (g["size"].get("dem", 0) >= min_speakers)]
+    out = pd.DataFrame({"q": g.index.to_numpy(), "m_s": ((g["mean"]["con"] - g["mean"]["dem"]) / 2).to_numpy(),
+                        "speakers_con": g["size"]["con"].to_numpy(), "speakers_dem": g["size"]["dem"].to_numpy()})
+    return out.reset_index(drop=True)
+
+
+def step_vs_delay(q, m, bic_margin=6.0):
+    """Constant vs step at q = 0 vs delayed step at q = τ (1 ≤ τ ≤ last post quarter − 1, so ≥ 2 quarters after
+    the step). Gaussian BIC = n ln(RSS/n) + k ln n."""
+    q, m = np.asarray(q), np.asarray(m, float)
+    n = len(m)
+
+    def bic(rss, k):
+        return float(n * np.log(max(rss, 1e-300) / n) + k * np.log(n))
+
+    def step_rss(at):
+        a = q >= at
+        return float(((m[a] - m[a].mean()) ** 2).sum() + ((m[~a] - m[~a].mean()) ** 2).sum()), float(m[a].mean() - m[~a].mean())
+
+    b_const = bic(float(((m - m.mean()) ** 2).sum()), 2)
+    rss0, jump0 = step_rss(0)
+    b_step = bic(rss0, 3)
+    taus = [t for t in range(1, int(q.max())) if (q >= t).sum() >= 2]
+    if not taus:
+        return {"n": n, "bic_const": b_const, "bic_step": b_step, "jump_step": jump0, "tau": None, "verdict": "step"}
+    fits = {t: step_rss(t) for t in taus}
+    tau = min(fits, key=lambda t: fits[t][0])
+    b_delay = bic(fits[tau][0], 4)
+    d = b_step - b_delay
+    verdict = "step" if d <= bic_margin else ("indistinguishable" if tau == taus[-1] else "delay")
+    return {"n": n, "bic_const": b_const, "bic_step": b_step, "bic_delay": b_delay, "delta_bic": float(d),
+            "tau": int(tau), "tau_max": int(taus[-1]), "jump_step": jump0, "jump_delay": fits[tau][1], "verdict": verdict}

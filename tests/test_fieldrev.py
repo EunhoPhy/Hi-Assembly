@@ -133,3 +133,27 @@ def test_camp_axis_rejects_one_camp_window():
     except ValueError:
         return
     raise AssertionError("expected ValueError")
+
+
+# ------------------------------------------------------------------ P4 (plan §6.2)
+def test_quarter_of():
+    q = FR.quarter_of(["2017-05-09", "2017-05-10", "2017-08-09", "2017-08-10", "2017-02-10", "2017-02-09"], "2017-05-10")
+    assert list(q) == [-1, 0, 0, 1, -1, -2]
+
+
+def test_quarterly_ms_speaker_weighted():
+    rows = [("2017-06-01", "con", "A", 1)] * 10 + [("2017-06-01", "con", "B", -1)] * 1 \
+        + [("2017-06-01", "con", "C", 1)] + [("2017-06-01", "dem", x, -1) for x in "DEF"]
+    d = pd.DataFrame(rows, columns=["date", "camp", "naas_cd", "s"])
+    out = FR.quarterly_ms(d, "2017-05-10")
+    assert np.isclose(out.m_s[0], ((1 - 1 + 1) / 3 - (-1)) / 2)   # 10 rows of A count once
+
+
+def test_step_vs_delay_recovers_shape():
+    rng = np.random.default_rng(0)
+    q = np.arange(-4, 20)
+    step = np.where(q >= 0, -0.3, 0.3) + rng.normal(0, 0.05, len(q))
+    assert FR.step_vs_delay(q, step)["verdict"] == "step"
+    delay = np.where(q >= 6, -0.3, 0.3) + rng.normal(0, 0.05, len(q))
+    r = FR.step_vs_delay(q, delay)
+    assert r["verdict"] == "delay" and r["tau"] == 6
