@@ -1,0 +1,3821 @@
+{
+ "sensitivity": "S1",
+ "plan": "docs/ANALYSIS_PLAN.md §2, §6 (exploratory)",
+ "words": {
+  "책임": {
+   "F1": {
+    "fit": {
+     "n": 5749,
+     "speakers": 258,
+     "strata": 21,
+     "share_plus": 0.5039137241259349,
+     "beta_camp": 0.2160657802131615,
+     "se_camp": 0.12125736578550292,
+     "beta_post": 0.28347317520153603,
+     "beta_camp_x_post": -0.46672916468745085,
+     "se_camp_x_post": 0.1224236540258904,
+     "beta_camp_post_total": -0.2506633844742894,
+     "se_camp_post_total": 0.1209515209217619,
+     "sigma_speaker": 0.6236558605291286,
+     "converged": true,
+     "r": -1.160125329550081,
+     "p_camp_x_post": 0.00013761833824982043
+    },
+    "axis": {
+     "n_pre": 2834,
+     "n_post": 2915,
+     "pca_var": 0.600483775138855,
+     "bacc_pre_oof": 0.5210097494393584,
+     "bacc_post": 0.47046417079254554
+    },
+    "perm_pre": {
+     "beta_obs": 0.178241473386104,
+     "p": 0.225,
+     "speakers": 244,
+     "speakers_con": 118
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 5192,
+     "speakers": 299,
+     "strata": 22,
+     "share_plus": 0.5639445300462249,
+     "beta_camp": 0.560511764434571,
+     "se_camp": 0.1165177952754542,
+     "beta_post": 0.5747507243214178,
+     "beta_camp_x_post": -0.6930352718977428,
+     "se_camp_x_post": 0.12927224940700527,
+     "beta_camp_post_total": -0.13252350746317187,
+     "se_camp_post_total": 0.11203541013607031,
+     "sigma_speaker": 0.5214874061177188,
+     "converged": true,
+     "r": -0.23643305256377267,
+     "p_camp_x_post": 8.273862128119599e-08
+    },
+    "axis": {
+     "n_pre": 2383,
+     "n_post": 2809,
+     "pca_var": 0.6155648231506348,
+     "bacc_pre_oof": 0.559222398015907,
+     "bacc_post": 0.4865063083340744
+    },
+    "perm_pre": {
+     "beta_obs": 0.526692781830727,
+     "p": 0.001,
+     "speakers": 266,
+     "speakers_con": 101
+    }
+   }
+  },
+  "민생": {
+   "F1": {
+    "fit": {
+     "n": 1068,
+     "speakers": 178,
+     "strata": 13,
+     "share_plus": 0.5449438202247191,
+     "beta_camp": -0.18212114684716355,
+     "se_camp": 0.2463777611920543,
+     "beta_post": -0.16022376493581825,
+     "beta_camp_x_post": 0.948091030517552,
+     "se_camp_x_post": 0.34669569865102884,
+     "beta_camp_post_total": 0.7659698836703884,
+     "se_camp_post_total": 0.3143552106482064,
+     "sigma_speaker": 0.8218558345205605,
+     "converged": true,
+     "r": -4.205826159842887,
+     "p_camp_x_post": 0.006244683391999012
+    },
+    "axis": {
+     "n_pre": 678,
+     "n_post": 390,
+     "pca_var": 0.5833407044410706,
+     "bacc_pre_oof": 0.4708194905869324,
+     "bacc_post": 0.5508030777332437
+    },
+    "perm_pre": {
+     "beta_obs": -0.31426380903322537,
+     "p": 0.298,
+     "speakers": 148,
+     "speakers_con": 65
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 1576,
+     "speakers": 233,
+     "strata": 17,
+     "share_plus": 0.4714467005076142,
+     "beta_camp": 0.18208162851335577,
+     "se_camp": 0.24081437771075553,
+     "beta_post": 0.12883682482618689,
+     "beta_camp_x_post": -0.19608889869449733,
+     "se_camp_x_post": 0.2716574696708326,
+     "beta_camp_post_total": -0.014007270181141562,
+     "se_camp_post_total": 0.1681709374466216,
+     "sigma_speaker": 0.5818194020512913,
+     "converged": true,
+     "r": -0.07692851989246198,
+     "p_camp_x_post": 0.47040265271983195
+    },
+    "axis": {
+     "n_pre": 424,
+     "n_post": 1152,
+     "pca_var": 0.5949459671974182,
+     "bacc_pre_oof": 0.5189852188107963,
+     "bacc_post": 0.5046793514741571
+    },
+    "perm_pre": {
+     "beta_obs": 0.08615712464185259,
+     "p": 0.761,
+     "speakers": 131,
+     "speakers_con": 53
+    }
+   }
+  },
+  "견제": {
+   "F1": {
+    "fit": {
+     "n": 962,
+     "speakers": 175,
+     "strata": 14,
+     "share_plus": 0.420997920997921,
+     "beta_camp": -0.7882269247672395,
+     "se_camp": 0.28009454773809406,
+     "beta_post": -0.46330439621497843,
+     "beta_camp_x_post": 1.1688810657115487,
+     "se_camp_x_post": 0.3365607151725879,
+     "beta_camp_post_total": 0.38065414094430916,
+     "se_camp_post_total": 0.25850780809223334,
+     "sigma_speaker": 0.7110223039704173,
+     "converged": true,
+     "r": -0.48292456015342905,
+     "p_camp_x_post": 0.0005146428679856683
+    },
+    "axis": {
+     "n_pre": 419,
+     "n_post": 543,
+     "pca_var": 0.6313142776489258,
+     "bacc_pre_oof": 0.44955883786682266,
+     "bacc_post": 0.5502443328356184
+    },
+    "perm_pre": {
+     "beta_obs": -0.5821917076101839,
+     "p": 0.042,
+     "speakers": 124,
+     "speakers_con": 51
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 735,
+     "speakers": 191,
+     "strata": 16,
+     "share_plus": 0.4993197278911565,
+     "beta_camp": 0.24468770680137758,
+     "se_camp": 0.3204278281037726,
+     "beta_post": 0.32288302977977024,
+     "beta_camp_x_post": 0.2989779941650046,
+     "se_camp_x_post": 0.4121885607764758,
+     "beta_camp_post_total": 0.5436657009663821,
+     "se_camp_post_total": 0.31883129775978847,
+     "sigma_speaker": 0.8237600767751746,
+     "converged": true,
+     "r": 2.221875827246591,
+     "p_camp_x_post": 0.4682417706522666
+    },
+    "axis": {
+     "n_pre": 351,
+     "n_post": 384,
+     "pca_var": 0.6515581607818604,
+     "bacc_pre_oof": 0.537441163885323,
+     "bacc_post": 0.5281234361968308
+    },
+    "perm_pre": {
+     "beta_obs": 0.32112156576709044,
+     "p": 0.239,
+     "speakers": 116,
+     "speakers_con": 51
+    }
+   }
+  },
+  "협치": {
+   "F1": {
+    "fit": {
+     "n": 625,
+     "speakers": 147,
+     "strata": 11,
+     "share_plus": 0.3712,
+     "beta_camp": 1.506785136323529,
+     "se_camp": 0.4641289364040629,
+     "beta_post": 0.2411558750648145,
+     "beta_camp_x_post": -1.5257350869787192,
+     "se_camp_x_post": 0.5714621862534918,
+     "beta_camp_post_total": -0.01894995065519023,
+     "se_camp_post_total": 0.40522751603929696,
+     "sigma_speaker": 1.151533709785761,
+     "converged": true,
+     "r": -0.012576411990250344,
+     "p_camp_x_post": 0.007587850770536492
+    },
+    "axis": {
+     "n_pre": 232,
+     "n_post": 393,
+     "pca_var": 0.6167958974838257,
+     "bacc_pre_oof": 0.6847308950341957,
+     "bacc_post": 0.5383198327671805
+    },
+    "perm_pre": {
+     "beta_obs": 1.4706563175967657,
+     "p": 0.003,
+     "speakers": 88,
+     "speakers_con": 41
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 487,
+     "speakers": 147,
+     "strata": 11,
+     "share_plus": 0.6960985626283368,
+     "beta_camp": 0.2515842014133918,
+     "se_camp": 0.5530467170182322,
+     "beta_post": 0.6398557036339959,
+     "beta_camp_x_post": -1.04946055768594,
+     "se_camp_x_post": 0.6377584877746677,
+     "beta_camp_post_total": -0.7978763562725482,
+     "se_camp_post_total": 0.44529986166183216,
+     "sigma_speaker": 1.3172467508739412,
+     "converged": true,
+     "r": -3.1714088237262317,
+     "p_camp_x_post": 0.09985738443277752
+    },
+    "axis": {
+     "n_pre": 170,
+     "n_post": 317,
+     "pca_var": 0.6478870511054993,
+     "bacc_pre_oof": 0.6149673111698428,
+     "bacc_post": 0.4860345536816125
+    },
+    "perm_pre": {
+     "beta_obs": 0.6924571878974843,
+     "p": 0.232,
+     "speakers": 68,
+     "speakers_con": 33
+    }
+   }
+  },
+  "정쟁": {
+   "F1": {
+    "fit": {
+     "n": 321,
+     "speakers": 121,
+     "strata": 7,
+     "share_plus": 0.45794392523364486,
+     "beta_camp": -0.48637504024295924,
+     "se_camp": 0.3956819904031252,
+     "beta_post": -1.1443038281582718,
+     "beta_camp_x_post": 1.1712149023432987,
+     "se_camp_x_post": 0.5260066480005581,
+     "beta_camp_post_total": 0.6848398621003395,
+     "se_camp_post_total": 0.38475054530859776,
+     "sigma_speaker": 0.5183839446526535,
+     "converged": true,
+     "r": -1.4080489446132782,
+     "p_camp_x_post": 0.02597293804549251
+    },
+    "axis": {
+     "n_pre": 155,
+     "n_post": 166,
+     "pca_var": 0.6556231379508972,
+     "bacc_pre_oof": 0.4442973163841808,
+     "bacc_post": 0.5487695078031213
+    },
+    "perm_pre": {
+     "beta_obs": -0.5714393255380836,
+     "p": 0.192,
+     "speakers": 75,
+     "speakers_con": 44
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 752,
+     "speakers": 182,
+     "strata": 18,
+     "share_plus": 0.3191489361702128,
+     "beta_camp": 1.298069365191587,
+     "se_camp": 0.3436388179830721,
+     "beta_post": 0.2316757766589177,
+     "beta_camp_x_post": -1.3197808165013152,
+     "se_camp_x_post": 0.4033529335186944,
+     "beta_camp_post_total": -0.02171145130972807,
+     "se_camp_post_total": 0.23596848735333967,
+     "sigma_speaker": 0.4077589111994258,
+     "converged": true,
+     "r": -0.01672595617147439,
+     "p_camp_x_post": 0.0010678019515928503
+    },
+    "axis": {
+     "n_pre": 235,
+     "n_post": 517,
+     "pca_var": 0.6253046989440918,
+     "bacc_pre_oof": 0.6642168871468235,
+     "bacc_post": 0.4941753710002709
+    },
+    "perm_pre": {
+     "beta_obs": 1.2926432192909942,
+     "p": 0.006,
+     "speakers": 95,
+     "speakers_con": 29
+    }
+   }
+  },
+  "공정": {
+   "F1": {
+    "fit": {
+     "n": 3879,
+     "speakers": 247,
+     "strata": 20,
+     "share_plus": 0.4006187161639598,
+     "beta_camp": 0.4673923147539807,
+     "se_camp": 0.14634469169268,
+     "beta_post": -0.26896920436238025,
+     "beta_camp_x_post": -0.43696366894732735,
+     "se_camp_x_post": 0.15381355100221816,
+     "beta_camp_post_total": 0.03042864580665333,
+     "se_camp_post_total": 0.1411031763848557,
+     "sigma_speaker": 0.6147308370740661,
+     "converged": true,
+     "r": 0.06510300842809093,
+     "p_camp_x_post": 0.004499122969922611
+    },
+    "axis": {
+     "n_pre": 1708,
+     "n_post": 2171,
+     "pca_var": 0.6982356309890747,
+     "bacc_pre_oof": 0.5711680134326792,
+     "bacc_post": 0.5060988694987854
+    },
+    "perm_pre": {
+     "beta_obs": 0.49288778277565226,
+     "p": 0.012,
+     "speakers": 212,
+     "speakers_con": 105
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 3612,
+     "speakers": 280,
+     "strata": 19,
+     "share_plus": 0.45570321151716503,
+     "beta_camp": 0.2992357452074918,
+     "se_camp": 0.14351500351723637,
+     "beta_post": 0.0019412742066111017,
+     "beta_camp_x_post": -0.1581400359530121,
+     "se_camp_x_post": 0.1635489208667324,
+     "beta_camp_post_total": 0.1410957092544797,
+     "se_camp_post_total": 0.14189098259350796,
+     "sigma_speaker": 0.603603663497854,
+     "converged": true,
+     "r": 0.4715202361824892,
+     "p_camp_x_post": 0.3335800128493579
+    },
+    "axis": {
+     "n_pre": 1709,
+     "n_post": 1903,
+     "pca_var": 0.6645631194114685,
+     "bacc_pre_oof": 0.5396028926494064,
+     "bacc_post": 0.5306763670339437
+    },
+    "perm_pre": {
+     "beta_obs": 0.30222567803839767,
+     "p": 0.052,
+     "speakers": 227,
+     "speakers_con": 88
+    }
+   }
+  },
+  "불공정": {
+   "F1": {
+    "fit": {
+     "n": 828,
+     "speakers": 168,
+     "strata": 12,
+     "share_plus": 0.47946859903381644,
+     "beta_camp": 0.09028111179503001,
+     "se_camp": 0.3055936015326486,
+     "beta_post": 0.01863092657407569,
+     "beta_camp_x_post": 0.28589080067119316,
+     "se_camp_x_post": 0.3387083944665251,
+     "beta_camp_post_total": 0.37617191246622317,
+     "se_camp_post_total": 0.2576846975472938,
+     "sigma_speaker": 0.7633753452445518,
+     "converged": true,
+     "r": 4.166673460117175,
+     "p_camp_x_post": 0.3986348996333242
+    },
+    "axis": {
+     "n_pre": 339,
+     "n_post": 489,
+     "pca_var": 0.6360974311828613,
+     "bacc_pre_oof": 0.48396567299006327,
+     "bacc_post": 0.5359343434343434
+    },
+    "perm_pre": {
+     "beta_obs": -0.10000620116904167,
+     "p": 0.676,
+     "speakers": 98,
+     "speakers_con": 41
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 967,
+     "speakers": 212,
+     "strata": 14,
+     "share_plus": 0.44881075491209926,
+     "beta_camp": 0.8468560564089306,
+     "se_camp": 0.33649101867160885,
+     "beta_post": -0.23635972199566507,
+     "beta_camp_x_post": -0.3826244869759289,
+     "se_camp_x_post": 0.401630100743217,
+     "beta_camp_post_total": 0.4642315694330017,
+     "se_camp_post_total": 0.3370443847145303,
+     "sigma_speaker": 1.2369092965966908,
+     "converged": true,
+     "r": 0.5481823810785067,
+     "p_camp_x_post": 0.3407528321872918
+    },
+    "axis": {
+     "n_pre": 471,
+     "n_post": 496,
+     "pca_var": 0.6100271940231323,
+     "bacc_pre_oof": 0.62573852446599,
+     "bacc_post": 0.5335212128414513
+    },
+    "perm_pre": {
+     "beta_obs": 0.9202966142415087,
+     "p": 0.002,
+     "speakers": 142,
+     "speakers_con": 57
+    }
+   }
+  },
+  "자유": {
+   "F1": {
+    "fit": {
+     "n": 3199,
+     "speakers": 249,
+     "strata": 21,
+     "share_plus": 0.4410753360425133,
+     "beta_camp": 0.21655307815374594,
+     "se_camp": 0.1613659171662879,
+     "beta_post": 0.07948905446947133,
+     "beta_camp_x_post": 0.14941380809471322,
+     "se_camp_x_post": 0.17193642035371465,
+     "beta_camp_post_total": 0.3659668862484592,
+     "se_camp_post_total": 0.15562389572756635,
+     "sigma_speaker": 0.6813463097307052,
+     "converged": true,
+     "r": 1.6899639080107376,
+     "p_camp_x_post": 0.3848437625001072
+    },
+    "axis": {
+     "n_pre": 1495,
+     "n_post": 1704,
+     "pca_var": 0.6813430786132812,
+     "bacc_pre_oof": 0.5411508881157296,
+     "bacc_post": 0.5647035331411385
+    },
+    "perm_pre": {
+     "beta_obs": 0.12238419270879515,
+     "p": 0.496,
+     "speakers": 212,
+     "speakers_con": 99
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 3216,
+     "speakers": 281,
+     "strata": 21,
+     "share_plus": 0.4717039800995025,
+     "beta_camp": 0.21517839653644727,
+     "se_camp": 0.16997492171922804,
+     "beta_post": 0.35662527270804195,
+     "beta_camp_x_post": -0.30207984650194153,
+     "se_camp_x_post": 0.1766872245580223,
+     "beta_camp_post_total": -0.08690144996549426,
+     "se_camp_post_total": 0.16136712420779825,
+     "sigma_speaker": 0.7783467963470792,
+     "converged": true,
+     "r": -0.40385768908160236,
+     "p_camp_x_post": 0.08732377255479483
+    },
+    "axis": {
+     "n_pre": 1531,
+     "n_post": 1685,
+     "pca_var": 0.6755815744400024,
+     "bacc_pre_oof": 0.5194063340795663,
+     "bacc_post": 0.4960995342896221
+    },
+    "perm_pre": {
+     "beta_obs": 0.17920469834727626,
+     "p": 0.387,
+     "speakers": 212,
+     "speakers_con": 88
+    }
+   }
+  },
+  "복지": {
+   "F1": {
+    "fit": {
+     "n": 3747,
+     "speakers": 236,
+     "strata": 20,
+     "share_plus": 0.5198825727248465,
+     "beta_camp": -0.29222272652484954,
+     "se_camp": 0.1738715725772353,
+     "beta_post": -0.38485170712040295,
+     "beta_camp_x_post": 0.5932193427881203,
+     "se_camp_x_post": 0.16602168880997914,
+     "beta_camp_post_total": 0.30099661626327073,
+     "se_camp_post_total": 0.1764995313997309,
+     "sigma_speaker": 0.8459091001372603,
+     "converged": true,
+     "r": -1.0300246659209618,
+     "p_camp_x_post": 0.0003527211390167176
+    },
+    "axis": {
+     "n_pre": 1882,
+     "n_post": 1865,
+     "pca_var": 0.6548946499824524,
+     "bacc_pre_oof": 0.5172010410053715,
+     "bacc_post": 0.5592682483347833
+    },
+    "perm_pre": {
+     "beta_obs": -0.11264087484147325,
+     "p": 0.686,
+     "speakers": 209,
+     "speakers_con": 107
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 3217,
+     "speakers": 273,
+     "strata": 19,
+     "share_plus": 0.5355921666148585,
+     "beta_camp": -0.2530009169681943,
+     "se_camp": 0.18835407307771648,
+     "beta_post": 0.19665663300162076,
+     "beta_camp_x_post": 0.09515907845925119,
+     "se_camp_x_post": 0.19409277697939842,
+     "beta_camp_post_total": -0.15784183850894312,
+     "se_camp_post_total": 0.18702566346135832,
+     "sigma_speaker": 0.8771460309790715,
+     "converged": true,
+     "r": 0.6238785234473517,
+     "p_camp_x_post": 0.6239384321551373
+    },
+    "axis": {
+     "n_pre": 1417,
+     "n_post": 1800,
+     "pca_var": 0.6636494994163513,
+     "bacc_pre_oof": 0.4886819613689662,
+     "bacc_post": 0.4875250866630177
+    },
+    "perm_pre": {
+     "beta_obs": -0.23887731257412986,
+     "p": 0.308,
+     "speakers": 207,
+     "speakers_con": 83
+    }
+   }
+  },
+  "성장": {
+   "F1": {
+    "fit": {
+     "n": 3109,
+     "speakers": 236,
+     "strata": 19,
+     "share_plus": 0.4332582824059183,
+     "beta_camp": 0.36434929889829715,
+     "se_camp": 0.15886215418677288,
+     "beta_post": -0.0933144911074066,
+     "beta_camp_x_post": -0.20948437786492985,
+     "se_camp_x_post": 0.17427731522239198,
+     "beta_camp_post_total": 0.1548649210333673,
+     "se_camp_post_total": 0.15647937359477387,
+     "sigma_speaker": 0.6439810501142748,
+     "converged": true,
+     "r": 0.42504520113429833,
+     "p_camp_x_post": 0.22935675881386852
+    },
+    "axis": {
+     "n_pre": 1418,
+     "n_post": 1691,
+     "pca_var": 0.7145859003067017,
+     "bacc_pre_oof": 0.5526015602369323,
+     "bacc_post": 0.5126524445789853
+    },
+    "perm_pre": {
+     "beta_obs": 0.399504927622716,
+     "p": 0.044,
+     "speakers": 205,
+     "speakers_con": 105
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 2518,
+     "speakers": 265,
+     "strata": 16,
+     "share_plus": 0.41382049245432884,
+     "beta_camp": 0.9683259313631418,
+     "se_camp": 0.22236702848613604,
+     "beta_post": 0.5279356563353026,
+     "beta_camp_x_post": -0.4427388497086506,
+     "se_camp_x_post": 0.2311184504044915,
+     "beta_camp_post_total": 0.5255870816544912,
+     "se_camp_post_total": 0.21973386037926665,
+     "sigma_speaker": 1.0181940169423436,
+     "converged": true,
+     "r": 0.5427791042573923,
+     "p_camp_x_post": 0.05541142967931583
+    },
+    "axis": {
+     "n_pre": 1325,
+     "n_post": 1193,
+     "pca_var": 0.725893497467041,
+     "bacc_pre_oof": 0.5535969103580339,
+     "bacc_post": 0.514181404779485
+    },
+    "perm_pre": {
+     "beta_obs": 0.39953529334898286,
+     "p": 0.473,
+     "speakers": 196,
+     "speakers_con": 76
+    }
+   }
+  },
+  "개혁": {
+   "F1": {
+    "fit": {
+     "n": 4534,
+     "speakers": 239,
+     "strata": 20,
+     "share_plus": 0.31318923687692984,
+     "beta_camp": 0.23731687438125026,
+     "se_camp": 0.21358998423723854,
+     "beta_post": -0.8668859802483114,
+     "beta_camp_x_post": 0.2826774233229493,
+     "se_camp_x_post": 0.1886027314872946,
+     "beta_camp_post_total": 0.5199942977041996,
+     "se_camp_post_total": 0.21240032365746334,
+     "sigma_speaker": 1.1793707052502906,
+     "converged": true,
+     "r": 2.1911391638709485,
+     "p_camp_x_post": 0.13392600705725294
+    },
+    "axis": {
+     "n_pre": 1809,
+     "n_post": 2725,
+     "pca_var": 0.6821240186691284,
+     "bacc_pre_oof": 0.5767106338790571,
+     "bacc_post": 0.5555405739089752
+    },
+    "perm_pre": {
+     "beta_obs": 0.2417146007171625,
+     "p": 0.275,
+     "speakers": 207,
+     "speakers_con": 104
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 3119,
+     "speakers": 268,
+     "strata": 19,
+     "share_plus": 0.48605322218659824,
+     "beta_camp": 0.7451466886310603,
+     "se_camp": 0.20534448744158357,
+     "beta_post": 0.6859409664573082,
+     "beta_camp_x_post": -0.8479388500817912,
+     "se_camp_x_post": 0.21235885583882633,
+     "beta_camp_post_total": -0.10279216145073089,
+     "se_camp_post_total": 0.1871638892824018,
+     "sigma_speaker": 0.9418809712164433,
+     "converged": true,
+     "r": -0.13794889384743106,
+     "p_camp_x_post": 6.525561087908209e-05
+    },
+    "axis": {
+     "n_pre": 1350,
+     "n_post": 1769,
+     "pca_var": 0.684269368648529,
+     "bacc_pre_oof": 0.608038657319264,
+     "bacc_post": 0.49353686324489243
+    },
+    "perm_pre": {
+     "beta_obs": 0.8457925793402977,
+     "p": 0.006,
+     "speakers": 190,
+     "speakers_con": 72
+    }
+   }
+  },
+  "노동": {
+   "F1": {
+    "fit": {
+     "n": 3896,
+     "speakers": 219,
+     "strata": 20,
+     "share_plus": 0.48716632443531827,
+     "beta_camp": 0.29959647425433206,
+     "se_camp": 0.18589984112684418,
+     "beta_post": -0.6123987889281122,
+     "beta_camp_x_post": 0.5109213493099013,
+     "se_camp_x_post": 0.1621412974795468,
+     "beta_camp_post_total": 0.8105178235642334,
+     "se_camp_post_total": 0.1769451692422864,
+     "sigma_speaker": 0.7740585713196594,
+     "converged": true,
+     "r": 2.705365026679761,
+     "p_camp_x_post": 0.001626639793742556
+    },
+    "axis": {
+     "n_pre": 1849,
+     "n_post": 2047,
+     "pca_var": 0.6713242530822754,
+     "bacc_pre_oof": 0.5638787630808908,
+     "bacc_post": 0.6209109670099664
+    },
+    "perm_pre": {
+     "beta_obs": 0.41965424266595014,
+     "p": 0.054,
+     "speakers": 163,
+     "speakers_con": 72
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 3180,
+     "speakers": 217,
+     "strata": 17,
+     "share_plus": 0.41226415094339625,
+     "beta_camp": 0.29661910161112653,
+     "se_camp": 0.23623175020654238,
+     "beta_post": -0.13768756741050361,
+     "beta_camp_x_post": 0.24742272133160184,
+     "se_camp_x_post": 0.2084253021716262,
+     "beta_camp_post_total": 0.5440418229427284,
+     "se_camp_post_total": 0.22189140647708633,
+     "sigma_speaker": 0.9532490931790024,
+     "converged": true,
+     "r": 1.8341429125356126,
+     "p_camp_x_post": 0.23518620070382534
+    },
+    "axis": {
+     "n_pre": 1249,
+     "n_post": 1931,
+     "pca_var": 0.6903461217880249,
+     "bacc_pre_oof": 0.4999212020837035,
+     "bacc_post": 0.5409883992343962
+    },
+    "perm_pre": {
+     "beta_obs": 0.010104895595439312,
+     "p": 0.98,
+     "speakers": 146,
+     "speakers_con": 48
+    }
+   }
+  },
+  "인권": {
+   "F1": {
+    "fit": {
+     "n": 2731,
+     "speakers": 201,
+     "strata": 17,
+     "share_plus": 0.3042841450018308,
+     "beta_camp": 0.9621679870281458,
+     "se_camp": 0.20894096998976286,
+     "beta_post": -0.7226389982047132,
+     "beta_camp_x_post": -0.19574016351576312,
+     "se_camp_x_post": 0.2391539651603524,
+     "beta_camp_post_total": 0.7664278235123827,
+     "se_camp_post_total": 0.21577303827639105,
+     "sigma_speaker": 0.7931191946676103,
+     "converged": true,
+     "r": 0.7965634211959733,
+     "p_camp_x_post": 0.413089300666756
+    },
+    "axis": {
+     "n_pre": 1290,
+     "n_post": 1441,
+     "pca_var": 0.6618605256080627,
+     "bacc_pre_oof": 0.6255834160873883,
+     "bacc_post": 0.5700774954697923
+    },
+    "perm_pre": {
+     "beta_obs": 0.9584620157018837,
+     "p": 0.002,
+     "speakers": 146,
+     "speakers_con": 63
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 3159,
+     "speakers": 234,
+     "strata": 14,
+     "share_plus": 0.3896802785691675,
+     "beta_camp": 0.8182725135835214,
+     "se_camp": 0.2340261007566427,
+     "beta_post": 0.2768504388031409,
+     "beta_camp_x_post": 0.0834232842690395,
+     "se_camp_x_post": 0.26180663464379716,
+     "beta_camp_post_total": 0.9016957978525608,
+     "se_camp_post_total": 0.22905994740310096,
+     "sigma_speaker": 0.964523307116515,
+     "converged": true,
+     "r": 1.1019504906790742,
+     "p_camp_x_post": 0.7499959887915337
+    },
+    "axis": {
+     "n_pre": 1749,
+     "n_post": 1410,
+     "pca_var": 0.6842527985572815,
+     "bacc_pre_oof": 0.6612819967215182,
+     "bacc_post": 0.641101119234004
+    },
+    "perm_pre": {
+     "beta_obs": 0.9152487347504638,
+     "p": 0.008,
+     "speakers": 160,
+     "speakers_con": 62
+    }
+   }
+  },
+  "평등": {
+   "F1": {
+    "fit": {
+     "n": 856,
+     "speakers": 141,
+     "strata": 13,
+     "share_plus": 0.32710280373831774,
+     "beta_camp": 0.39971354404851334,
+     "se_camp": 0.34420692821568066,
+     "beta_post": 0.03173914400573833,
+     "beta_camp_x_post": -0.6816587638868172,
+     "se_camp_x_post": 0.3996007284260004,
+     "beta_camp_post_total": -0.2819452198383039,
+     "se_camp_post_total": 0.3163799347497188,
+     "sigma_speaker": 0.9414423489918278,
+     "converged": true,
+     "r": -0.7053681918871484,
+     "p_camp_x_post": 0.08803607569915688
+    },
+    "axis": {
+     "n_pre": 365,
+     "n_post": 491,
+     "pca_var": 0.7256492376327515,
+     "bacc_pre_oof": 0.5680999861515026,
+     "bacc_post": 0.47655702120554344
+    },
+    "perm_pre": {
+     "beta_obs": 0.26457692565282614,
+     "p": 0.457,
+     "speakers": 99,
+     "speakers_con": 50
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 908,
+     "speakers": 164,
+     "strata": 14,
+     "share_plus": 0.44933920704845814,
+     "beta_camp": 1.1944408217916556,
+     "se_camp": 0.3720272531082723,
+     "beta_post": 0.20824233954166174,
+     "beta_camp_x_post": -0.7709779153186531,
+     "se_camp_x_post": 0.4053171154093874,
+     "beta_camp_post_total": 0.42346290647300244,
+     "se_camp_post_total": 0.35836451997929997,
+     "sigma_speaker": 1.1831222302884494,
+     "converged": true,
+     "r": 0.35452815974408014,
+     "p_camp_x_post": 0.05715026907244619
+    },
+    "axis": {
+     "n_pre": 392,
+     "n_post": 516,
+     "pca_var": 0.7265096306800842,
+     "bacc_pre_oof": 0.6363107822410148,
+     "bacc_post": 0.5507575053443629
+    },
+    "perm_pre": {
+     "beta_obs": 1.232697235756098,
+     "p": 0.006,
+     "speakers": 104,
+     "speakers_con": 40
+    }
+   }
+  },
+  "분배": {
+   "F1": {
+    "fit": {
+     "n": 358,
+     "speakers": 112,
+     "strata": 6,
+     "share_plus": 0.41620111731843573,
+     "beta_camp": -1.0444012198580892,
+     "se_camp": 0.5078876076744444,
+     "beta_post": -0.06565472012821574,
+     "beta_camp_x_post": 0.9625272646347633,
+     "se_camp_x_post": 0.6278509205845763,
+     "beta_camp_post_total": -0.08187395522332586,
+     "se_camp_post_total": 0.4759817966703429,
+     "sigma_speaker": 1.1029048054392838,
+     "converged": true,
+     "r": 0.07839320145034942,
+     "p_camp_x_post": 0.12526337462277937
+    },
+    "axis": {
+     "n_pre": 167,
+     "n_post": 191,
+     "pca_var": 0.7678642868995667,
+     "bacc_pre_oof": 0.43508771929824563,
+     "bacc_post": 0.5146306186025812
+    },
+    "perm_pre": {
+     "beta_obs": -0.522369265661986,
+     "p": 0.277,
+     "speakers": 64,
+     "speakers_con": 28
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 275,
+     "speakers": 114,
+     "strata": 5,
+     "share_plus": 0.3709090909090909,
+     "beta_camp": -0.5490538542935214,
+     "se_camp": 0.812586145871432,
+     "beta_post": -0.7107331963329061,
+     "beta_camp_x_post": 1.7461556682303414,
+     "se_camp_x_post": 1.0666826096292035,
+     "beta_camp_post_total": 1.1971018139368201,
+     "se_camp_post_total": 0.7898379631304221,
+     "sigma_speaker": 1.9596235356791285,
+     "converged": true,
+     "r": -2.1802994452650823,
+     "p_camp_x_post": 0.10163120682604128
+    },
+    "axis": {
+     "n_pre": 127,
+     "n_post": 148,
+     "pca_var": 0.7670181393623352,
+     "bacc_pre_oof": 0.5806086519114688,
+     "bacc_post": 0.5635964912280702
+    },
+    "perm_pre": {
+     "beta_obs": 0.1651718184520166,
+     "p": 0.795,
+     "speakers": 61,
+     "speakers_con": 27
+    }
+   }
+  },
+  "규제": {
+   "F1": {
+    "fit": {
+     "n": 4733,
+     "speakers": 241,
+     "strata": 19,
+     "share_plus": 0.4848933023452356,
+     "beta_camp": 0.2620020774090238,
+     "se_camp": 0.17351612630810923,
+     "beta_post": 0.001306915320834954,
+     "beta_camp_x_post": 0.3717490441276264,
+     "se_camp_x_post": 0.14638974122548054,
+     "beta_camp_post_total": 0.6337511215366503,
+     "se_camp_post_total": 0.16935694354155637,
+     "sigma_speaker": 0.9085637156823063,
+     "converged": true,
+     "r": 2.41887823105796,
+     "p_camp_x_post": 0.011102774710841338
+    },
+    "axis": {
+     "n_pre": 2144,
+     "n_post": 2589,
+     "pca_var": 0.5649281740188599,
+     "bacc_pre_oof": 0.5796406117432071,
+     "bacc_post": 0.5827213985893356
+    },
+    "perm_pre": {
+     "beta_obs": 0.42847065054916333,
+     "p": 0.074,
+     "speakers": 214,
+     "speakers_con": 105
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 3879,
+     "speakers": 283,
+     "strata": 17,
+     "share_plus": 0.5024490848156742,
+     "beta_camp": 0.17936172311291987,
+     "se_camp": 0.1535934152216287,
+     "beta_post": 0.19286778465227977,
+     "beta_camp_x_post": 0.06985196700694343,
+     "se_camp_x_post": 0.16329054079774072,
+     "beta_camp_post_total": 0.2492136901198633,
+     "se_camp_post_total": 0.14018376794186233,
+     "sigma_speaker": 0.6720020530518783,
+     "converged": true,
+     "r": 1.3894474573204623,
+     "p_camp_x_post": 0.6688133528312887
+    },
+    "axis": {
+     "n_pre": 1598,
+     "n_post": 2281,
+     "pca_var": 0.5720071792602539,
+     "bacc_pre_oof": 0.5460919819910082,
+     "bacc_post": 0.5524252044905751
+    },
+    "perm_pre": {
+     "beta_obs": 0.2846315107341655,
+     "p": 0.131,
+     "speakers": 226,
+     "speakers_con": 91
+    }
+   }
+  },
+  "민주주의": {
+   "F1": {
+    "fit": {
+     "n": 1544,
+     "speakers": 213,
+     "strata": 16,
+     "share_plus": 0.3704663212435233,
+     "beta_camp": 0.15978955572085227,
+     "se_camp": 0.2464253747418521,
+     "beta_post": -0.6908200016255126,
+     "beta_camp_x_post": 0.8342734517938603,
+     "se_camp_x_post": 0.2707787817176383,
+     "beta_camp_post_total": 0.9940630075147125,
+     "se_camp_post_total": 0.2022150285443393,
+     "sigma_speaker": 0.69990434550268,
+     "converged": true,
+     "r": 6.221076233864195,
+     "p_camp_x_post": 0.0020629634893458205
+    },
+    "axis": {
+     "n_pre": 554,
+     "n_post": 990,
+     "pca_var": 0.6572458148002625,
+     "bacc_pre_oof": 0.5256981580510992,
+     "bacc_post": 0.5973580093516005
+    },
+    "perm_pre": {
+     "beta_obs": -0.03791299858229437,
+     "p": 0.885,
+     "speakers": 137,
+     "speakers_con": 55
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 1564,
+     "speakers": 224,
+     "strata": 16,
+     "share_plus": 0.45460358056265987,
+     "beta_camp": 1.1204448831207736,
+     "se_camp": 0.27685048808943297,
+     "beta_post": 0.3341429722808941,
+     "beta_camp_x_post": 0.24734062150531988,
+     "se_camp_x_post": 0.2975254244138804,
+     "beta_camp_post_total": 1.3677855046260934,
+     "se_camp_post_total": 0.254738546025039,
+     "sigma_speaker": 1.0118060693203905,
+     "converged": true,
+     "r": 1.220752154105432,
+     "p_camp_x_post": 0.40578948950931826
+    },
+    "axis": {
+     "n_pre": 638,
+     "n_post": 926,
+     "pca_var": 0.6189242005348206,
+     "bacc_pre_oof": 0.639170862433003,
+     "bacc_post": 0.6080804851584902
+    },
+    "perm_pre": {
+     "beta_obs": 1.0973411959669537,
+     "p": 0.002,
+     "speakers": 143,
+     "speakers_con": 60
+    }
+   }
+  },
+  "안보": {
+   "F1": {
+    "fit": {
+     "n": 3149,
+     "speakers": 229,
+     "strata": 21,
+     "share_plus": 0.5344553826611623,
+     "beta_camp": 0.5393081176129418,
+     "se_camp": 0.14611973980910964,
+     "beta_post": 0.09945759083217062,
+     "beta_camp_x_post": -0.05280071377827029,
+     "se_camp_x_post": 0.16817814931709085,
+     "beta_camp_post_total": 0.48650740383467156,
+     "se_camp_post_total": 0.14595969826510827,
+     "sigma_speaker": 0.503116620531494,
+     "converged": true,
+     "r": 0.9020954588779896,
+     "p_camp_x_post": 0.7535536680740653
+    },
+    "axis": {
+     "n_pre": 1550,
+     "n_post": 1599,
+     "pca_var": 0.6281013488769531,
+     "bacc_pre_oof": 0.5610269697090953,
+     "bacc_post": 0.5488156012524217
+    },
+    "perm_pre": {
+     "beta_obs": 0.4711645510179695,
+     "p": 0.015,
+     "speakers": 181,
+     "speakers_con": 87
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 2567,
+     "speakers": 243,
+     "strata": 15,
+     "share_plus": 0.4565640825866771,
+     "beta_camp": 0.2949416704132772,
+     "se_camp": 0.19062232675578458,
+     "beta_post": 0.1599460022111695,
+     "beta_camp_x_post": -0.31905550539972455,
+     "se_camp_x_post": 0.20639788775515555,
+     "beta_camp_post_total": -0.02411383498644737,
+     "se_camp_post_total": 0.15503779962752687,
+     "sigma_speaker": 0.5776054604928447,
+     "converged": true,
+     "r": -0.08175797930709032,
+     "p_camp_x_post": 0.12214626341390862
+    },
+    "axis": {
+     "n_pre": 1021,
+     "n_post": 1546,
+     "pca_var": 0.6317794919013977,
+     "bacc_pre_oof": 0.5535266211871717,
+     "bacc_post": 0.48568333075375325
+    },
+    "perm_pre": {
+     "beta_obs": 0.4542877183830661,
+     "p": 0.015,
+     "speakers": 139,
+     "speakers_con": 57
+    }
+   }
+  },
+  "평화": {
+   "F1": {
+    "fit": {
+     "n": 1824,
+     "speakers": 191,
+     "strata": 15,
+     "share_plus": 0.4375,
+     "beta_camp": -0.03504123648076691,
+     "se_camp": 0.2572252625334633,
+     "beta_post": -0.8603183371413066,
+     "beta_camp_x_post": 1.2472959979288814,
+     "se_camp_x_post": 0.2664999358769047,
+     "beta_camp_post_total": 1.2122547614481145,
+     "se_camp_post_total": 0.24058670417158373,
+     "sigma_speaker": 0.9404018841746927,
+     "converged": true,
+     "r": -34.595090904211816,
+     "p_camp_x_post": 2.86474585538394e-06
+    },
+    "axis": {
+     "n_pre": 713,
+     "n_post": 1111,
+     "pca_var": 0.6663329005241394,
+     "bacc_pre_oof": 0.49725931648456756,
+     "bacc_post": 0.6065466209812641
+    },
+    "perm_pre": {
+     "beta_obs": -0.08119244381386037,
+     "p": 0.765,
+     "speakers": 138,
+     "speakers_con": 60
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 1468,
+     "speakers": 182,
+     "strata": 9,
+     "share_plus": 0.44959128065395093,
+     "beta_camp": 1.0342813407534512,
+     "se_camp": 0.24269181094365042,
+     "beta_post": 0.010884165923279732,
+     "beta_camp_x_post": -0.46782475199367435,
+     "se_camp_x_post": 0.2838707902629865,
+     "beta_camp_post_total": 0.5664565887597769,
+     "se_camp_post_total": 0.23015535042275195,
+     "sigma_speaker": 0.6898037443582706,
+     "converged": true,
+     "r": 0.5476813381812783,
+     "p_camp_x_post": 0.0993485583047476
+    },
+    "axis": {
+     "n_pre": 774,
+     "n_post": 694,
+     "pca_var": 0.6175932288169861,
+     "bacc_pre_oof": 0.600292194824578,
+     "bacc_post": 0.5468619319765822
+    },
+    "perm_pre": {
+     "beta_obs": 0.7819968510803585,
+     "p": 0.032,
+     "speakers": 110,
+     "speakers_con": 44
+    }
+   }
+  },
+  "동맹": {
+   "F1": {
+    "fit": {
+     "n": 1010,
+     "speakers": 127,
+     "strata": 8,
+     "share_plus": 0.4376237623762376,
+     "beta_camp": -0.6595548904785365,
+     "se_camp": 0.30453254826993936,
+     "beta_post": -0.8666894893063198,
+     "beta_camp_x_post": 0.8952885295450067,
+     "se_camp_x_post": 0.33158925271858397,
+     "beta_camp_post_total": 0.23573363906647016,
+     "se_camp_post_total": 0.21386094832539412,
+     "sigma_speaker": 0.502255839549792,
+     "converged": true,
+     "r": -0.35741322287131383,
+     "p_camp_x_post": 0.006934101776782702
+    },
+    "axis": {
+     "n_pre": 274,
+     "n_post": 736,
+     "pca_var": 0.7201322317123413,
+     "bacc_pre_oof": 0.413527397260274,
+     "bacc_post": 0.5204102686188152
+    },
+    "perm_pre": {
+     "beta_obs": -0.8236152045891735,
+     "p": 0.046,
+     "speakers": 71,
+     "speakers_con": 37
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 964,
+     "speakers": 123,
+     "strata": 8,
+     "share_plus": 0.4315352697095436,
+     "beta_camp": 0.4059540109297393,
+     "se_camp": 0.2975463145236643,
+     "beta_post": -0.4227833189737465,
+     "beta_camp_x_post": -0.05190931460276661,
+     "se_camp_x_post": 0.33951589089255185,
+     "beta_camp_post_total": 0.3540446963269727,
+     "se_camp_post_total": 0.2664984850122641,
+     "sigma_speaker": 0.6480059555245566,
+     "converged": true,
+     "r": 0.872130061028635,
+     "p_camp_x_post": 0.8784833263218543
+    },
+    "axis": {
+     "n_pre": 406,
+     "n_post": 558,
+     "pca_var": 0.6923061013221741,
+     "bacc_pre_oof": 0.5445244921463404,
+     "bacc_post": 0.5189023781331583
+    },
+    "perm_pre": {
+     "beta_obs": 0.297173519815916,
+     "p": 0.472,
+     "speakers": 59,
+     "speakers_con": 22
+    }
+   }
+  },
+  "국방": {
+   "F1": {
+    "fit": {
+     "n": 2177,
+     "speakers": 179,
+     "strata": 11,
+     "share_plus": 0.4593477262287552,
+     "beta_camp": 0.4232932730845295,
+     "se_camp": 0.22296061989371238,
+     "beta_post": -0.2645929703152234,
+     "beta_camp_x_post": 0.07733181879398587,
+     "se_camp_x_post": 0.19683688194110605,
+     "beta_camp_post_total": 0.5006250918785153,
+     "se_camp_post_total": 0.2259103132167579,
+     "sigma_speaker": 0.7474738148630209,
+     "converged": true,
+     "r": 1.1826908758328958,
+     "p_camp_x_post": 0.6944135752347038
+    },
+    "axis": {
+     "n_pre": 1049,
+     "n_post": 1128,
+     "pca_var": 0.6796178817749023,
+     "bacc_pre_oof": 0.6018338290613244,
+     "bacc_post": 0.6079903178264972
+    },
+    "perm_pre": {
+     "beta_obs": 0.8195424607458222,
+     "p": 0.021,
+     "speakers": 124,
+     "speakers_con": 61
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 1997,
+     "speakers": 168,
+     "strata": 11,
+     "share_plus": 0.4972458688032048,
+     "beta_camp": 0.3475985201304782,
+     "se_camp": 0.2514368704362887,
+     "beta_post": 0.3359525470965233,
+     "beta_camp_x_post": -0.0379074425883368,
+     "se_camp_x_post": 0.23843583795815293,
+     "beta_camp_post_total": 0.3096910775421414,
+     "se_camp_post_total": 0.2506411371124872,
+     "sigma_speaker": 0.7872579764377778,
+     "converged": true,
+     "r": 0.8909447526585917,
+     "p_camp_x_post": 0.873681614043263
+    },
+    "axis": {
+     "n_pre": 986,
+     "n_post": 1011,
+     "pca_var": 0.6772830486297607,
+     "bacc_pre_oof": 0.5361305660862301,
+     "bacc_post": 0.4724437998549673
+    },
+    "perm_pre": {
+     "beta_obs": 0.25638707532767246,
+     "p": 0.299,
+     "speakers": 106,
+     "speakers_con": 39
+    }
+   }
+  },
+  "북한": {
+   "F1": {
+    "fit": {
+     "n": 5091,
+     "speakers": 226,
+     "strata": 20,
+     "share_plus": 0.46474170104105283,
+     "beta_camp": 0.4488765912281959,
+     "se_camp": 0.15657247728365484,
+     "beta_post": -0.16581930736093362,
+     "beta_camp_x_post": -0.08608332726689052,
+     "se_camp_x_post": 0.1337750073385335,
+     "beta_camp_post_total": 0.3627932639613054,
+     "se_camp_post_total": 0.1511804481854182,
+     "sigma_speaker": 0.6972714227461093,
+     "converged": true,
+     "r": 0.8082249577075223,
+     "p_camp_x_post": 0.5199040301040264
+    },
+    "axis": {
+     "n_pre": 2514,
+     "n_post": 2577,
+     "pca_var": 0.5857285261154175,
+     "bacc_pre_oof": 0.5724903474903476,
+     "bacc_post": 0.5551207272233708
+    },
+    "perm_pre": {
+     "beta_obs": 0.4106449545114529,
+     "p": 0.019,
+     "speakers": 171,
+     "speakers_con": 88
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 3817,
+     "speakers": 195,
+     "strata": 15,
+     "share_plus": 0.505370709981661,
+     "beta_camp": 0.4236975942610147,
+     "se_camp": 0.21373001970707053,
+     "beta_post": 0.1648415100610081,
+     "beta_camp_x_post": 0.17685839806537718,
+     "se_camp_x_post": 0.17807462745397645,
+     "beta_camp_post_total": 0.6005559923263919,
+     "se_camp_post_total": 0.19654206979787597,
+     "sigma_speaker": 0.8990517920477008,
+     "converged": true,
+     "r": 1.4174165736622646,
+     "p_camp_x_post": 0.3206270599490909
+    },
+    "axis": {
+     "n_pre": 1590,
+     "n_post": 2227,
+     "pca_var": 0.5914300084114075,
+     "bacc_pre_oof": 0.5720663212435233,
+     "bacc_post": 0.5426866764898772
+    },
+    "perm_pre": {
+     "beta_obs": 0.4886075447816376,
+     "p": 0.087,
+     "speakers": 114,
+     "speakers_con": 57
+    }
+   }
+  },
+  "도발": {
+   "F1": {
+    "fit": {
+     "n": 981,
+     "speakers": 118,
+     "strata": 7,
+     "share_plus": 0.583078491335372,
+     "beta_camp": -0.5379773243032857,
+     "se_camp": 0.31236401445465417,
+     "beta_post": -0.03843707570230957,
+     "beta_camp_x_post": 1.1171547127487065,
+     "se_camp_x_post": 0.33228806923753273,
+     "beta_camp_post_total": 0.5791773884454208,
+     "se_camp_post_total": 0.31196645965109765,
+     "sigma_speaker": 0.8494937971719903,
+     "converged": true,
+     "r": -1.076583272715986,
+     "p_camp_x_post": 0.000773782480637313
+    },
+    "axis": {
+     "n_pre": 433,
+     "n_post": 548,
+     "pca_var": 0.6477126479148865,
+     "bacc_pre_oof": 0.4378674807779286,
+     "bacc_post": 0.5571198453608248
+    },
+    "perm_pre": {
+     "beta_obs": -0.5924642901636353,
+     "p": 0.132,
+     "speakers": 87,
+     "speakers_con": 49
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 790,
+     "speakers": 110,
+     "strata": 8,
+     "share_plus": 0.3430379746835443,
+     "beta_camp": 1.2137229355036336,
+     "se_camp": 0.39802404269557945,
+     "beta_post": 0.14630243438996743,
+     "beta_camp_x_post": -1.0062781119061501,
+     "se_camp_x_post": 0.4319027622915358,
+     "beta_camp_post_total": 0.2074448235974835,
+     "se_camp_post_total": 0.3225387868679158,
+     "sigma_speaker": 0.7951026484687582,
+     "converged": true,
+     "r": 0.17091612717312984,
+     "p_camp_x_post": 0.01981292228706083
+    },
+    "axis": {
+     "n_pre": 260,
+     "n_post": 530,
+     "pca_var": 0.6680145263671875,
+     "bacc_pre_oof": 0.636892177589852,
+     "bacc_post": 0.4696137326807551
+    },
+    "perm_pre": {
+     "beta_obs": 1.0161664585135053,
+     "p": 0.079,
+     "speakers": 51,
+     "speakers_con": 21
+    }
+   }
+  },
+  "예산": {
+   "F1": {
+    "fit": {
+     "n": 5674,
+     "speakers": 259,
+     "strata": 21,
+     "share_plus": 0.5096933380331335,
+     "beta_camp": 0.16858831496744145,
+     "se_camp": 0.09818911177078626,
+     "beta_post": 0.0682001872382376,
+     "beta_camp_x_post": -0.08761184364808453,
+     "se_camp_x_post": 0.11691681909493531,
+     "beta_camp_post_total": 0.08097647131935692,
+     "se_camp_post_total": 0.09923834972365837,
+     "sigma_speaker": 0.39115600831749825,
+     "converged": true,
+     "r": 0.4803207822261909,
+     "p_camp_x_post": 0.45364511788103146
+    },
+    "axis": {
+     "n_pre": 2800,
+     "n_post": 2874,
+     "pca_var": 0.5870209336280823,
+     "bacc_pre_oof": 0.5266144343293028,
+     "bacc_post": 0.5134688931840228
+    },
+    "perm_pre": {
+     "beta_obs": 0.17442934832418894,
+     "p": 0.078,
+     "speakers": 244,
+     "speakers_con": 124
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 5535,
+     "speakers": 299,
+     "strata": 19,
+     "share_plus": 0.5235772357723577,
+     "beta_camp": 0.5322653197620096,
+     "se_camp": 0.10833146118847074,
+     "beta_post": 0.14909305915829144,
+     "beta_camp_x_post": -0.41212639026270476,
+     "se_camp_x_post": 0.12214188956460952,
+     "beta_camp_post_total": 0.12013892949930488,
+     "se_camp_post_total": 0.10360027161017735,
+     "sigma_speaker": 0.4723438270183876,
+     "converged": true,
+     "r": 0.22571248781157163,
+     "p_camp_x_post": 0.0007404107145229563
+    },
+    "axis": {
+     "n_pre": 2730,
+     "n_post": 2805,
+     "pca_var": 0.5852560997009277,
+     "bacc_pre_oof": 0.5561170212765958,
+     "bacc_post": 0.5152655754159513
+    },
+    "perm_pre": {
+     "beta_obs": 0.45994818314433333,
+     "p": 0.001,
+     "speakers": 259,
+     "speakers_con": 98
+    }
+   }
+  },
+  "도로": {
+   "F1": {
+    "fit": {
+     "n": 2443,
+     "speakers": 201,
+     "strata": 15,
+     "share_plus": 0.5284486287351617,
+     "beta_camp": 0.15487034933614877,
+     "se_camp": 0.21651027183310945,
+     "beta_post": 0.12102608545554842,
+     "beta_camp_x_post": -0.006647907982571504,
+     "se_camp_x_post": 0.19314244322726695,
+     "beta_camp_post_total": 0.14822244135357726,
+     "se_camp_post_total": 0.21627019368903305,
+     "sigma_speaker": 0.9221640892115819,
+     "converged": true,
+     "r": 0.9570743656802755,
+     "p_camp_x_post": 0.9725424619427007
+    },
+    "axis": {
+     "n_pre": 1249,
+     "n_post": 1194,
+     "pca_var": 0.660327672958374,
+     "bacc_pre_oof": 0.5235466830781855,
+     "bacc_post": 0.5074838187702265
+    },
+    "perm_pre": {
+     "beta_obs": 0.04210276085115088,
+     "p": 0.869,
+     "speakers": 146,
+     "speakers_con": 72
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 1855,
+     "speakers": 213,
+     "strata": 16,
+     "share_plus": 0.5816711590296496,
+     "beta_camp": -0.8865142668599958,
+     "se_camp": 0.2586555257524819,
+     "beta_post": -0.26108163719532207,
+     "beta_camp_x_post": 0.9572669332606569,
+     "se_camp_x_post": 0.2893905034589706,
+     "beta_camp_post_total": 0.07075266640066113,
+     "se_camp_post_total": 0.23652281976791953,
+     "sigma_speaker": 0.9229170167066875,
+     "converged": true,
+     "r": -0.07980995799567303,
+     "p_camp_x_post": 0.0009400754598532264
+    },
+    "axis": {
+     "n_pre": 634,
+     "n_post": 1221,
+     "pca_var": 0.6521081924438477,
+     "bacc_pre_oof": 0.40481677690980017,
+     "bacc_post": 0.5055448709266733
+    },
+    "perm_pre": {
+     "beta_obs": -0.8198074581010856,
+     "p": 0.009,
+     "speakers": 138,
+     "speakers_con": 54
+    }
+   }
+  },
+  "교육": {
+   "F1": {
+    "fit": {
+     "n": 5349,
+     "speakers": 251,
+     "strata": 20,
+     "share_plus": 0.5156103944662553,
+     "beta_camp": 0.16231284975805055,
+     "se_camp": 0.13508131188077002,
+     "beta_post": 0.10999172153896312,
+     "beta_camp_x_post": -0.07395469517561,
+     "se_camp_x_post": 0.12599230536908496,
+     "beta_camp_post_total": 0.08835815458244055,
+     "se_camp_post_total": 0.13513000294040417,
+     "sigma_speaker": 0.6610453803837177,
+     "converged": true,
+     "r": 0.5443694366413407,
+     "p_camp_x_post": 0.5572185688528857
+    },
+    "axis": {
+     "n_pre": 2641,
+     "n_post": 2708,
+     "pca_var": 0.6415542960166931,
+     "bacc_pre_oof": 0.526435989698316,
+     "bacc_post": 0.5079389726273
+    },
+    "perm_pre": {
+     "beta_obs": 0.15882060097480205,
+     "p": 0.353,
+     "speakers": 219,
+     "speakers_con": 109
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 4760,
+     "speakers": 274,
+     "strata": 21,
+     "share_plus": 0.4939075630252101,
+     "beta_camp": -0.21132856040807144,
+     "se_camp": 0.1338893429862515,
+     "beta_post": -0.021494937216072714,
+     "beta_camp_x_post": 0.2271124125019733,
+     "se_camp_x_post": 0.1451151996961337,
+     "beta_camp_post_total": 0.015783852093901873,
+     "se_camp_post_total": 0.13689503823588797,
+     "sigma_speaker": 0.5429976028224575,
+     "converged": true,
+     "r": -0.07468868412023229,
+     "p_camp_x_post": 0.11757139729058623
+    },
+    "axis": {
+     "n_pre": 2205,
+     "n_post": 2555,
+     "pca_var": 0.6474946141242981,
+     "bacc_pre_oof": 0.5009246625872648,
+     "bacc_post": 0.510996015936255
+    },
+    "perm_pre": {
+     "beta_obs": -0.052982817239396164,
+     "p": 0.719,
+     "speakers": 216,
+     "speakers_con": 85
+    }
+   }
+  },
+  "통계": {
+   "F1": {
+    "fit": {
+     "n": 2644,
+     "speakers": 234,
+     "strata": 20,
+     "share_plus": 0.5219364599092284,
+     "beta_camp": 0.0885222228790144,
+     "se_camp": 0.12573266382172354,
+     "beta_post": 0.2534382104411901,
+     "beta_camp_x_post": 0.019328759413516014,
+     "se_camp_x_post": 0.16892173806736385,
+     "beta_camp_post_total": 0.10785098229253041,
+     "se_camp_post_total": 0.13536441521720782,
+     "sigma_speaker": 0.31475982238407885,
+     "converged": true,
+     "r": 1.2183492323722274,
+     "p_camp_x_post": 0.908901415376818
+    },
+    "axis": {
+     "n_pre": 1395,
+     "n_post": 1249,
+     "pca_var": 0.5552434921264648,
+     "bacc_pre_oof": 0.5062038413904226,
+     "bacc_post": 0.516988821611551
+    },
+    "perm_pre": {
+     "beta_obs": 0.06635877138493965,
+     "p": 0.69,
+     "speakers": 209,
+     "speakers_con": 101
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 2734,
+     "speakers": 256,
+     "strata": 19,
+     "share_plus": 0.5175566934893928,
+     "beta_camp": 0.006749150433578454,
+     "se_camp": 0.1794017197375429,
+     "beta_post": 0.20023823420829134,
+     "beta_camp_x_post": 0.22972611386332853,
+     "se_camp_x_post": 0.19955703807041983,
+     "beta_camp_post_total": 0.236475264296907,
+     "se_camp_post_total": 0.16901949805898803,
+     "sigma_speaker": 0.7019143563057869,
+     "converged": true,
+     "r": 35.03778240301067,
+     "p_camp_x_post": 0.2496581032312204
+    },
+    "axis": {
+     "n_pre": 1216,
+     "n_post": 1518,
+     "pca_var": 0.5540931820869446,
+     "bacc_pre_oof": 0.5263875475771176,
+     "bacc_post": 0.5342761114686215
+    },
+    "perm_pre": {
+     "beta_obs": 0.0037404025230399927,
+     "p": 0.989,
+     "speakers": 190,
+     "speakers_con": 76
+    }
+   }
+  },
+  "대상": {
+   "F1": {
+    "fit": {
+     "n": 4633,
+     "speakers": 256,
+     "strata": 21,
+     "share_plus": 0.49557522123893805,
+     "beta_camp": -0.045153049879665993,
+     "se_camp": 0.11274943831230544,
+     "beta_post": -0.09372717842198895,
+     "beta_camp_x_post": -0.23812547332375444,
+     "se_camp_x_post": 0.12731030357799464,
+     "beta_camp_post_total": -0.28327852320342045,
+     "se_camp_post_total": 0.11348207839289164,
+     "sigma_speaker": 0.47757209586328725,
+     "converged": true,
+     "r": 6.273740621250719,
+     "p_camp_x_post": 0.061423625463073755
+    },
+    "axis": {
+     "n_pre": 2304,
+     "n_post": 2329,
+     "pca_var": 0.5972837209701538,
+     "bacc_pre_oof": 0.5021795182915731,
+     "bacc_post": 0.4607703949796973
+    },
+    "perm_pre": {
+     "beta_obs": -0.0027728773451318337,
+     "p": 0.989,
+     "speakers": 242,
+     "speakers_con": 118
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 5043,
+     "speakers": 302,
+     "strata": 20,
+     "share_plus": 0.4763037874281182,
+     "beta_camp": 0.3724429833436413,
+     "se_camp": 0.10758845509303498,
+     "beta_post": 0.3879308267375717,
+     "beta_camp_x_post": -0.4344934086468903,
+     "se_camp_x_post": 0.12619713093566987,
+     "beta_camp_post_total": -0.062050425303249,
+     "se_camp_post_total": 0.1046935810810228,
+     "sigma_speaker": 0.4419223960112856,
+     "converged": true,
+     "r": -0.16660382415097627,
+     "p_camp_x_post": 0.0005753551654821747
+    },
+    "axis": {
+     "n_pre": 2553,
+     "n_post": 2490,
+     "pca_var": 0.5912725925445557,
+     "bacc_pre_oof": 0.5446249076127125,
+     "bacc_post": 0.49703793013555786
+    },
+    "perm_pre": {
+     "beta_obs": 0.3563279271356887,
+     "p": 0.007,
+     "speakers": 267,
+     "speakers_con": 104
+    }
+   }
+  },
+  "사례": {
+   "F1": {
+    "fit": {
+     "n": 4351,
+     "speakers": 250,
+     "strata": 21,
+     "share_plus": 0.48494598942771777,
+     "beta_camp": 0.2980234474667166,
+     "se_camp": 0.10581072925411132,
+     "beta_post": 0.09859912643976906,
+     "beta_camp_x_post": -0.25112578702267385,
+     "se_camp_x_post": 0.129988340816419,
+     "beta_camp_post_total": 0.046897660444042755,
+     "se_camp_post_total": 0.10541883581707294,
+     "sigma_speaker": 0.3512296433579348,
+     "converged": true,
+     "r": 0.15736231777293397,
+     "p_camp_x_post": 0.05337060436004946
+    },
+    "axis": {
+     "n_pre": 2147,
+     "n_post": 2204,
+     "pca_var": 0.5873476266860962,
+     "bacc_pre_oof": 0.5351582245155855,
+     "bacc_post": 0.5008477584016192
+    },
+    "perm_pre": {
+     "beta_obs": 0.25857051531749464,
+     "p": 0.015,
+     "speakers": 232,
+     "speakers_con": 110
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 4118,
+     "speakers": 298,
+     "strata": 21,
+     "share_plus": 0.5148130160271976,
+     "beta_camp": 0.3724915043023154,
+     "se_camp": 0.11636234320561557,
+     "beta_post": 0.03248351157830938,
+     "beta_camp_x_post": -0.25887415825864296,
+     "se_camp_x_post": 0.13896014459147782,
+     "beta_camp_post_total": 0.11361734604367246,
+     "se_camp_post_total": 0.10931399849231556,
+     "sigma_speaker": 0.4128994189691152,
+     "converged": true,
+     "r": 0.3050199661774305,
+     "p_camp_x_post": 0.06247096497140409
+    },
+    "axis": {
+     "n_pre": 1935,
+     "n_post": 2183,
+     "pca_var": 0.5849010944366455,
+     "bacc_pre_oof": 0.5342201882304272,
+     "bacc_post": 0.5148255849270111
+    },
+    "perm_pre": {
+     "beta_obs": 0.24874967443242849,
+     "p": 0.041,
+     "speakers": 253,
+     "speakers_con": 98
+    }
+   }
+  },
+  "기존": {
+   "F1": {
+    "fit": {
+     "n": 3761,
+     "speakers": 252,
+     "strata": 20,
+     "share_plus": 0.4942834352565807,
+     "beta_camp": 0.28275465431625096,
+     "se_camp": 0.11237087893997838,
+     "beta_post": -0.092596754751037,
+     "beta_camp_x_post": 0.11671055074789062,
+     "se_camp_x_post": 0.13840555209160474,
+     "beta_camp_post_total": 0.39946520506414157,
+     "se_camp_post_total": 0.10926983726988701,
+     "sigma_speaker": 0.32953731318751606,
+     "converged": true,
+     "r": 1.412762615809514,
+     "p_camp_x_post": 0.3990883614970694
+    },
+    "axis": {
+     "n_pre": 1801,
+     "n_post": 1960,
+     "pca_var": 0.5639699697494507,
+     "bacc_pre_oof": 0.5311383771797804,
+     "bacc_post": 0.5447378386752504
+    },
+    "perm_pre": {
+     "beta_obs": 0.2622672717507482,
+     "p": 0.057,
+     "speakers": 229,
+     "speakers_con": 111
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 3933,
+     "speakers": 297,
+     "strata": 19,
+     "share_plus": 0.4782608695652174,
+     "beta_camp": 0.40664409495344755,
+     "se_camp": 0.11366255717161766,
+     "beta_post": 0.115869992908143,
+     "beta_camp_x_post": -0.4782423327409677,
+     "se_camp_x_post": 0.1397339608490965,
+     "beta_camp_post_total": -0.07159823778752017,
+     "se_camp_post_total": 0.11262441561322707,
+     "sigma_speaker": 0.3865510988217874,
+     "converged": true,
+     "r": -0.1760710131441026,
+     "p_camp_x_post": 0.0006204344006654659
+    },
+    "axis": {
+     "n_pre": 1994,
+     "n_post": 1939,
+     "pca_var": 0.5720039010047913,
+     "bacc_pre_oof": 0.5501675875051654,
+     "bacc_post": 0.4845655840269844
+    },
+    "perm_pre": {
+     "beta_obs": 0.43687994914392414,
+     "p": 0.004,
+     "speakers": 252,
+     "speakers_con": 93
+    }
+   }
+  },
+  "대부분": {
+   "F1": {
+    "fit": {
+     "n": 3246,
+     "speakers": 249,
+     "strata": 21,
+     "share_plus": 0.4833641404805915,
+     "beta_camp": 0.08479884359319566,
+     "se_camp": 0.12190772110225104,
+     "beta_post": -0.22221753474423694,
+     "beta_camp_x_post": 0.18973074327627462,
+     "se_camp_x_post": 0.1496453387973416,
+     "beta_camp_post_total": 0.27452958686947027,
+     "se_camp_post_total": 0.1244737513193777,
+     "sigma_speaker": 0.41339953150873554,
+     "converged": true,
+     "r": 3.237421351952243,
+     "p_camp_x_post": 0.20484459966340407
+    },
+    "axis": {
+     "n_pre": 1691,
+     "n_post": 1555,
+     "pca_var": 0.5677102208137512,
+     "bacc_pre_oof": 0.5106746071464319,
+     "bacc_post": 0.5361811522516651
+    },
+    "perm_pre": {
+     "beta_obs": 0.10447923275606953,
+     "p": 0.399,
+     "speakers": 228,
+     "speakers_con": 109
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 3052,
+     "speakers": 285,
+     "strata": 21,
+     "share_plus": 0.5075360419397117,
+     "beta_camp": -0.16770653387997422,
+     "se_camp": 0.12525897831125155,
+     "beta_post": -0.005233766562115373,
+     "beta_camp_x_post": 0.18529491424193323,
+     "se_camp_x_post": 0.1586203086716669,
+     "beta_camp_post_total": 0.017588380361959005,
+     "se_camp_post_total": 0.11932908476425891,
+     "sigma_speaker": 0.34466044552797015,
+     "converged": true,
+     "r": -0.10487593986377908,
+     "p_camp_x_post": 0.24273965259542352
+    },
+    "axis": {
+     "n_pre": 1468,
+     "n_post": 1584,
+     "pca_var": 0.5714130401611328,
+     "bacc_pre_oof": 0.4860116155567106,
+     "bacc_post": 0.5033111389269354
+    },
+    "perm_pre": {
+     "beta_obs": -0.13477823164610345,
+     "p": 0.29,
+     "speakers": 238,
+     "speakers_con": 90
+    }
+   }
+  },
+  "개정안": {
+   "F1": {
+    "fit": {
+     "n": 2963,
+     "speakers": 244,
+     "strata": 19,
+     "share_plus": 0.481606479919001,
+     "beta_camp": 0.038290972439236286,
+     "se_camp": 0.14970421801073777,
+     "beta_post": -0.1721286837026171,
+     "beta_camp_x_post": -0.0135168401143662,
+     "se_camp_x_post": 0.16858597837132752,
+     "beta_camp_post_total": 0.024774132324870086,
+     "se_camp_post_total": 0.14327008211229258,
+     "sigma_speaker": 0.5769233752365285,
+     "converged": true,
+     "r": 0.6469966873832731,
+     "p_camp_x_post": 0.9360959064556637
+    },
+    "axis": {
+     "n_pre": 1365,
+     "n_post": 1598,
+     "pca_var": 0.6208992004394531,
+     "bacc_pre_oof": 0.5058212774118744,
+     "bacc_post": 0.49491695606339003
+    },
+    "perm_pre": {
+     "beta_obs": 0.14225211339075056,
+     "p": 0.452,
+     "speakers": 210,
+     "speakers_con": 105
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 4190,
+     "speakers": 285,
+     "strata": 19,
+     "share_plus": 0.5052505966587112,
+     "beta_camp": 0.47957498662251563,
+     "se_camp": 0.1340873225772846,
+     "beta_post": 0.42687715283242067,
+     "beta_camp_x_post": -0.4801915295543968,
+     "se_camp_x_post": 0.14488365085910176,
+     "beta_camp_post_total": -0.000616542931881181,
+     "se_camp_post_total": 0.1278382598400233,
+     "sigma_speaker": 0.5746347927666303,
+     "converged": true,
+     "r": -0.0012856027713690496,
+     "p_camp_x_post": 0.0009186461036459465
+    },
+    "axis": {
+     "n_pre": 1996,
+     "n_post": 2194,
+     "pca_var": 0.633507490158081,
+     "bacc_pre_oof": 0.5630664030318009,
+     "bacc_post": 0.5251375010664727
+    },
+    "perm_pre": {
+     "beta_obs": 0.4708514695218488,
+     "p": 0.006,
+     "speakers": 238,
+     "speakers_con": 88
+    }
+   }
+  },
+  "찬성": {
+   "F1": {
+    "fit": {
+     "n": 2612,
+     "speakers": 253,
+     "strata": 21,
+     "share_plus": 0.21248085758039817,
+     "beta_camp": -0.10805878864288616,
+     "se_camp": 0.183044649193546,
+     "beta_post": 0.2889113609462366,
+     "beta_camp_x_post": 0.1755213629423587,
+     "se_camp_x_post": 0.21758231294944436,
+     "beta_camp_post_total": 0.06746257429947254,
+     "se_camp_post_total": 0.16566377056162623,
+     "sigma_speaker": 0.5200723429567754,
+     "converged": true,
+     "r": -0.624313627301742,
+     "p_camp_x_post": 0.41984540640630974
+    },
+    "axis": {
+     "n_pre": 1336,
+     "n_post": 1276,
+     "pca_var": 0.6635624766349792,
+     "bacc_pre_oof": 0.4936352553069421,
+     "bacc_post": 0.49826463934073995
+    },
+    "perm_pre": {
+     "beta_obs": 0.13116942303293966,
+     "p": 0.533,
+     "speakers": 216,
+     "speakers_con": 105
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 2600,
+     "speakers": 277,
+     "strata": 19,
+     "share_plus": 0.6576923076923077,
+     "beta_camp": -0.16869972836756303,
+     "se_camp": 0.27207337686266125,
+     "beta_post": -1.001287055623396,
+     "beta_camp_x_post": 0.4354476494003564,
+     "se_camp_x_post": 0.2779285659501749,
+     "beta_camp_post_total": 0.2667479210327934,
+     "se_camp_post_total": 0.2553589821033609,
+     "sigma_speaker": 1.291540449017506,
+     "converged": true,
+     "r": -1.5811994696968505,
+     "p_camp_x_post": 0.11717055683575722
+    },
+    "axis": {
+     "n_pre": 1253,
+     "n_post": 1347,
+     "pca_var": 0.6967005133628845,
+     "bacc_pre_oof": 0.43316769305885877,
+     "bacc_post": 0.5450355203674027
+    },
+    "perm_pre": {
+     "beta_obs": -0.8594406406658042,
+     "p": 0.485,
+     "speakers": 215,
+     "speakers_con": 84
+    }
+   }
+  },
+  "형태": {
+   "F1": {
+    "fit": {
+     "n": 3843,
+     "speakers": 242,
+     "strata": 21,
+     "share_plus": 0.47957325006505336,
+     "beta_camp": 0.027933214490673843,
+     "se_camp": 0.16261161659785775,
+     "beta_post": -0.2819846521738071,
+     "beta_camp_x_post": 0.38369798994905074,
+     "se_camp_x_post": 0.15409227945808943,
+     "beta_camp_post_total": 0.41163120443972456,
+     "se_camp_post_total": 0.1587851894572725,
+     "sigma_speaker": 0.7569575742331145,
+     "converged": true,
+     "r": 14.736263331853815,
+     "p_camp_x_post": 0.012772393705697316
+    },
+    "axis": {
+     "n_pre": 1656,
+     "n_post": 2187,
+     "pca_var": 0.6186774373054504,
+     "bacc_pre_oof": 0.5166002811621369,
+     "bacc_post": 0.5697234782021865
+    },
+    "perm_pre": {
+     "beta_obs": 0.099156164664608,
+     "p": 0.639,
+     "speakers": 211,
+     "speakers_con": 97
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 2773,
+     "speakers": 270,
+     "strata": 20,
+     "share_plus": 0.5009015506671475,
+     "beta_camp": 0.011660185846075262,
+     "se_camp": 0.18838173851648368,
+     "beta_post": -0.04044175445256495,
+     "beta_camp_x_post": 0.18146526237709837,
+     "se_camp_x_post": 0.19031072382121814,
+     "beta_camp_post_total": 0.19312544822317362,
+     "se_camp_post_total": 0.1850865198463975,
+     "sigma_speaker": 0.8810518191069994,
+     "converged": true,
+     "r": 16.562810470827813,
+     "p_camp_x_post": 0.340326186071631
+    },
+    "axis": {
+     "n_pre": 1439,
+     "n_post": 1334,
+     "pca_var": 0.5742942690849304,
+     "bacc_pre_oof": 0.5564491777385487,
+     "bacc_post": 0.535001682271182
+    },
+    "perm_pre": {
+     "beta_obs": 0.24019717345659514,
+     "p": 0.41,
+     "speakers": 223,
+     "speakers_con": 86
+    }
+   }
+  },
+  "시기": {
+   "F1": {
+    "fit": {
+     "n": 3082,
+     "speakers": 259,
+     "strata": 21,
+     "share_plus": 0.5061648280337443,
+     "beta_camp": 0.537425364300243,
+     "se_camp": 0.12822648197284547,
+     "beta_post": -0.017779198603419054,
+     "beta_camp_x_post": -0.18433156758102048,
+     "se_camp_x_post": 0.16051962847508983,
+     "beta_camp_post_total": 0.35309379671922253,
+     "se_camp_post_total": 0.12821118466027057,
+     "sigma_speaker": 0.41332610886573434,
+     "converged": true,
+     "r": 0.6570099220734954,
+     "p_camp_x_post": 0.25082705647293546
+    },
+    "axis": {
+     "n_pre": 1511,
+     "n_post": 1571,
+     "pca_var": 0.6173557043075562,
+     "bacc_pre_oof": 0.5672159544366249,
+     "bacc_post": 0.535238533198837
+    },
+    "perm_pre": {
+     "beta_obs": 0.5022706313119772,
+     "p": 0.001,
+     "speakers": 238,
+     "speakers_con": 117
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 3027,
+     "speakers": 294,
+     "strata": 20,
+     "share_plus": 0.4701024116286753,
+     "beta_camp": 0.508186591131356,
+     "se_camp": 0.14507388318507594,
+     "beta_post": 0.13798351710531395,
+     "beta_camp_x_post": -0.17864633739658292,
+     "se_camp_x_post": 0.16953772047526752,
+     "beta_camp_post_total": 0.3295402537347731,
+     "se_camp_post_total": 0.14350909343530754,
+     "sigma_speaker": 0.6078892585236956,
+     "converged": true,
+     "r": 0.6484631028951993,
+     "p_camp_x_post": 0.29200829158060426
+    },
+    "axis": {
+     "n_pre": 1486,
+     "n_post": 1541,
+     "pca_var": 0.606479287147522,
+     "bacc_pre_oof": 0.5614521170787156,
+     "bacc_post": 0.5445501652012206
+    },
+    "perm_pre": {
+     "beta_obs": 0.49230830826691113,
+     "p": 0.002,
+     "speakers": 251,
+     "speakers_con": 94
+    }
+   }
+  },
+  "외국": {
+   "F1": {
+    "fit": {
+     "n": 2759,
+     "speakers": 249,
+     "strata": 20,
+     "share_plus": 0.48314606741573035,
+     "beta_camp": 0.46982722366712554,
+     "se_camp": 0.14546336717719288,
+     "beta_post": 0.21797418040624142,
+     "beta_camp_x_post": -0.5057436246118258,
+     "se_camp_x_post": 0.1732642288070428,
+     "beta_camp_post_total": -0.03591640094470022,
+     "se_camp_post_total": 0.14793000005625784,
+     "sigma_speaker": 0.5515922894128911,
+     "converged": true,
+     "r": -0.07644597659616918,
+     "p_camp_x_post": 0.003512515430627184
+    },
+    "axis": {
+     "n_pre": 1391,
+     "n_post": 1368,
+     "pca_var": 0.5657106041908264,
+     "bacc_pre_oof": 0.5630680193452936,
+     "bacc_post": 0.5106070864364702
+    },
+    "perm_pre": {
+     "beta_obs": 0.47115722873155397,
+     "p": 0.007,
+     "speakers": 220,
+     "speakers_con": 112
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 1869,
+     "speakers": 277,
+     "strata": 19,
+     "share_plus": 0.5634028892455859,
+     "beta_camp": -0.13323771343821,
+     "se_camp": 0.2112747436580945,
+     "beta_post": -0.05360821711811545,
+     "beta_camp_x_post": 0.7255890926041966,
+     "se_camp_x_post": 0.24015073727607592,
+     "beta_camp_post_total": 0.5923513791659866,
+     "se_camp_post_total": 0.20825845026037623,
+     "sigma_speaker": 0.9238233314887616,
+     "converged": true,
+     "r": -4.445823662687622,
+     "p_camp_x_post": 0.002516168492415196
+    },
+    "axis": {
+     "n_pre": 935,
+     "n_post": 934,
+     "pca_var": 0.5694794654846191,
+     "bacc_pre_oof": 0.5050980392156863,
+     "bacc_post": 0.5376748251748251
+    },
+    "perm_pre": {
+     "beta_obs": -0.02892820562285916,
+     "p": 0.899,
+     "speakers": 202,
+     "speakers_con": 77
+    }
+   }
+  },
+  "기사": {
+   "F1": {
+    "fit": {
+     "n": 2037,
+     "speakers": 232,
+     "strata": 21,
+     "share_plus": 0.5223367697594502,
+     "beta_camp": 0.06156981287500421,
+     "se_camp": 0.1529971367197036,
+     "beta_post": -0.1863026467004404,
+     "beta_camp_x_post": 0.07973733607580531,
+     "se_camp_x_post": 0.1989526001394359,
+     "beta_camp_post_total": 0.14130714895080954,
+     "se_camp_post_total": 0.15652667375447346,
+     "sigma_speaker": 0.4020225231028268,
+     "converged": true,
+     "r": 2.295071924900663,
+     "p_camp_x_post": 0.6885779859274328
+    },
+    "axis": {
+     "n_pre": 1052,
+     "n_post": 985,
+     "pca_var": 0.6446237564086914,
+     "bacc_pre_oof": 0.5110696125635603,
+     "bacc_post": 0.516287049930376
+    },
+    "perm_pre": {
+     "beta_obs": 0.10877960624603374,
+     "p": 0.512,
+     "speakers": 194,
+     "speakers_con": 86
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 2447,
+     "speakers": 261,
+     "strata": 20,
+     "share_plus": 0.6023702492848386,
+     "beta_camp": 0.3512037965926318,
+     "se_camp": 0.17726274201386594,
+     "beta_post": 0.7960034987887373,
+     "beta_camp_x_post": -0.4758297433766781,
+     "se_camp_x_post": 0.21519552482415935,
+     "beta_camp_post_total": -0.12462594678404632,
+     "se_camp_post_total": 0.18567117556560114,
+     "sigma_speaker": 0.6660790176842614,
+     "converged": true,
+     "r": -0.3548536433636633,
+     "p_camp_x_post": 0.027025400446812592
+    },
+    "axis": {
+     "n_pre": 1305,
+     "n_post": 1142,
+     "pca_var": 0.6481073498725891,
+     "bacc_pre_oof": 0.5403062760786338,
+     "bacc_post": 0.4854897959183674
+    },
+    "perm_pre": {
+     "beta_obs": 0.3004095162737357,
+     "p": 0.123,
+     "speakers": 205,
+     "speakers_con": 84
+    }
+   }
+  },
+  "등급": {
+   "F1": {
+    "fit": {
+     "n": 1699,
+     "speakers": 203,
+     "strata": 17,
+     "share_plus": 0.45968216597998823,
+     "beta_camp": -0.9726835116920296,
+     "se_camp": 0.2468626687685214,
+     "beta_post": -0.7800015102613818,
+     "beta_camp_x_post": 0.9966159497276409,
+     "se_camp_x_post": 0.2769825422425885,
+     "beta_camp_post_total": 0.023932438035611292,
+     "se_camp_post_total": 0.2618038152058822,
+     "sigma_speaker": 1.0726713532536696,
+     "converged": true,
+     "r": -0.02460454788010097,
+     "p_camp_x_post": 0.0003205278472542895
+    },
+    "axis": {
+     "n_pre": 967,
+     "n_post": 732,
+     "pca_var": 0.6403369307518005,
+     "bacc_pre_oof": 0.4160588189648483,
+     "bacc_post": 0.5044497536210244
+    },
+    "perm_pre": {
+     "beta_obs": -0.9300183078864619,
+     "p": 0.001,
+     "speakers": 165,
+     "speakers_con": 77
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 1306,
+     "speakers": 212,
+     "strata": 16,
+     "share_plus": 0.5099540581929556,
+     "beta_camp": 0.19515295667423369,
+     "se_camp": 0.2612585355623774,
+     "beta_post": 0.124004748452516,
+     "beta_camp_x_post": 0.1938909257665867,
+     "se_camp_x_post": 0.3056228314327068,
+     "beta_camp_post_total": 0.3890438824408204,
+     "se_camp_post_total": 0.2453861897362527,
+     "sigma_speaker": 0.8926488184199651,
+     "converged": true,
+     "r": 1.99353311920478,
+     "p_camp_x_post": 0.5258116941111367
+    },
+    "axis": {
+     "n_pre": 593,
+     "n_post": 713,
+     "pca_var": 0.6559473872184753,
+     "bacc_pre_oof": 0.5138636053338188,
+     "bacc_post": 0.5183793439939561
+    },
+    "perm_pre": {
+     "beta_obs": 0.022525020195284323,
+     "p": 0.926,
+     "speakers": 142,
+     "speakers_con": 54
+    }
+   }
+  },
+  "해수부": {
+   "F1": {
+    "fit": {
+     "n": 1761,
+     "speakers": 116,
+     "strata": 8,
+     "share_plus": 0.5326519023282226,
+     "beta_camp": 1.2785574850061194,
+     "se_camp": 0.2935478303525204,
+     "beta_post": 0.3591225542160861,
+     "beta_camp_x_post": -0.6775250200270261,
+     "se_camp_x_post": 0.23254581863061155,
+     "beta_camp_post_total": 0.6010324649790934,
+     "se_camp_post_total": 0.3030191665799013,
+     "sigma_speaker": 0.889338582819531,
+     "converged": true,
+     "r": 0.47008638409106546,
+     "p_camp_x_post": 0.0035738816548420704
+    },
+    "axis": {
+     "n_pre": 965,
+     "n_post": 796,
+     "pca_var": 0.6048328876495361,
+     "bacc_pre_oof": 0.6538734755828524,
+     "bacc_post": 0.6128513513513514
+    },
+    "perm_pre": {
+     "beta_obs": 1.3414710733950095,
+     "p": 0.001,
+     "speakers": 81,
+     "speakers_con": 42
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 1549,
+     "speakers": 126,
+     "strata": 9,
+     "share_plus": 0.4835377663008393,
+     "beta_camp": 0.5827382052380604,
+     "se_camp": 0.25189507927996796,
+     "beta_post": 0.3605584676877218,
+     "beta_camp_x_post": -0.026155358017137052,
+     "se_camp_x_post": 0.2570366660445447,
+     "beta_camp_post_total": 0.5565828472209233,
+     "se_camp_post_total": 0.2313484557183833,
+     "sigma_speaker": 0.6097292491136004,
+     "converged": true,
+     "r": 0.9551164523245012,
+     "p_camp_x_post": 0.9189493166005629
+    },
+    "axis": {
+     "n_pre": 710,
+     "n_post": 839,
+     "pca_var": 0.6121467351913452,
+     "bacc_pre_oof": 0.5547423700676797,
+     "bacc_post": 0.5745389700765484
+    },
+    "perm_pre": {
+     "beta_obs": 0.43038476846983753,
+     "p": 0.053,
+     "speakers": 69,
+     "speakers_con": 31
+    }
+   }
+  },
+  "특혜": {
+   "F1": {
+    "fit": {
+     "n": 1503,
+     "speakers": 221,
+     "strata": 17,
+     "share_plus": 0.47305389221556887,
+     "beta_camp": 0.678100984346501,
+     "se_camp": 0.20218969673926912,
+     "beta_post": 0.0265750205570009,
+     "beta_camp_x_post": -0.09206634327813457,
+     "se_camp_x_post": 0.26404940596259896,
+     "beta_camp_post_total": 0.5860346410683664,
+     "se_camp_post_total": 0.2081225746866625,
+     "sigma_speaker": 0.5660723396841455,
+     "converged": true,
+     "r": 0.8642291555337283,
+     "p_camp_x_post": 0.7273363953973775
+    },
+    "axis": {
+     "n_pre": 861,
+     "n_post": 642,
+     "pca_var": 0.5693682432174683,
+     "bacc_pre_oof": 0.5763210338788574,
+     "bacc_post": 0.5541135300979249
+    },
+    "perm_pre": {
+     "beta_obs": 0.6626296254261819,
+     "p": 0.003,
+     "speakers": 165,
+     "speakers_con": 70
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 1244,
+     "speakers": 235,
+     "strata": 16,
+     "share_plus": 0.3882636655948553,
+     "beta_camp": 0.6546857201036457,
+     "se_camp": 0.24188326890289663,
+     "beta_post": -0.4475929721182747,
+     "beta_camp_x_post": 0.11533982018963689,
+     "se_camp_x_post": 0.3088702108344533,
+     "beta_camp_post_total": 0.7700255402932825,
+     "se_camp_post_total": 0.25533548730289884,
+     "sigma_speaker": 0.7999283063080258,
+     "converged": true,
+     "r": 1.1761758606425339,
+     "p_camp_x_post": 0.7088322479497573
+    },
+    "axis": {
+     "n_pre": 643,
+     "n_post": 601,
+     "pca_var": 0.5886695384979248,
+     "bacc_pre_oof": 0.576899634295002,
+     "bacc_post": 0.5947316390456303
+    },
+    "perm_pre": {
+     "beta_obs": 0.5051086459217208,
+     "p": 0.087,
+     "speakers": 171,
+     "speakers_con": 72
+    }
+   }
+  },
+  "미만": {
+   "F1": {
+    "fit": {
+     "n": 1333,
+     "speakers": 200,
+     "strata": 16,
+     "share_plus": 0.5251312828207052,
+     "beta_camp": 0.25098769689495953,
+     "se_camp": 0.2132655961100786,
+     "beta_post": 0.37066516011682754,
+     "beta_camp_x_post": -0.5223199819579235,
+     "se_camp_x_post": 0.24952884134802578,
+     "beta_camp_post_total": -0.271332285062964,
+     "se_camp_post_total": 0.19602141308036272,
+     "sigma_speaker": 0.5785764838121003,
+     "converged": true,
+     "r": -1.081058109300548,
+     "p_camp_x_post": 0.03632908370256006
+    },
+    "axis": {
+     "n_pre": 594,
+     "n_post": 739,
+     "pca_var": 0.6051891446113586,
+     "bacc_pre_oof": 0.5143258331154139,
+     "bacc_post": 0.4691451175738041
+    },
+    "perm_pre": {
+     "beta_obs": 0.16350940370521708,
+     "p": 0.681,
+     "speakers": 152,
+     "speakers_con": 74
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 1558,
+     "speakers": 252,
+     "strata": 15,
+     "share_plus": 0.4024390243902439,
+     "beta_camp": -0.1920709066557571,
+     "se_camp": 0.2279485970553316,
+     "beta_post": -0.17730358459054035,
+     "beta_camp_x_post": 0.3132295501703794,
+     "se_camp_x_post": 0.275795553755066,
+     "beta_camp_post_total": 0.1211586435146223,
+     "se_camp_post_total": 0.23603581388761438,
+     "sigma_speaker": 0.8420351604857083,
+     "converged": true,
+     "r": -0.6308016431232414,
+     "p_camp_x_post": 0.2560691774140408
+    },
+    "axis": {
+     "n_pre": 865,
+     "n_post": 693,
+     "pca_var": 0.6378905773162842,
+     "bacc_pre_oof": 0.5229792551043793,
+     "bacc_post": 0.5199133199979484
+    },
+    "perm_pre": {
+     "beta_obs": -0.1709278340793453,
+     "p": 0.485,
+     "speakers": 178,
+     "speakers_con": 68
+    }
+   }
+  },
+  "문건": {
+   "F1": {
+    "fit": {
+     "n": 1499,
+     "speakers": 164,
+     "strata": 19,
+     "share_plus": 0.35557038025350235,
+     "beta_camp": 0.048196056626809536,
+     "se_camp": 0.3156003819277061,
+     "beta_post": -0.5696701477623685,
+     "beta_camp_x_post": -0.29183775968007414,
+     "se_camp_x_post": 0.3567468388977817,
+     "beta_camp_post_total": -0.2436417030532646,
+     "se_camp_post_total": 0.28084039913020314,
+     "sigma_speaker": 0.8662594537934075,
+     "converged": true,
+     "r": -5.055220698652273,
+     "p_camp_x_post": 0.4133270239721858
+    },
+    "axis": {
+     "n_pre": 773,
+     "n_post": 726,
+     "pca_var": 0.6288718581199646,
+     "bacc_pre_oof": 0.5666403162055336,
+     "bacc_post": 0.4907794134428849
+    },
+    "perm_pre": {
+     "beta_obs": 0.3445513009658189,
+     "p": 0.432,
+     "speakers": 120,
+     "speakers_con": 38
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 848,
+     "speakers": 157,
+     "strata": 14,
+     "share_plus": 0.5530660377358491,
+     "beta_camp": 1.448737448273237,
+     "se_camp": 0.41339841140639305,
+     "beta_post": 1.2815549730193665,
+     "beta_camp_x_post": -1.6594688307951562,
+     "se_camp_x_post": 0.4737113139718162,
+     "beta_camp_post_total": -0.21073138252191925,
+     "se_camp_post_total": 0.3402333153383469,
+     "sigma_speaker": 1.0406311623451487,
+     "converged": true,
+     "r": -0.1454586424704434,
+     "p_camp_x_post": 0.00045983768657948635
+    },
+    "axis": {
+     "n_pre": 368,
+     "n_post": 480,
+     "pca_var": 0.6767348647117615,
+     "bacc_pre_oof": 0.6926585023599949,
+     "bacc_post": 0.45466810577441985
+    },
+    "perm_pre": {
+     "beta_obs": 1.0363173368389487,
+     "p": 0.02,
+     "speakers": 82,
+     "speakers_con": 33
+    }
+   }
+  },
+  "해경": {
+   "F1": {
+    "fit": {
+     "n": 1295,
+     "speakers": 117,
+     "strata": 11,
+     "share_plus": 0.5019305019305019,
+     "beta_camp": -0.0757960527164088,
+     "se_camp": 0.2727472410132529,
+     "beta_post": -0.3364858391446429,
+     "beta_camp_x_post": -0.18642324871324545,
+     "se_camp_x_post": 0.323036573588757,
+     "beta_camp_post_total": -0.2622193014296542,
+     "se_camp_post_total": 0.27985807678219676,
+     "sigma_speaker": 0.7389657532240855,
+     "converged": true,
+     "r": 3.4595376940109093,
+     "p_camp_x_post": 0.5638743256087451
+    },
+    "axis": {
+     "n_pre": 549,
+     "n_post": 746,
+     "pca_var": 0.6128404140472412,
+     "bacc_pre_oof": 0.48039742212674547,
+     "bacc_post": 0.5002880883066473
+    },
+    "perm_pre": {
+     "beta_obs": -0.21704671773828993,
+     "p": 0.571,
+     "speakers": 85,
+     "speakers_con": 41
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 977,
+     "speakers": 95,
+     "strata": 7,
+     "share_plus": 0.5967246673490276,
+     "beta_camp": -0.04179297268568343,
+     "se_camp": 0.3917749751506138,
+     "beta_post": 0.7842156703179699,
+     "beta_camp_x_post": 0.41795659060984974,
+     "se_camp_x_post": 0.39190401116206663,
+     "beta_camp_post_total": 0.3761636179241663,
+     "se_camp_post_total": 0.36629454126037275,
+     "sigma_speaker": 0.9996475272085399,
+     "converged": true,
+     "r": -9.000642781579991,
+     "p_camp_x_post": 0.2862080974522284
+    },
+    "axis": {
+     "n_pre": 414,
+     "n_post": 563,
+     "pca_var": 0.6395795941352844,
+     "bacc_pre_oof": 0.5876054358013121,
+     "bacc_post": 0.5698086282903958
+    },
+    "perm_pre": {
+     "beta_obs": 0.7237966230499907,
+     "p": 0.243,
+     "speakers": 50,
+     "speakers_con": 21
+    }
+   }
+  },
+  "결의안": {
+   "F1": {
+    "fit": {
+     "n": 1621,
+     "speakers": 164,
+     "strata": 15,
+     "share_plus": 0.4367674275138803,
+     "beta_camp": 0.10080622952109093,
+     "se_camp": 0.18461473527471065,
+     "beta_post": -0.49985212160813264,
+     "beta_camp_x_post": 0.51961721008677,
+     "se_camp_x_post": 0.261238057532562,
+     "beta_camp_post_total": 0.620423439607861,
+     "se_camp_post_total": 0.23068249814072214,
+     "sigma_speaker": 0.40467664531048614,
+     "converged": true,
+     "r": 6.15461408045278,
+     "p_camp_x_post": 0.046694986564653276
+    },
+    "axis": {
+     "n_pre": 1080,
+     "n_post": 541,
+     "pca_var": 0.7102844715118408,
+     "bacc_pre_oof": 0.534577726564371,
+     "bacc_post": 0.5672367489080392
+    },
+    "perm_pre": {
+     "beta_obs": -0.07224494636416685,
+     "p": 0.76,
+     "speakers": 131,
+     "speakers_con": 58
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 1026,
+     "speakers": 138,
+     "strata": 13,
+     "share_plus": 0.3060428849902534,
+     "beta_camp": 2.583070434448273,
+     "se_camp": 0.6623688267269223,
+     "beta_post": 0.3678200118572804,
+     "beta_camp_x_post": -2.01063983137451,
+     "se_camp_x_post": 0.5942262590953361,
+     "beta_camp_post_total": 0.5724306030737631,
+     "se_camp_post_total": 0.5865702578500256,
+     "sigma_speaker": 2.308671661862194,
+     "converged": true,
+     "r": 0.2216085924099203,
+     "p_camp_x_post": 0.0007153519495898047
+    },
+    "axis": {
+     "n_pre": 448,
+     "n_post": 578,
+     "pca_var": 0.7365215420722961,
+     "bacc_pre_oof": 0.6626743386077929,
+     "bacc_post": 0.5711242574739507
+    },
+    "perm_pre": {
+     "beta_obs": 1.3722453743638026,
+     "p": 0.125,
+     "speakers": 68,
+     "speakers_con": 27
+    }
+   }
+  },
+  "특성": {
+   "F1": {
+    "fit": {
+     "n": 1028,
+     "speakers": 223,
+     "strata": 17,
+     "share_plus": 0.43190661478599224,
+     "beta_camp": 0.375798125339061,
+     "se_camp": 0.2577632820688565,
+     "beta_post": -0.03906646809182164,
+     "beta_camp_x_post": 0.07085444299673437,
+     "se_camp_x_post": 0.3184133383944671,
+     "beta_camp_post_total": 0.44665256833579536,
+     "se_camp_post_total": 0.2581439453280294,
+     "sigma_speaker": 0.9178738673923331,
+     "converged": true,
+     "r": 1.1885438968935955,
+     "p_camp_x_post": 0.8239063998175766
+    },
+    "axis": {
+     "n_pre": 506,
+     "n_post": 522,
+     "pca_var": 0.6487571001052856,
+     "bacc_pre_oof": 0.5741264454499748,
+     "bacc_post": 0.5552910052910053
+    },
+    "perm_pre": {
+     "beta_obs": 0.4781636431053424,
+     "p": 0.085,
+     "speakers": 172,
+     "speakers_con": 84
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 1186,
+     "speakers": 258,
+     "strata": 17,
+     "share_plus": 0.5143338954468802,
+     "beta_camp": -0.3199056156451388,
+     "se_camp": 0.21452568551061202,
+     "beta_post": -0.35994090829903097,
+     "beta_camp_x_post": 0.593433898663406,
+     "se_camp_x_post": 0.27572422620989095,
+     "beta_camp_post_total": 0.2735282830182672,
+     "se_camp_post_total": 0.2003835297835014,
+     "sigma_speaker": 0.519657263288897,
+     "converged": true,
+     "r": -0.855028075911251,
+     "p_camp_x_post": 0.03137583303542007
+    },
+    "axis": {
+     "n_pre": 576,
+     "n_post": 610,
+     "pca_var": 0.6376758217811584,
+     "bacc_pre_oof": 0.46919191919191916,
+     "bacc_post": 0.5265596852185456
+    },
+    "perm_pre": {
+     "beta_obs": -0.30538352175211686,
+     "p": 0.196,
+     "speakers": 196,
+     "speakers_con": 66
+    }
+   }
+  },
+  "위주": {
+   "F1": {
+    "fit": {
+     "n": 1158,
+     "speakers": 221,
+     "strata": 17,
+     "share_plus": 0.49222797927461137,
+     "beta_camp": 0.34299690150701573,
+     "se_camp": 0.20348675161057098,
+     "beta_post": 0.13659941357269018,
+     "beta_camp_x_post": -0.03173698156139389,
+     "se_camp_x_post": 0.26158829129862754,
+     "beta_camp_post_total": 0.31125991994562185,
+     "se_camp_post_total": 0.1972857082853814,
+     "sigma_speaker": 0.47741451340183105,
+     "converged": true,
+     "r": 0.907471521107182,
+     "p_camp_x_post": 0.9034342788400832
+    },
+    "axis": {
+     "n_pre": 561,
+     "n_post": 597,
+     "pca_var": 0.6495669484138489,
+     "bacc_pre_oof": 0.5322131357015077,
+     "bacc_post": 0.5426218976127679
+    },
+    "perm_pre": {
+     "beta_obs": 0.3054451577224653,
+     "p": 0.139,
+     "speakers": 179,
+     "speakers_con": 93
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 1026,
+     "speakers": 218,
+     "strata": 16,
+     "share_plus": 0.4697855750487329,
+     "beta_camp": -0.785383931292902,
+     "se_camp": 0.23879419449951647,
+     "beta_post": -0.09509027259274933,
+     "beta_camp_x_post": 0.7962568256247424,
+     "se_camp_x_post": 0.3183796143280994,
+     "beta_camp_post_total": 0.010872894331840466,
+     "se_camp_post_total": 0.2506321429997355,
+     "sigma_speaker": 0.6684996043987882,
+     "converged": true,
+     "r": -0.013844049895369602,
+     "p_camp_x_post": 0.01238548101502639
+    },
+    "axis": {
+     "n_pre": 535,
+     "n_post": 491,
+     "pca_var": 0.6717631220817566,
+     "bacc_pre_oof": 0.4393034314732732,
+     "bacc_post": 0.4724445599445599
+    },
+    "perm_pre": {
+     "beta_obs": -0.696581558850973,
+     "p": 0.003,
+     "speakers": 169,
+     "speakers_con": 63
+    }
+   }
+  },
+  "장소": {
+   "F1": {
+    "fit": {
+     "n": 1155,
+     "speakers": 222,
+     "strata": 17,
+     "share_plus": 0.47878787878787876,
+     "beta_camp": 0.11429130722913369,
+     "se_camp": 0.2032529397633055,
+     "beta_post": -0.214568463385967,
+     "beta_camp_x_post": 0.17209955586976527,
+     "se_camp_x_post": 0.26990247496323666,
+     "beta_camp_post_total": 0.28639086309889894,
+     "se_camp_post_total": 0.2175814536537735,
+     "sigma_speaker": 0.581722973872105,
+     "converged": true,
+     "r": 2.505797422762313,
+     "p_camp_x_post": 0.5237106040635497
+    },
+    "axis": {
+     "n_pre": 622,
+     "n_post": 533,
+     "pca_var": 0.6063652634620667,
+     "bacc_pre_oof": 0.514296157059315,
+     "bacc_post": 0.5243626264064949
+    },
+    "perm_pre": {
+     "beta_obs": 0.05584401853406688,
+     "p": 0.809,
+     "speakers": 183,
+     "speakers_con": 89
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 1128,
+     "speakers": 232,
+     "strata": 17,
+     "share_plus": 0.4326241134751773,
+     "beta_camp": -0.2861030817334581,
+     "se_camp": 0.25104098613199904,
+     "beta_post": -0.21002476925704883,
+     "beta_camp_x_post": 0.3063121392823444,
+     "se_camp_x_post": 0.3014260642902233,
+     "beta_camp_post_total": 0.0202090575488863,
+     "se_camp_post_total": 0.24148363780143908,
+     "sigma_speaker": 0.8023044463933933,
+     "converged": true,
+     "r": -0.07063558150594701,
+     "p_camp_x_post": 0.3095294609826754
+    },
+    "axis": {
+     "n_pre": 544,
+     "n_post": 584,
+     "pca_var": 0.6204886436462402,
+     "bacc_pre_oof": 0.48077626498679127,
+     "bacc_post": 0.5041464511971205
+    },
+    "perm_pre": {
+     "beta_obs": -0.28590966778477234,
+     "p": 0.417,
+     "speakers": 161,
+     "speakers_con": 65
+    }
+   }
+  },
+  "모델": {
+   "F1": {
+    "fit": {
+     "n": 999,
+     "speakers": 193,
+     "strata": 14,
+     "share_plus": 0.44844844844844844,
+     "beta_camp": 0.16145031483390293,
+     "se_camp": 0.32059879019749293,
+     "beta_post": -0.06664849867865548,
+     "beta_camp_x_post": -0.4800016677529237,
+     "se_camp_x_post": 0.36014662262681635,
+     "beta_camp_post_total": -0.31855135291902076,
+     "se_camp_post_total": 0.2862691936141084,
+     "sigma_speaker": 1.0600260297484216,
+     "converged": true,
+     "r": -1.9730612061471695,
+     "p_camp_x_post": 0.18259904157798867
+    },
+    "axis": {
+     "n_pre": 385,
+     "n_post": 614,
+     "pca_var": 0.6347788572311401,
+     "bacc_pre_oof": 0.5557950191570882,
+     "bacc_post": 0.543598357596118
+    },
+    "perm_pre": {
+     "beta_obs": 0.15771513481813912,
+     "p": 0.599,
+     "speakers": 129,
+     "speakers_con": 62
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 897,
+     "speakers": 203,
+     "strata": 15,
+     "share_plus": 0.4035674470457079,
+     "beta_camp": 0.3185456977093306,
+     "se_camp": 0.28616044969160664,
+     "beta_post": -0.0994890321684811,
+     "beta_camp_x_post": -0.004047622682966471,
+     "se_camp_x_post": 0.3816821696462313,
+     "beta_camp_post_total": 0.3144980750263641,
+     "se_camp_post_total": 0.31017342826712596,
+     "sigma_speaker": 0.8600477577089825,
+     "converged": true,
+     "r": 0.987293431642389,
+     "p_camp_x_post": 0.9915388368319799
+    },
+    "axis": {
+     "n_pre": 454,
+     "n_post": 443,
+     "pca_var": 0.6319833397865295,
+     "bacc_pre_oof": 0.5395703331875015,
+     "bacc_post": 0.5616957559309345
+    },
+    "perm_pre": {
+     "beta_obs": 0.2845440603860894,
+     "p": 0.341,
+     "speakers": 148,
+     "speakers_con": 46
+    }
+   }
+  },
+  "모양": {
+   "F1": {
+    "fit": {
+     "n": 949,
+     "speakers": 195,
+     "strata": 17,
+     "share_plus": 0.49736564805057953,
+     "beta_camp": 0.15775082531721293,
+     "se_camp": 0.20292908315274627,
+     "beta_post": 0.29346810551379876,
+     "beta_camp_x_post": -0.045101330060208736,
+     "se_camp_x_post": 0.27743125260284646,
+     "beta_camp_post_total": 0.1126494952570042,
+     "se_camp_post_total": 0.2152350454176925,
+     "sigma_speaker": 0.3297034262991064,
+     "converged": true,
+     "r": 0.7140976602213217,
+     "p_camp_x_post": 0.8708589070900868
+    },
+    "axis": {
+     "n_pre": 493,
+     "n_post": 456,
+     "pca_var": 0.674558162689209,
+     "bacc_pre_oof": 0.5197201646090535,
+     "bacc_post": 0.521146799719342
+    },
+    "perm_pre": {
+     "beta_obs": 0.24307738676143623,
+     "p": 0.298,
+     "speakers": 157,
+     "speakers_con": 74
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 680,
+     "speakers": 189,
+     "strata": 16,
+     "share_plus": 0.47794117647058826,
+     "beta_camp": 1.0203991057103017,
+     "se_camp": 0.3202071049154366,
+     "beta_post": 0.28215001462931266,
+     "beta_camp_x_post": -0.022784712455719416,
+     "se_camp_x_post": 0.39222249140143894,
+     "beta_camp_post_total": 0.9976143932545822,
+     "se_camp_post_total": 0.3210217928353009,
+     "sigma_speaker": 0.9624687795389743,
+     "converged": true,
+     "r": 0.9776707835902512,
+     "p_camp_x_post": 0.9536759082644717
+    },
+    "axis": {
+     "n_pre": 331,
+     "n_post": 349,
+     "pca_var": 0.6900308132171631,
+     "bacc_pre_oof": 0.6194414019715224,
+     "bacc_post": 0.6340028188865399
+    },
+    "perm_pre": {
+     "beta_obs": 1.007193675276219,
+     "p": 0.005,
+     "speakers": 130,
+     "speakers_con": 53
+    }
+   }
+  },
+  "단서": {
+   "F1": {
+    "fit": {
+     "n": 542,
+     "speakers": 158,
+     "strata": 14,
+     "share_plus": 0.4981549815498155,
+     "beta_camp": -0.5529748762718052,
+     "se_camp": 0.4130265843707387,
+     "beta_post": -0.20006476675589144,
+     "beta_camp_x_post": 0.6707840880948615,
+     "se_camp_x_post": 0.48391431353954106,
+     "beta_camp_post_total": 0.11780921182305626,
+     "se_camp_post_total": 0.39453454669999377,
+     "sigma_speaker": 1.2048561693909874,
+     "converged": true,
+     "r": -0.2130462284603852,
+     "p_camp_x_post": 0.1656971546825894
+    },
+    "axis": {
+     "n_pre": 274,
+     "n_post": 268,
+     "pca_var": 0.7072011828422546,
+     "bacc_pre_oof": 0.4655468437017112,
+     "bacc_post": 0.5344266890944771
+    },
+    "perm_pre": {
+     "beta_obs": -0.5001541927959511,
+     "p": 0.14,
+     "speakers": 102,
+     "speakers_con": 39
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 753,
+     "speakers": 180,
+     "strata": 14,
+     "share_plus": 0.38114209827357237,
+     "beta_camp": 0.0757053004604361,
+     "se_camp": 0.3470018875458937,
+     "beta_post": 0.12161591993969745,
+     "beta_camp_x_post": -0.14112192118310035,
+     "se_camp_x_post": 0.4292801367767214,
+     "beta_camp_post_total": -0.06541662072266426,
+     "se_camp_post_total": 0.3386609352970221,
+     "sigma_speaker": 1.0346099165682208,
+     "converged": true,
+     "r": -0.864095648848937,
+     "p_camp_x_post": 0.7423515677298911
+    },
+    "axis": {
+     "n_pre": 374,
+     "n_post": 379,
+     "pca_var": 0.6930041313171387,
+     "bacc_pre_oof": 0.4836063064442063,
+     "bacc_post": 0.5320218096080165
+    },
+    "perm_pre": {
+     "beta_obs": -0.05581786252265168,
+     "p": 0.903,
+     "speakers": 111,
+     "speakers_con": 41
+    }
+   }
+  },
+  "언론사": {
+   "F1": {
+    "fit": {
+     "n": 525,
+     "speakers": 140,
+     "strata": 9,
+     "share_plus": 0.5028571428571429,
+     "beta_camp": -0.4992715574566794,
+     "se_camp": 0.33601315214629873,
+     "beta_post": -0.5178565957208624,
+     "beta_camp_x_post": 0.9067430406957859,
+     "se_camp_x_post": 0.417197128083917,
+     "beta_camp_post_total": 0.40747148323910654,
+     "se_camp_post_total": 0.31403983903361976,
+     "sigma_speaker": 0.6793527402198324,
+     "converged": true,
+     "r": -0.8161319769842124,
+     "p_camp_x_post": 0.02974899873116862
+    },
+    "axis": {
+     "n_pre": 248,
+     "n_post": 277,
+     "pca_var": 0.6272062063217163,
+     "bacc_pre_oof": 0.47728967527625243,
+     "bacc_post": 0.5634724961648039
+    },
+    "perm_pre": {
+     "beta_obs": -0.35506174193713474,
+     "p": 0.314,
+     "speakers": 87,
+     "speakers_con": 31
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 1101,
+     "speakers": 176,
+     "strata": 9,
+     "share_plus": 0.48047229791099,
+     "beta_camp": -0.5326716848628776,
+     "se_camp": 0.25162700675221245,
+     "beta_post": -0.20083853386295936,
+     "beta_camp_x_post": 0.6847228085646175,
+     "se_camp_x_post": 0.34685681869062984,
+     "beta_camp_post_total": 0.1520511237017399,
+     "se_camp_post_total": 0.29056143600745776,
+     "sigma_speaker": 0.557857744036564,
+     "converged": true,
+     "r": -0.2854499835876981,
+     "p_camp_x_post": 0.04837274545024931
+    },
+    "axis": {
+     "n_pre": 747,
+     "n_post": 354,
+     "pca_var": 0.6011939644813538,
+     "bacc_pre_oof": 0.3882741200703643,
+     "bacc_post": 0.5081405964698722
+    },
+    "perm_pre": {
+     "beta_obs": -0.8989697309392765,
+     "p": 0.051,
+     "speakers": 104,
+     "speakers_con": 39
+    }
+   }
+  },
+  "효력": {
+   "F1": {
+    "fit": {
+     "n": 540,
+     "speakers": 158,
+     "strata": 14,
+     "share_plus": 0.4074074074074074,
+     "beta_camp": 0.4887666604062491,
+     "se_camp": 0.2829463658865307,
+     "beta_post": -0.02662754445783131,
+     "beta_camp_x_post": 0.019657259252457412,
+     "se_camp_x_post": 0.39237031336240114,
+     "beta_camp_post_total": 0.5084239196587065,
+     "se_camp_post_total": 0.304587510325602,
+     "sigma_speaker": 0.25366537796044775,
+     "converged": true,
+     "r": 1.0402180853254575,
+     "p_camp_x_post": 0.9600437019051894
+    },
+    "axis": {
+     "n_pre": 277,
+     "n_post": 263,
+     "pca_var": 0.6236435174942017,
+     "bacc_pre_oof": 0.5564525202520252,
+     "bacc_post": 0.5192753623188406
+    },
+    "perm_pre": {
+     "beta_obs": 0.2758311456603679,
+     "p": 0.311,
+     "speakers": 114,
+     "speakers_con": 46
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 430,
+     "speakers": 143,
+     "strata": 7,
+     "share_plus": 0.4906976744186046,
+     "beta_camp": 0.7044379711827481,
+     "se_camp": 0.47731592593771727,
+     "beta_post": 0.27781965905550643,
+     "beta_camp_x_post": -0.22983794057370335,
+     "se_camp_x_post": 0.5697150243092938,
+     "beta_camp_post_total": 0.47460003060904477,
+     "se_camp_post_total": 0.3985381788699119,
+     "sigma_speaker": 1.0399868341651108,
+     "converged": true,
+     "r": 0.6737286319364549,
+     "p_camp_x_post": 0.686634750395529
+    },
+    "axis": {
+     "n_pre": 148,
+     "n_post": 282,
+     "pca_var": 0.6700507998466492,
+     "bacc_pre_oof": 0.5591517857142857,
+     "bacc_post": 0.5388175574798447
+    },
+    "perm_pre": {
+     "beta_obs": 0.4618268880516622,
+     "p": 0.337,
+     "speakers": 73,
+     "speakers_con": 36
+    }
+   }
+  },
+  "결의": {
+   "F1": {
+    "fit": {
+     "n": 723,
+     "speakers": 160,
+     "strata": 13,
+     "share_plus": 0.47164591977869985,
+     "beta_camp": 0.3422306112061104,
+     "se_camp": 0.26532015859651203,
+     "beta_post": 0.3431119882594726,
+     "beta_camp_x_post": -0.05724722329459116,
+     "se_camp_x_post": 0.3645247844232384,
+     "beta_camp_post_total": 0.2849833879115193,
+     "se_camp_post_total": 0.2841509425153273,
+     "sigma_speaker": 0.44031062284159317,
+     "converged": true,
+     "r": 0.8327232532097671,
+     "p_camp_x_post": 0.875208456740382
+    },
+    "axis": {
+     "n_pre": 417,
+     "n_post": 306,
+     "pca_var": 0.6786780953407288,
+     "bacc_pre_oof": 0.540041336748952,
+     "bacc_post": 0.5326384142173616
+    },
+    "perm_pre": {
+     "beta_obs": 0.3556811380551304,
+     "p": 0.201,
+     "speakers": 114,
+     "speakers_con": 39
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 368,
+     "speakers": 131,
+     "strata": 8,
+     "share_plus": 0.35597826086956524,
+     "beta_camp": -0.0913321100193925,
+     "se_camp": 0.6029135767119395,
+     "beta_post": -1.3969595226820937,
+     "beta_camp_x_post": 1.6932182753489315,
+     "se_camp_x_post": 0.7656708879887786,
+     "beta_camp_post_total": 1.601886165329539,
+     "se_camp_post_total": 0.6531426160784235,
+     "sigma_speaker": 1.681634440339529,
+     "converged": true,
+     "r": -17.539134538656903,
+     "p_camp_x_post": 0.027006914299613164
+    },
+    "axis": {
+     "n_pre": 169,
+     "n_post": 199,
+     "pca_var": 0.6858360767364502,
+     "bacc_pre_oof": 0.5077639751552795,
+     "bacc_post": 0.6598313966735019
+    },
+    "perm_pre": {
+     "beta_obs": -0.08501966473827606,
+     "p": 0.873,
+     "speakers": 79,
+     "speakers_con": 32
+    }
+   }
+  },
+  "무효": {
+   "F1": {
+    "fit": {
+     "n": 494,
+     "speakers": 158,
+     "strata": 14,
+     "share_plus": 0.3866396761133603,
+     "beta_camp": 1.0112863422612834,
+     "se_camp": 0.3572716516233184,
+     "beta_post": 0.08807315832553282,
+     "beta_camp_x_post": 0.36370692378391745,
+     "se_camp_x_post": 0.5032160018167936,
+     "beta_camp_post_total": 1.374993266045201,
+     "se_camp_post_total": 0.40204838129935216,
+     "sigma_speaker": 0.6713634967750577,
+     "converged": true,
+     "r": 1.3596478154452791,
+     "p_camp_x_post": 0.4698242612236704
+    },
+    "axis": {
+     "n_pre": 289,
+     "n_post": 205,
+     "pca_var": 0.6502091884613037,
+     "bacc_pre_oof": 0.6276672694394214,
+     "bacc_post": 0.6232290436835891
+    },
+    "perm_pre": {
+     "beta_obs": 0.9966194660171599,
+     "p": 0.005,
+     "speakers": 108,
+     "speakers_con": 36
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 435,
+     "speakers": 141,
+     "strata": 9,
+     "share_plus": 0.4942528735632184,
+     "beta_camp": 0.1312687330511587,
+     "se_camp": 0.47736229170269834,
+     "beta_post": 0.0024109467735095626,
+     "beta_camp_x_post": -0.8227508234220912,
+     "se_camp_x_post": 0.5655952771174539,
+     "beta_camp_post_total": -0.6914820903709324,
+     "se_camp_post_total": 0.45586782351036653,
+     "sigma_speaker": 1.382298053393904,
+     "converged": true,
+     "r": -5.267683128330679,
+     "p_camp_x_post": 0.14576243322803656
+    },
+    "axis": {
+     "n_pre": 187,
+     "n_post": 248,
+     "pca_var": 0.7033488750457764,
+     "bacc_pre_oof": 0.5178402086296823,
+     "bacc_post": 0.4814814814814815
+    },
+    "perm_pre": {
+     "beta_obs": 0.2078986560483614,
+     "p": 0.661,
+     "speakers": 82,
+     "speakers_con": 34
+    }
+   }
+  },
+  "신뢰도": {
+   "F1": {
+    "fit": {
+     "n": 455,
+     "speakers": 147,
+     "strata": 9,
+     "share_plus": 0.3912087912087912,
+     "beta_camp": 0.17583592713218216,
+     "se_camp": 0.37941110136887174,
+     "beta_post": -0.0766486887664234,
+     "beta_camp_x_post": 0.32914568706578534,
+     "se_camp_x_post": 0.4952243620216327,
+     "beta_camp_post_total": 0.5049816141979675,
+     "se_camp_post_total": 0.38059476878389065,
+     "sigma_speaker": 0.8538700633752568,
+     "converged": true,
+     "r": 2.871890986296303,
+     "p_camp_x_post": 0.5062810794627506
+    },
+    "axis": {
+     "n_pre": 205,
+     "n_post": 250,
+     "pca_var": 0.6774319410324097,
+     "bacc_pre_oof": 0.5254671488848703,
+     "bacc_post": 0.5732062055591467
+    },
+    "perm_pre": {
+     "beta_obs": 0.14610092735394054,
+     "p": 0.679,
+     "speakers": 96,
+     "speakers_con": 41
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 461,
+     "speakers": 158,
+     "strata": 10,
+     "share_plus": 0.49891540130151846,
+     "beta_camp": 0.5153444762200808,
+     "se_camp": 0.4067715439918869,
+     "beta_post": -0.22837767858020772,
+     "beta_camp_x_post": 0.27271672890328785,
+     "se_camp_x_post": 0.5373157300019916,
+     "beta_camp_post_total": 0.7880612051233686,
+     "se_camp_post_total": 0.4030092697239632,
+     "sigma_speaker": 0.9272667460550981,
+     "converged": true,
+     "r": 1.5291930766457318,
+     "p_camp_x_post": 0.6117661822040675
+    },
+    "axis": {
+     "n_pre": 262,
+     "n_post": 199,
+     "pca_var": 0.6746602058410645,
+     "bacc_pre_oof": 0.5800995024875621,
+     "bacc_post": 0.5903225806451613
+    },
+    "perm_pre": {
+     "beta_obs": 0.5234373847511822,
+     "p": 0.182,
+     "speakers": 97,
+     "speakers_con": 29
+    }
+   }
+  },
+  "사무처": {
+   "F1": {
+    "fit": {
+     "n": 406,
+     "speakers": 105,
+     "strata": 4,
+     "share_plus": 0.49507389162561577,
+     "beta_camp": 0.9033395390455112,
+     "se_camp": 0.49489479025030664,
+     "beta_post": 0.4470395349614155,
+     "beta_camp_x_post": -1.1265056253376646,
+     "se_camp_x_post": 0.6123337439125248,
+     "beta_camp_post_total": -0.2231660862921534,
+     "se_camp_post_total": 0.3970350745966887,
+     "sigma_speaker": 0.8796026930420668,
+     "converged": true,
+     "r": -0.24704563084657588,
+     "p_camp_x_post": 0.0658134362640931
+    },
+    "axis": {
+     "n_pre": 158,
+     "n_post": 248,
+     "pca_var": 0.6879503726959229,
+     "bacc_pre_oof": 0.6262096112842381,
+     "bacc_post": 0.4617918313570487
+    },
+    "perm_pre": {
+     "beta_obs": 0.9678934886671874,
+     "p": 0.01,
+     "speakers": 53,
+     "speakers_con": 27
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 503,
+     "speakers": 103,
+     "strata": 3,
+     "share_plus": 0.5248508946322068,
+     "beta_camp": -0.9956148449288148,
+     "se_camp": 0.5029193129425764,
+     "beta_post": 0.060816581367795615,
+     "beta_camp_x_post": 0.5998350210934446,
+     "se_camp_x_post": 0.6672666577532771,
+     "beta_camp_post_total": -0.39577982383537025,
+     "se_camp_post_total": 0.5087394194214894,
+     "sigma_speaker": 1.184612088576937,
+     "converged": true,
+     "r": 0.39752302393971234,
+     "p_camp_x_post": 0.36868275903092607
+    },
+    "axis": {
+     "n_pre": 231,
+     "n_post": 272,
+     "pca_var": 0.6851310729980469,
+     "bacc_pre_oof": 0.37518130539887184,
+     "bacc_post": 0.4512694512694513
+    },
+    "perm_pre": {
+     "beta_obs": -1.0809662413045016,
+     "p": 0.109,
+     "speakers": 62,
+     "speakers_con": 30
+    }
+   }
+  },
+  "지난주": {
+   "F1": {
+    "fit": {
+     "n": 328,
+     "speakers": 144,
+     "strata": 7,
+     "share_plus": 0.47560975609756095,
+     "beta_camp": -0.10215900378339943,
+     "se_camp": 0.3344241974603777,
+     "beta_post": -0.009872824678626943,
+     "beta_camp_x_post": -0.5371768991710004,
+     "se_camp_x_post": 0.4853719886712894,
+     "beta_camp_post_total": -0.6393359029543999,
+     "se_camp_post_total": 0.35421782694821413,
+     "sigma_speaker": 0.0010000000000000002,
+     "converged": true,
+     "r": 6.258243319501617,
+     "p_camp_x_post": 0.2684096487969968
+    },
+    "axis": {
+     "n_pre": 185,
+     "n_post": 143,
+     "pca_var": 0.6836561560630798,
+     "bacc_pre_oof": 0.5000661025912216,
+     "bacc_post": 0.4111545988258317
+    },
+    "perm_pre": {
+     "beta_obs": -0.1021146408237277,
+     "p": 0.755,
+     "speakers": 97,
+     "speakers_con": 40
+    }
+   },
+   "F2": {
+    "fit": {
+     "n": 473,
+     "speakers": 177,
+     "strata": 11,
+     "share_plus": 0.45454545454545453,
+     "beta_camp": 0.6275311541633524,
+     "se_camp": 0.3000987242272222,
+     "beta_post": 0.1515889905016735,
+     "beta_camp_x_post": -0.49142620799417974,
+     "se_camp_x_post": 0.4077914019590153,
+     "beta_camp_post_total": 0.13610494616917262,
+     "se_camp_post_total": 0.2871066416412844,
+     "sigma_speaker": 0.2759066679298192,
+     "converged": true,
+     "r": 0.21688954447310707,
+     "p_camp_x_post": 0.22816773875891616
+    },
+    "axis": {
+     "n_pre": 215,
+     "n_post": 258,
+     "pca_var": 0.6756013631820679,
+     "bacc_pre_oof": 0.5739218805231531,
+     "bacc_post": 0.5108809374346097
+    },
+    "perm_pre": {
+     "beta_obs": 0.6032010692282229,
+     "p": 0.032,
+     "speakers": 110,
+     "speakers_con": 43
+    }
+   }
+  }
+ },
+ "main_table": {
+  "analysis": {
+   "eligible": [
+    "인권",
+    "안보"
+   ],
+   "agree": [
+    "인권"
+   ],
+   "n": 2,
+   "k": 1,
+   "can_reach_alpha": false,
+   "p_binom_one_sided": 0.75
+  },
+  "core": {
+   "eligible": [
+    "인권",
+    "안보"
+   ],
+   "agree": [
+    "인권"
+   ],
+   "n": 2,
+   "k": 1,
+   "can_reach_alpha": false,
+   "p_binom_one_sided": 0.75
+  },
+  "pre_perm_pass": {
+   "F1": {
+    "concept": 7.0,
+    "control": 7.0
+   },
+   "F2": {
+    "concept": 9.0,
+    "control": 9.0
+   }
+  },
+  "share_r_neg": {
+   "F1": {
+    "control": 0.2647058823529412,
+    "identity": 0.16666666666666666,
+    "identity_security": 0.5,
+    "status": 1.0
+   },
+   "F2": {
+    "control": 0.5588235294117647,
+    "identity": 0.25,
+    "identity_security": 0.16666666666666666,
+    "status": 0.8
+   }
+  }
+ },
+ "seconds": 300
+}

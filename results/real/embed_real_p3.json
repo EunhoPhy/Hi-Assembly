@@ -1,0 +1,60 @@
+{
+ "plan": "docs/ANALYSIS_PLAN.md §6.1",
+ "set": "p3",
+ "model": "C:\\InML\\Sillok\\Sillok\\data\\lm\\real\\dapt",
+ "cap_per_camp_month": null,
+ "seed": 20261220,
+ "occurrences": 61118,
+ "spans_not_found": 0,
+ "words": {
+  "공정": {
+   "in_camps": 8156,
+   "sampled": 8156
+  },
+  "불공정": {
+   "in_camps": 1405,
+   "sampled": 1405
+  },
+  "자유": {
+   "in_camps": 4667,
+   "sampled": 4667
+  },
+  "복지": {
+   "in_camps": 6028,
+   "sampled": 6028
+  },
+  "성장": {
+   "in_camps": 8745,
+   "sampled": 8745
+  },
+  "개혁": {
+   "in_camps": 6937,
+   "sampled": 6937
+  },
+  "노동": {
+   "in_camps": 4618,
+   "sampled": 4618
+  },
+  "인권": {
+   "in_camps": 7857,
+   "sampled": 7857
+  },
+  "평등": {
+   "in_camps": 1182,
+   "sampled": 1182
+  },
+  "분배": {
+   "in_camps": 578,
+   "sampled": 578
+  },
+  "규제": {
+   "in_camps": 9217,
+   "sampled": 9217
+  },
+  "민주주의": {
+   "in_camps": 1728,
+   "sampled": 1728
+  }
+ },
+ "seconds": 321
+}
