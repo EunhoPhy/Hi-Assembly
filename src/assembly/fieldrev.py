@@ -3,7 +3,9 @@
 Input: one table of embedded occurrences (scripts/p4_real/embed_real.py) with columns
 word, date, camp ('con'/'dem'), naas_cd (speaker), stratum, pos (index into the token cache ids), and the L1 vectors.
 
-    s = sense_labels(X)                              # unsupervised q = 2 sense basis → s_k = ±1
+    s, info = camp_axis_labels(win, Xwin)            # camp axis learned on the pre window → s_k = ±1 (con-like)
+    fit, info, win = flip_with_axis(win, X)          # the same, then the mixed logistic regression, r_w
+    s = sense_labels(X)                              # unsupervised q = 2 sense basis (first design, superseded)
     fit_flip(df, flip)                               # mixed logistic regression, r_w
     perm_camp_p(df, flip)                            # speaker-block permutation p of the pre-flip camp coefficient
     crossflip_classifier(df, flip, ids)              # P2-비교: train pre, test post
@@ -36,6 +38,55 @@ def sense_labels(X, seed=P.P2_SEED, dim=P.PCA_DIM, n_init=P.GMM_INIT, bic_q=rang
     info = {"share_plus": float(lab.mean()), "bic": bic, "bic_best_q": int(min(bic, key=bic.get)),
             "mean_max_posterior": float(gm.predict_proba(Z).max(1).mean())}
     return np.where(lab == 1, 1, -1), info
+
+
+def camp_axis_labels(d, X, seed=P.P2_SEED, dim=P.PCA_DIM):
+    """Camp axis learned on the pre window (plan §6.1, change log 2026-12-20 '진영 축'); supersedes sense_labels.
+
+    d: window rows (post, camp, naas_cd) and X their L1 vectors, same order. L2-normalise → PCA(dim) fitted on
+    the pre rows → L2 logistic regression con vs dem (C = CLF_C, balanced class weights) in GroupKFold(CLF_FOLDS)
+    by speaker on the pre rows. Pre rows get the decision value of the one fold model that did not see their
+    speaker (out of fold); post rows get the mean decision value of the same fold models, so both windows are
+    scored by models trained on the same amount of data. s = +1 (con-like) if the decision value > 0, else −1.
+    Returns (s, info): info has the pre out-of-fold and post balanced accuracy of s against camp."""
+    from sklearn.decomposition import PCA
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.metrics import balanced_accuracy_score
+    from sklearn.model_selection import GroupKFold
+    X = np.asarray(X, np.float32)
+    X = X / np.maximum(np.linalg.norm(X, axis=1, keepdims=True), 1e-12)
+    is_pre = d.post.to_numpy() == 0
+    y = (d.camp.to_numpy() == "con").astype(int)
+    ypre, spk = y[is_pre], d.naas_cd.to_numpy()[is_pre]
+    if len(set(ypre)) < 2 or len(set(spk)) < P.CLF_FOLDS:
+        raise ValueError("pre window needs both camps and ≥ CLF_FOLDS speakers")
+    pca = PCA(n_components=min(dim, X.shape[1], int(is_pre.sum()) - 1), random_state=seed).fit(X[is_pre])
+    Zpre, Zpost = pca.transform(X[is_pre]), pca.transform(X[~is_pre])
+    f_pre, f_post = np.zeros(len(Zpre)), np.zeros(len(Zpost))
+    for tr, te in GroupKFold(P.CLF_FOLDS).split(Zpre, ypre, spk):
+        if len(set(ypre[tr])) < 2:
+            raise ValueError("a training fold has one camp only")
+        m = LogisticRegression(C=P.CLF_C, class_weight="balanced", max_iter=3000).fit(Zpre[tr], ypre[tr])
+        f_pre[te] = m.decision_function(Zpre[te])
+        if len(Zpost):
+            f_post += m.decision_function(Zpost) / P.CLF_FOLDS
+    f = np.empty(len(d))
+    f[is_pre], f[~is_pre] = f_pre, f_post
+    s = np.where(f > 0, 1, -1)
+    ypost = y[~is_pre]
+    info = {"n_pre": int(is_pre.sum()), "n_post": int((~is_pre).sum()),
+            "pca_var": float(pca.explained_variance_ratio_.sum()),
+            "bacc_pre_oof": float(balanced_accuracy_score(ypre, s[is_pre] > 0)),
+            "bacc_post": (float(balanced_accuracy_score(ypost, s[~is_pre] > 0)) if len(set(ypost)) == 2 else None)}
+    return s, info
+
+
+def flip_with_axis(win, X):
+    """win: window rows (index = row into X). Learn the camp axis on win, then fit_flip. Returns (fit, axis info,
+    win with s)."""
+    s, info = camp_axis_labels(win, X[win.index.to_numpy()])
+    win = win.assign(s=s)
+    return fit_flip(win), info, win
 
 
 # ------------------------------------------------------------------ regression

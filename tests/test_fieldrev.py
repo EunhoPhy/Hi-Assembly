@@ -97,3 +97,39 @@ def test_holm():
 
 def test_placebo_dates_follow_plan():
     assert len(P.placebo_dates()) == 38 and len(P.placebo_dates(P.F1_DATA_END)) == 25
+
+
+# ------------------------------------------------------------------ camp axis (plan §6.1, change log '진영 축')
+def test_camp_axis_sign_follows_reversal():
+    for reverse, sign in ((True, -1), (False, 1)):
+        d, X, _ = simulate(reverse=reverse, seed=6)
+        fit, info, win = FR.flip_with_axis(FR.window_rows(d, "2017-05-10"), X)
+        assert info["bacc_pre_oof"] > 0.6
+        assert fit["beta_camp"] > 0                       # s = +1 means con-like: the sign is identified
+        assert np.sign(fit["r"]) == sign, fit
+        assert (info["bacc_post"] < 0.5) == reverse
+        assert FR.perm_camp_p(win[win.post == 0], n_perm=199)["p"] < 0.05
+
+
+def test_camp_axis_does_not_learn_speaker_identity():
+    """Each speaker has its own embedding centre but camp carries no signal: grouped folds must keep the
+    out-of-fold accuracy near 0.5 (row-level folds would read the speaker and score high)."""
+    rng = np.random.default_rng(7)
+    d, _, _ = simulate(reverse=False, seed=7)
+    spk = d.naas_cd.str[1:].astype(int).to_numpy()
+    X = rng.normal(0, 1.5, (spk.max() + 1, 32))[spk] + rng.normal(0, 0.5, (len(d), 32))
+    win = FR.window_rows(d, "2017-05-10")
+    s, info = FR.camp_axis_labels(win, X[win.index.to_numpy()])
+    assert abs(info["bacc_pre_oof"] - 0.5) < 0.1, info
+    pre = win.assign(s=s)
+    assert FR.perm_camp_p(pre[pre.post == 0], n_perm=199)["p"] > 0.01
+
+
+def test_camp_axis_rejects_one_camp_window():
+    d, X, _ = simulate(reverse=False, seed=8)
+    win = FR.window_rows(d[d.camp == "con"], "2017-05-10")
+    try:
+        FR.camp_axis_labels(win, X[win.index.to_numpy()])
+    except ValueError:
+        return
+    raise AssertionError("expected ValueError")

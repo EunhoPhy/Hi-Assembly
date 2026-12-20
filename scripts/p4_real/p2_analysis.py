@@ -5,8 +5,9 @@ Main environment (ml_1.0), external terminal (loads the embeddings, the token-ca
     python scripts/p4_real/p2_analysis.py --phase F1 [--workers 8]          # exploratory, data before 2021-05-10
     python scripts/p4_real/p2_analysis.py --phase F2 --once [--workers 8]   # the F2 test: run ONCE (tag F2-test)
 
-Needs scripts/p4_real/embed_real.py first. The sense basis (q = 2 Gaussian mixture per word, no camp or time
-labels) is fitted on all occurrences once and cached in data/lm/real/senses.csv.gz; both phases use the same one.
+Needs scripts/p4_real/embed_real.py first. s_k = ±1 comes from a camp axis learned per word on the pre rows of
+each window (real flip, S3, every placebo date) from the L1 vectors: PCA 20 → logistic regression, out of fold by
+speaker (src/assembly/fieldrev.py camp_axis_labels; plan §6.1, change log 2026-12-20 '진영 축').
 
 F1 → results/real/p2_F1.json: per word r_F1, mixed-model coefficients, pre-flip camp permutation p, cross-flip
      classifier, S3 (impeachment period dropped), placebo flips 2018-05 … 2020-05, M2 vs L1 rank agreement.
@@ -35,12 +36,7 @@ RES = ROOT / "results" / "real"
 STATUS_LIKE = {"status"}
 IDENTITY_LIKE = {"identity", "identity_security"}
 
-_ids = None
-
-
-def _init():
-    global _ids
-    _ids = np.load(ROOT / "data" / "tokens" / "ids.npy", mmap_mode="r")
+_ids = _X = None
 
 
 def classes():
@@ -50,57 +46,40 @@ def classes():
     return cls, set(g["core"])
 
 
-# ------------------------------------------------------------------ sense basis (cached)
-def _senses(args):
-    w, idx, X = args
-    s, info = FR.sense_labels(X)
-    return w, idx, s, info
-
-
-def senses(occ, workers):
-    f, fi = REAL / "senses.csv.gz", REAL / "senses_info.json"
-    if f.exists():
-        s = pd.read_csv(f)
-        assert len(s) == len(occ) and (s.word.to_numpy() == occ.word.to_numpy()).all()
-        return s.s.to_numpy(), json.loads(fi.read_text(encoding="utf-8"))
-    X = np.load(REAL / "emb_last.npy", mmap_mode="r")
-    jobs = ((w, idx, np.asarray(X[idx])) for w, idx in occ.groupby("word", sort=False).indices.items())
-    s = np.zeros(len(occ), dtype=int)
-    info = {}
-    with Pool(workers) as pool:
-        for w, idx, sw, inf in pool.imap(_senses, jobs):
-            s[idx] = sw
-            info[w] = inf
-            print(f"  sense basis {w}: share(+1) {inf['share_plus']:.2f}, BIC best q {inf['bic_best_q']}", flush=True)
-    pd.DataFrame({"word": occ.word, "s": s}).to_csv(f, index=False)
-    fi.write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
-    return s, info
-
-
 # ------------------------------------------------------------------ per word
+def _init():
+    global _ids, _X
+    _ids = np.load(ROOT / "data" / "tokens" / "ids.npy", mmap_mode="r")
+    _X = np.load(REAL / "emb_last.npy", mmap_mode="r")
+
+
 def _word(args):
+    """The camp axis is learned on each window's pre rows (real flip, S3 and every placebo date separately)."""
     w, d, flip, placebos = args
+    X = np.asarray(_X[d.xrow.to_numpy()])                       # d.index = row into X
     out = {"word": w}
     win = FR.window_rows(d, P.FLIPS[flip])
     try:
-        out["fit"] = FR.fit_flip(win)
+        out["fit"], out["axis"], win = FR.flip_with_axis(win, X)
+        out["perm_pre"] = FR.perm_camp_p(win[win.post == 0])
     except Exception as e:                                      # recorded, never silently dropped
-        out["fit"] = {"error": repr(e)}
-    out["perm_pre"] = FR.perm_camp_p(win[win.post == 0])
+        out["fit"] = out["axis"] = {"error": repr(e)}
+        out["perm_pre"] = {"p": float("nan"), "error": repr(e)}
     try:
         out["classifier"] = FR.crossflip_classifier(win, _ids)
     except Exception as e:
         out["classifier"] = {"error": repr(e)}
     if flip == "F1":                                            # S3: impeachment-to-flip period dropped
-        s3 = win[~((win.date >= P.IMPEACHMENT[0]) & (win.date < P.FLIPS["F1"]))]
+        s3 = FR.window_rows(d, P.FLIPS[flip])
+        s3 = s3[~((s3.date >= P.IMPEACHMENT[0]) & (s3.date < P.FLIPS["F1"]))]
         try:
-            out["fit_S3"] = FR.fit_flip(s3)
+            out["fit_S3"], out["axis_S3"], _ = FR.flip_with_axis(s3, X)
         except Exception as e:
             out["fit_S3"] = {"error": repr(e)}
     out["placebo_r"] = {}
     for date in placebos:
         try:
-            out["placebo_r"][date] = FR.fit_flip(FR.window_rows(d, date))["r"]
+            out["placebo_r"][date] = FR.flip_with_axis(FR.window_rows(d, date), X)[0]["r"]
         except Exception:
             out["placebo_r"][date] = None
     return out
@@ -223,9 +202,8 @@ def main():
             sys.exit("run --phase F1 first")
     cls, core = classes()
     occ = pd.read_csv(REAL / "occ.csv.gz", dtype={"naas_cd": str})
-    s, sinfo = senses(occ, a.workers)
-    occ["s"] = s
-    print(f"{len(occ):,} occurrences, sense basis ready; {time.time() - t0:.0f}s", flush=True)
+    occ["xrow"] = np.arange(len(occ))                           # row into emb_last.npy
+    print(f"{len(occ):,} occurrences; {time.time() - t0:.0f}s", flush=True)
 
     until = P.F1_DATA_END if a.phase == "F1" else None
     data = occ if until is None else occ[occ.date < until]
@@ -239,6 +217,7 @@ def main():
             f = r["fit"]
             print(f"  {r['word']:<6} {cls[r['word']]:<17} r={f.get('r', float('nan')):+.2f} "
                   f"β_camp={f.get('beta_camp', float('nan')):+.2f} perm p={r['perm_pre']['p']:.3f} "
+                  f"axis bacc {r['axis'].get('bacc_pre_oof', float('nan')):.2f} → {r['axis'].get('bacc_post') or float('nan'):.2f} "
                   f"clf cv {r['classifier'].get('cv_pre', float('nan')):.2f} → post {r['classifier'].get('post', float('nan')):.2f}"
                   f"; {time.time() - t0:.0f}s", flush=True)
     concepts = {w for w in wlist if cls[w] != "control"}
@@ -250,7 +229,7 @@ def main():
             per[w]["fit"]["p_camp_x_post_holm_class"] = None if np.isnan(p) else float(p)
     res = {"phase": a.phase, "plan": "docs/ANALYSIS_PLAN.md §6 P2, §6.1", "data_before": until,
            "confirmatory": a.phase == "F2", "placebo_dates": placebos, "classes": cls, "core": sorted(core),
-           "sense_basis": sinfo, "words": per, "r_sign_summary": summary(per, cls, placebos)}
+           "sense_basis": "camp axis learned on each window's pre rows (plan §6.1)", "words": per, "r_sign_summary": summary(per, cls, placebos)}
     print("rank agreement M2 vs L1 …", flush=True)
     res["rank_agreement"] = rank_agreement(occ if until is None else occ[occ.date < until], a.phase, wlist, concepts, until)
     if a.phase == "F2":
