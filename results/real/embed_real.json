@@ -1,0 +1,239 @@
+{
+ "plan": "docs/ANALYSIS_PLAN.md §6.1",
+ "model": "C:\\InML\\Sillok\\Sillok\\data\\lm\\real\\dapt",
+ "cap_per_camp_month": 150,
+ "seed": 20261220,
+ "occurrences": 464155,
+ "spans_not_found": 31,
+ "words": {
+  "책임": {
+   "con_dem": 43059,
+   "sampled": 20705
+  },
+  "민생": {
+   "con_dem": 5127,
+   "sampled": 4968
+  },
+  "견제": {
+   "con_dem": 3399,
+   "sampled": 3399
+  },
+  "협치": {
+   "con_dem": 1736,
+   "sampled": 1736
+  },
+  "정쟁": {
+   "con_dem": 2463,
+   "sampled": 2463
+  },
+  "공정": {
+   "con_dem": 21971,
+   "sampled": 14506
+  },
+  "불공정": {
+   "con_dem": 3539,
+   "sampled": 3508
+  },
+  "자유": {
+   "con_dem": 14986,
+   "sampled": 12135
+  },
+  "복지": {
+   "con_dem": 18473,
+   "sampled": 12917
+  },
+  "성장": {
+   "con_dem": 18074,
+   "sampled": 11686
+  },
+  "개혁": {
+   "con_dem": 18938,
+   "sampled": 13840
+  },
+  "노동": {
+   "con_dem": 14734,
+   "sampled": 11380
+  },
+  "인권": {
+   "con_dem": 19131,
+   "sampled": 12233
+  },
+  "평등": {
+   "con_dem": 2992,
+   "sampled": 2992
+  },
+  "분배": {
+   "con_dem": 1466,
+   "sampled": 1466
+  },
+  "규제": {
+   "con_dem": 25154,
+   "sampled": 16628
+  },
+  "민주주의": {
+   "con_dem": 6521,
+   "sampled": 5869
+  },
+  "안보": {
+   "con_dem": 12040,
+   "sampled": 10388
+  },
+  "평화": {
+   "con_dem": 8495,
+   "sampled": 7356
+  },
+  "동맹": {
+   "con_dem": 3862,
+   "sampled": 3829
+  },
+  "국방": {
+   "con_dem": 8694,
+   "sampled": 8088
+  },
+  "북한": {
+   "con_dem": 43909,
+   "sampled": 17556
+  },
+  "도발": {
+   "con_dem": 2902,
+   "sampled": 2900
+  },
+  "예산": {
+   "con_dem": 155554,
+   "sampled": 22009
+  },
+  "도로": {
+   "con_dem": 13087,
+   "sampled": 8768
+  },
+  "교육": {
+   "con_dem": 55233,
+   "sampled": 19847
+  },
+  "통계": {
+   "con_dem": 19064,
+   "sampled": 10862
+  },
+  "대상": {
+   "con_dem": 36202,
+   "sampled": 18868
+  },
+  "사례": {
+   "con_dem": 28789,
+   "sampled": 16109
+  },
+  "기존": {
+   "con_dem": 21364,
+   "sampled": 15043
+  },
+  "대부분": {
+   "con_dem": 17242,
+   "sampled": 12331
+  },
+  "개정안": {
+   "con_dem": 16561,
+   "sampled": 14102
+  },
+  "찬성": {
+   "con_dem": 11264,
+   "sampled": 10766
+  },
+  "형태": {
+   "con_dem": 13972,
+   "sampled": 11943
+  },
+  "시기": {
+   "con_dem": 13487,
+   "sampled": 11401
+  },
+  "외국": {
+   "con_dem": 10651,
+   "sampled": 8678
+  },
+  "기사": {
+   "con_dem": 10388,
+   "sampled": 8440
+  },
+  "등급": {
+   "con_dem": 7843,
+   "sampled": 5669
+  },
+  "해수부": {
+   "con_dem": 7276,
+   "sampled": 6576
+  },
+  "특혜": {
+   "con_dem": 5843,
+   "sampled": 5371
+  },
+  "미만": {
+   "con_dem": 5634,
+   "sampled": 5431
+  },
+  "문건": {
+   "con_dem": 5443,
+   "sampled": 4740
+  },
+  "해경": {
+   "con_dem": 4942,
+   "sampled": 4013
+  },
+  "결의안": {
+   "con_dem": 4466,
+   "sampled": 4405
+  },
+  "특성": {
+   "con_dem": 4510,
+   "sampled": 4349
+  },
+  "위주": {
+   "con_dem": 4186,
+   "sampled": 4147
+  },
+  "장소": {
+   "con_dem": 4362,
+   "sampled": 4351
+  },
+  "모델": {
+   "con_dem": 4034,
+   "sampled": 3812
+  },
+  "모양": {
+   "con_dem": 3363,
+   "sampled": 3363
+  },
+  "단서": {
+   "con_dem": 2821,
+   "sampled": 2821
+  },
+  "언론사": {
+   "con_dem": 2737,
+   "sampled": 2737
+  },
+  "효력": {
+   "con_dem": 2108,
+   "sampled": 2108
+  },
+  "결의": {
+   "con_dem": 1849,
+   "sampled": 1849
+  },
+  "무효": {
+   "con_dem": 1881,
+   "sampled": 1881
+  },
+  "신뢰도": {
+   "con_dem": 1704,
+   "sampled": 1704
+  },
+  "사무처": {
+   "con_dem": 1665,
+   "sampled": 1665
+  },
+  "지난주": {
+   "con_dem": 1479,
+   "sampled": 1479
+  }
+ },
+ "seconds": 1900
+}
