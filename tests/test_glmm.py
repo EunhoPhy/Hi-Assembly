@@ -64,3 +64,38 @@ def test_separated_stratum_stays_finite():
     y[:15] = 1                                            # a stratum where every outcome is 1
     m = RandomInterceptLogit().fit(np.c_[X, extra], y, g)
     assert np.all(np.isfinite(m.coef_)) and abs(m.coef_[-1]) < 20
+
+
+def test_optimum_is_stationary_and_fixed_node_gradient_close():
+    """At the fit the adaptive-quadrature objective is flat; the closed-form fixed-node gradient is close to the
+    numerical one for 7 nodes (it ignores how the nodes move, which matters only at the quadrature-error level)."""
+    X, y, g = simulate(G=60, per=15, seed=6)
+    m = RandomInterceptLogit().fit(X, y, g)
+    assert np.max(np.abs(m._num_grad(m.theta_))) < 1e-3
+    t = m.theta_ + 0.1
+    _, grad = m._adaptive(t)
+    assert np.allclose(grad, m._num_grad(t), rtol=1e-2, atol=1e-2)
+
+
+def test_sparse_unbalanced_data_does_not_diverge():
+    """Few usages per speaker, one outcome dominant (the 단서 case of the first F1 run)."""
+    X, y, g = simulate(G=150, per=3, beta=(1.8, 0.2, 0.1, -0.2), sigma=0.3, seed=7)
+    m = RandomInterceptLogit().fit(X, y, g)
+    assert m.converged and np.all(np.abs(m.coef_) < 5) and m.sigma_ < 5
+
+
+def test_modes_converge_for_one_sided_groups():
+    """Groups with a few all-1 outcomes and a large intercept: the mode search must not oscillate."""
+    rng = np.random.default_rng(8)
+    g = np.repeat(np.arange(40), 3)
+    y = np.ones(len(g))
+    y[rng.choice(len(g), 10, replace=False)] = 0
+    m = RandomInterceptLogit()
+    m.X, m.y = np.ones((len(g), 1)), y
+    m.levels, m.g = np.unique(g, return_inverse=True)
+    m.G = len(m.levels)
+    eta = np.full(len(g), 3.5)
+    b, _ = m._modes(eta, 2.12, np.zeros(m.G))
+    mu = 1 / (1 + np.exp(-(eta + b[m.g])))
+    grad = np.bincount(m.g, y - mu, m.G) - b / 2.12 ** 2
+    assert np.max(np.abs(grad)) < 1e-8
