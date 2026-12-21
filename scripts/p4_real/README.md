@@ -21,6 +21,9 @@ python scripts/p4_real/p2_sensitivity.py --s2                           # 민감
 bash scripts/p4_real/run_real_extra.sh                                  # (외부, GPU) P3·S1용 출현 임베딩 → data/lm/real/{p3,wide}/
 python scripts/p4_real/p3_events.py                                     # P3 사건 대칭 → results/real/p3_events.json
 python scripts/p4_real/p2_sensitivity.py --s1                           # 민감도 S1 → results/real/p2_sens_S1.json
+python scripts/p4_real/p3_events.py --variant volume                    # P3 사후 변형(E3 사건 전 창을 발언량으로 맞춤)
+python scripts/p4_real/coupling_test.py                                 # 결합 항(계획 8.1절) → results/real/coupling.json
+python scripts/p4_real/coupling_reliability.py                          # 분기별 m_s 반분 신뢰도(사후 진단)
 ```
 
 | 파일 | 내용 |
@@ -32,6 +35,7 @@ python scripts/p4_real/p2_sensitivity.py --s1                           # 민감
 | `p4_shape.py` | P4: 분기별 m_s, 상수·계단·지연 계단 BIC |
 | `p2_sensitivity.py` | 민감도 S1(넓은 진영), S2(당적 변경 의원 제외): 실제 교체 적합과 주 검정 표 |
 | `p3_events.py` | P3: E2·E3 앞뒤 Δm_s, 거울상 TOST |
+| `coupling_test.py`, `coupling_reliability.py` | 진영 단위 결합 λ = J + K(`src/assembly/coupling.py`)와 그 식별 가능성 진단 |
 | `run_real_extra.sh` | `embed_real.py --set p3`, `--set wide`를 묶은 외부 실행 스크립트 |
 
 `data/lm/real/`(가중치, 임베딩)은 커밋하지 않는다.

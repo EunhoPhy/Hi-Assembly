@@ -1,0 +1,433 @@
+{
+ "plan": "docs/ANALYSIS_PLAN.md §8.1, post-hoc diagnostic",
+ "words": {
+  "책임": {
+   "class": "status",
+   "split_half_r": 0.2726267563968851,
+   "reliability": 0.42844731187132595,
+   "lambda_upper": 0.2574450879262361,
+   "lambda_upper_corrected": 0.6008792231693443
+  },
+  "민생": {
+   "class": "status",
+   "split_half_r": 0.18618982836202147,
+   "reliability": 0.313929227700639,
+   "lambda_upper": -0.15958766162580512,
+   "lambda_upper_corrected": -0.5083555385865088
+  },
+  "견제": {
+   "class": "status",
+   "split_half_r": 0.30574584934705673,
+   "reliability": 0.4683083610795258,
+   "lambda_upper": 0.2917713032668431,
+   "lambda_upper_corrected": 0.6230324451057493
+  },
+  "협치": {
+   "class": "status",
+   "split_half_r": 0.08647528358499257,
+   "reliability": 0.1591849992199621,
+   "lambda_upper": 0.19650907367842455,
+   "lambda_upper_corrected": null
+  },
+  "정쟁": {
+   "class": "status",
+   "split_half_r": -0.140899308151773,
+   "reliability": -0.32801581814268865,
+   "lambda_upper": 0.2635224903721483,
+   "lambda_upper_corrected": null
+  },
+  "공정": {
+   "class": "identity",
+   "split_half_r": 0.19410217461459087,
+   "reliability": 0.32510145068153723,
+   "lambda_upper": 0.6464047880568053,
+   "lambda_upper_corrected": 1.9883171443919834
+  },
+  "불공정": {
+   "class": "identity",
+   "split_half_r": 0.29200896370158097,
+   "reliability": 0.4520231235315595,
+   "lambda_upper": 0.25261454825229585,
+   "lambda_upper_corrected": 0.5588531539684799
+  },
+  "자유": {
+   "class": "identity",
+   "split_half_r": 0.020039910999689,
+   "reliability": 0.03929240568645771,
+   "lambda_upper": 0.12475400677860872,
+   "lambda_upper_corrected": null
+  },
+  "복지": {
+   "class": "identity",
+   "split_half_r": 0.012792338150168513,
+   "reliability": 0.02526152236406783,
+   "lambda_upper": 0.13168591021573256,
+   "lambda_upper_corrected": null
+  },
+  "성장": {
+   "class": "identity",
+   "split_half_r": 0.5228413177434618,
+   "reliability": 0.6866655266724773,
+   "lambda_upper": 0.34070525987634437,
+   "lambda_upper_corrected": 0.49617353229799244
+  },
+  "개혁": {
+   "class": "identity",
+   "split_half_r": 0.24840015333433985,
+   "reliability": 0.39794957197159947,
+   "lambda_upper": -0.08915431124916007,
+   "lambda_upper_corrected": -0.2240341930950054
+  },
+  "노동": {
+   "class": "identity",
+   "split_half_r": 0.2409200403478581,
+   "reliability": 0.388292609538843,
+   "lambda_upper": 0.4200955435866258,
+   "lambda_upper_corrected": 1.0819045566835632
+  },
+  "인권": {
+   "class": "identity",
+   "split_half_r": -0.2629451794907908,
+   "reliability": -0.7135023669179177,
+   "lambda_upper": 0.23415928632083555,
+   "lambda_upper_corrected": null
+  },
+  "평등": {
+   "class": "identity",
+   "split_half_r": 0.2883835330946772,
+   "reliability": 0.44766721350743194,
+   "lambda_upper": 0.310737052674759,
+   "lambda_upper_corrected": 0.6941251074434566
+  },
+  "분배": {
+   "class": "identity",
+   "split_half_r": -0.011150775599716948,
+   "reliability": -0.022553035032170182,
+   "lambda_upper": 0.5896258549030309,
+   "lambda_upper_corrected": null
+  },
+  "규제": {
+   "class": "identity",
+   "split_half_r": 0.03482861174897518,
+   "reliability": 0.06731281171306419,
+   "lambda_upper": 0.2944700846702394,
+   "lambda_upper_corrected": null
+  },
+  "민주주의": {
+   "class": "identity",
+   "split_half_r": 0.02239235777004427,
+   "reliability": 0.043803844189298495,
+   "lambda_upper": 0.5686130912362447,
+   "lambda_upper_corrected": null
+  },
+  "안보": {
+   "class": "identity_security",
+   "split_half_r": 0.016371176597364197,
+   "reliability": 0.032214956453550915,
+   "lambda_upper": 0.14234880506118822,
+   "lambda_upper_corrected": null
+  },
+  "평화": {
+   "class": "identity_security",
+   "split_half_r": 0.18487495823673303,
+   "reliability": 0.3120581744960733,
+   "lambda_upper": 0.09296871516327676,
+   "lambda_upper_corrected": 0.2979211017734342
+  },
+  "동맹": {
+   "class": "identity_security",
+   "split_half_r": 0.13641144298774094,
+   "reliability": 0.24007403978457206,
+   "lambda_upper": 0.27836554139882913,
+   "lambda_upper_corrected": null
+  },
+  "국방": {
+   "class": "identity_security",
+   "split_half_r": 0.03273995048784902,
+   "reliability": 0.06340405534303814,
+   "lambda_upper": 0.2023581386679909,
+   "lambda_upper_corrected": null
+  },
+  "북한": {
+   "class": "identity_security",
+   "split_half_r": 0.476391439826857,
+   "reliability": 0.6453457084290946,
+   "lambda_upper": 0.16104610658593477,
+   "lambda_upper_corrected": 0.2495501317858833
+  },
+  "도발": {
+   "class": "identity_security",
+   "split_half_r": 0.06661926126596725,
+   "reliability": 0.1249166664905283,
+   "lambda_upper": 0.2746232597565902,
+   "lambda_upper_corrected": null
+  },
+  "예산": {
+   "class": "control",
+   "split_half_r": 0.05823578793265224,
+   "reliability": 0.11006202700141238,
+   "lambda_upper": 0.4118135888875582,
+   "lambda_upper_corrected": null
+  },
+  "도로": {
+   "class": "control",
+   "split_half_r": -0.03655218742430161,
+   "reliability": -0.07587787723879375,
+   "lambda_upper": -0.1857225784568369,
+   "lambda_upper_corrected": null
+  },
+  "교육": {
+   "class": "control",
+   "split_half_r": -0.13642790569716606,
+   "reliability": -0.3159618208999794,
+   "lambda_upper": 0.30661857800695,
+   "lambda_upper_corrected": null
+  },
+  "통계": {
+   "class": "control",
+   "split_half_r": 0.4920102338629967,
+   "reliability": 0.659526620791497,
+   "lambda_upper": 0.5134231689981452,
+   "lambda_upper_corrected": 0.7784722448079302
+  },
+  "대상": {
+   "class": "control",
+   "split_half_r": -0.006598301821257008,
+   "reliability": -0.01328425718086456,
+   "lambda_upper": 0.37963657999095274,
+   "lambda_upper_corrected": null
+  },
+  "사례": {
+   "class": "control",
+   "split_half_r": 0.20031021842500413,
+   "reliability": 0.3337640809020899,
+   "lambda_upper": -0.07296505488506946,
+   "lambda_upper_corrected": -0.21861266403461146
+  },
+  "기존": {
+   "class": "control",
+   "split_half_r": -0.17205851767643474,
+   "reliability": -0.4156296582545023,
+   "lambda_upper": -0.0017653612421298925,
+   "lambda_upper_corrected": null
+  },
+  "대부분": {
+   "class": "control",
+   "split_half_r": -0.09379176725971963,
+   "reliability": -0.20699826788397846,
+   "lambda_upper": -0.02014862128209982,
+   "lambda_upper_corrected": null
+  },
+  "개정안": {
+   "class": "control",
+   "split_half_r": 0.23004974703254147,
+   "reliability": 0.3740495009856791,
+   "lambda_upper": 0.19727464234709025,
+   "lambda_upper_corrected": 0.5274025010787092
+  },
+  "찬성": {
+   "class": "control",
+   "split_half_r": -0.1720436566128033,
+   "reliability": -0.4155862998982942,
+   "lambda_upper": -0.21163935294654215,
+   "lambda_upper_corrected": null
+  },
+  "형태": {
+   "class": "control",
+   "split_half_r": 0.19677991165965728,
+   "reliability": 0.32884895500421457,
+   "lambda_upper": 0.10377376693883211,
+   "lambda_upper_corrected": 0.3155666617140448
+  },
+  "시기": {
+   "class": "control",
+   "split_half_r": 0.46249409253525914,
+   "reliability": 0.632473108638022,
+   "lambda_upper": 0.34562566445081355,
+   "lambda_upper_corrected": 0.5464669718449999
+  },
+  "외국": {
+   "class": "control",
+   "split_half_r": -0.07607008402731871,
+   "reliability": -0.1646663512291076,
+   "lambda_upper": 0.22943041375341255,
+   "lambda_upper_corrected": null
+  },
+  "기사": {
+   "class": "control",
+   "split_half_r": 0.2868143000144231,
+   "reliability": 0.4457741882588783,
+   "lambda_upper": 0.2847145147356934,
+   "lambda_upper_corrected": 0.6386967263576703
+  },
+  "등급": {
+   "class": "control",
+   "split_half_r": -0.22114051943386817,
+   "reliability": -0.5678572963460036,
+   "lambda_upper": -0.33599269714517493,
+   "lambda_upper_corrected": null
+  },
+  "해수부": {
+   "class": "control",
+   "split_half_r": -0.10702025488958214,
+   "reliability": -0.2396924576970085,
+   "lambda_upper": 0.35535945553210313,
+   "lambda_upper_corrected": null
+  },
+  "특혜": {
+   "class": "control",
+   "split_half_r": 0.14514136451134058,
+   "reliability": 0.2534907374920928,
+   "lambda_upper": 0.26543399202344753,
+   "lambda_upper_corrected": null
+  },
+  "미만": {
+   "class": "control",
+   "split_half_r": 0.13892529465132272,
+   "reliability": 0.243958572706657,
+   "lambda_upper": 0.05441468129101282,
+   "lambda_upper_corrected": null
+  },
+  "문건": {
+   "class": "control",
+   "split_half_r": -0.1334071832070486,
+   "reliability": -0.3078889661254199,
+   "lambda_upper": 0.08643500634937648,
+   "lambda_upper_corrected": null
+  },
+  "해경": {
+   "class": "control",
+   "split_half_r": -0.1406562333130444,
+   "reliability": -0.3273573132561816,
+   "lambda_upper": 0.12793257062528265,
+   "lambda_upper_corrected": null
+  },
+  "결의안": {
+   "class": "control",
+   "split_half_r": 0.08950507279083332,
+   "reliability": 0.1643040955496621,
+   "lambda_upper": 0.23839368812953635,
+   "lambda_upper_corrected": null
+  },
+  "특성": {
+   "class": "control",
+   "split_half_r": -0.18191121330137616,
+   "reliability": -0.4447224219646725,
+   "lambda_upper": 0.36874028576672935,
+   "lambda_upper_corrected": null
+  },
+  "위주": {
+   "class": "control",
+   "split_half_r": -0.07181942681023702,
+   "reliability": -0.15475313507893,
+   "lambda_upper": 0.179700631351858,
+   "lambda_upper_corrected": null
+  },
+  "장소": {
+   "class": "control",
+   "split_half_r": 0.024354360767990357,
+   "reliability": 0.047550655712015784,
+   "lambda_upper": 0.07433504191294632,
+   "lambda_upper_corrected": null
+  },
+  "모델": {
+   "class": "control",
+   "split_half_r": -0.27631485350234736,
+   "reliability": -0.7636327893134218,
+   "lambda_upper": 0.10309712917922328,
+   "lambda_upper_corrected": null
+  },
+  "모양": {
+   "class": "control",
+   "split_half_r": 0.0695416387712406,
+   "reliability": 0.13004007745062565,
+   "lambda_upper": 0.10751554678636667,
+   "lambda_upper_corrected": null
+  },
+  "단서": {
+   "class": "control",
+   "split_half_r": -0.12348183040024441,
+   "reliability": -0.28175532392358715,
+   "lambda_upper": -0.003543606719396769,
+   "lambda_upper_corrected": null
+  },
+  "언론사": {
+   "class": "control",
+   "split_half_r": 0.3880666465711051,
+   "reliability": 0.5591469941731303,
+   "lambda_upper": -0.053203999310615924,
+   "lambda_upper_corrected": -0.09515207962316653
+  },
+  "효력": {
+   "class": "control",
+   "split_half_r": 0.2597512222381246,
+   "reliability": 0.4123849497468875,
+   "lambda_upper": -0.009919347339299334,
+   "lambda_upper_corrected": -0.02405361142638111
+  },
+  "결의": {
+   "class": "control",
+   "split_half_r": -0.04200614128206075,
+   "reliability": -0.0876960554596385,
+   "lambda_upper": 0.07710520375422364,
+   "lambda_upper_corrected": null
+  },
+  "무효": {
+   "class": "control",
+   "split_half_r": 0.10068546301523378,
+   "reliability": 0.18295047295239922,
+   "lambda_upper": 0.40505205197801153,
+   "lambda_upper_corrected": null
+  },
+  "신뢰도": {
+   "class": "control",
+   "split_half_r": 0.024366104199689563,
+   "reliability": 0.04757303877938476,
+   "lambda_upper": 0.5193536697919521,
+   "lambda_upper_corrected": null
+  },
+  "사무처": {
+   "class": "control",
+   "split_half_r": 0.0862105996393546,
+   "reliability": 0.15873643595077858,
+   "lambda_upper": 0.26521445435878455,
+   "lambda_upper_corrected": null
+  },
+  "지난주": {
+   "class": "control",
+   "split_half_r": -0.043123889426409115,
+   "reliability": -0.09013473938764942,
+   "lambda_upper": 0.05729841568724581,
+   "lambda_upper_corrected": null
+  }
+ },
+ "summary": {
+  "median_reliability": 0.11006202700141238,
+  "reliability_ge_0.5": [
+   "성장",
+   "북한",
+   "통계",
+   "시기",
+   "언론사"
+  ],
+  "corrected_upper_below_1": [
+   "책임",
+   "민생",
+   "견제",
+   "불공정",
+   "성장",
+   "개혁",
+   "평등",
+   "평화",
+   "북한",
+   "통계",
+   "사례",
+   "개정안",
+   "형태",
+   "시기",
+   "기사",
+   "언론사",
+   "효력"
+  ]
+ }
+}
