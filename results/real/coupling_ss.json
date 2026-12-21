@@ -1,0 +1,1886 @@
+{
+ "plan": "docs/ANALYSIS_PLAN.md §8.2 (exploratory)",
+ "words": {
+  "책임": {
+   "class": "status",
+   "axis_bacc_oof": 0.5323185830920364,
+   "B_pm1": {
+    "phi": 0.425,
+    "phi_ci95": [
+     -0.5,
+     0.725
+    ],
+    "ci_at_bound": false,
+    "loglik": 45.51961231433241,
+    "p_phi0": 0.4804020070719415,
+    "quarters_observed": 33,
+    "quarters_span": 33,
+    "median_noise_sd": 0.05771592543954207,
+    "sd_m": 0.09029428259038615
+   },
+   "C_cont": {
+    "phi": 0.575,
+    "phi_ci95": [
+     -0.1,
+     0.75
+    ],
+    "ci_at_bound": false,
+    "loglik": 90.62406182334924,
+    "p_phi0": 0.06953199530806108,
+    "quarters_observed": 33,
+    "quarters_span": 33,
+    "median_noise_sd": 0.014680725865863154,
+    "sd_m": 0.025634320239659107
+   }
+  },
+  "민생": {
+   "class": "status",
+   "axis_bacc_oof": 0.5452235772357723,
+   "B_pm1": {
+    "phi": 0.15,
+    "phi_ci95": [
+     -0.525,
+     0.725
+    ],
+    "ci_at_bound": false,
+    "loglik": 23.488821057180296,
+    "p_phi0": 0.6818790455170551,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.12007280855703047,
+    "sd_m": 0.15447736647911672
+   },
+   "C_cont": {
+    "phi": -0.025,
+    "phi_ci95": [
+     -0.675,
+     0.675
+    ],
+    "ci_at_bound": false,
+    "loglik": 54.21907458821526,
+    "p_phi0": 0.9251149023723441,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.04071083275775681,
+    "sd_m": 0.05128942394283579
+   }
+  },
+  "견제": {
+   "class": "status",
+   "axis_bacc_oof": 0.5431314891196132,
+   "B_pm1": {
+    "phi": -0.2,
+    "phi_ci95": [
+     -0.9,
+     0.475
+    ],
+    "ci_at_bound": false,
+    "loglik": 7.143296831685634,
+    "p_phi0": 0.5796846056454126,
+    "quarters_observed": 31,
+    "quarters_span": 31,
+    "median_noise_sd": 0.13647570821593363,
+    "sd_m": 0.2039678608167675
+   },
+   "C_cont": {
+    "phi": -0.675,
+    "phi_ci95": [
+     -0.95,
+     0.125
+    ],
+    "ci_at_bound": true,
+    "loglik": 40.50297426749887,
+    "p_phi0": 0.1050704835889829,
+    "quarters_observed": 31,
+    "quarters_span": 31,
+    "median_noise_sd": 0.05136168941810553,
+    "sd_m": 0.0747027997835686
+   }
+  },
+  "협치": {
+   "class": "status",
+   "axis_bacc_oof": 0.5836715861034211,
+   "B_pm1": {
+    "phi": -0.1,
+    "phi_ci95": [
+     -0.85,
+     0.975
+    ],
+    "ci_at_bound": false,
+    "loglik": 4.763161544960513,
+    "p_phi0": 0.7388113030583247,
+    "quarters_observed": 29,
+    "quarters_span": 31,
+    "median_noise_sd": 0.17495814727100664,
+    "sd_m": 0.21693311788249905
+   },
+   "C_cont": {
+    "phi": 0.025,
+    "phi_ci95": [
+     -0.775,
+     1.0
+    ],
+    "ci_at_bound": false,
+    "loglik": 35.9813378780749,
+    "p_phi0": 0.9765700387734418,
+    "quarters_observed": 29,
+    "quarters_span": 31,
+    "median_noise_sd": 0.06990342236206615,
+    "sd_m": 0.07790497278243085
+   }
+  },
+  "정쟁": {
+   "class": "status",
+   "axis_bacc_oof": 0.5175138362463789,
+   "B_pm1": {
+    "phi": 0.1,
+    "phi_ci95": [
+     -0.65,
+     0.9
+    ],
+    "ci_at_bound": false,
+    "loglik": 14.990214193119987,
+    "p_phi0": 0.8182709283552068,
+    "quarters_observed": 29,
+    "quarters_span": 32,
+    "median_noise_sd": 0.1649005183190106,
+    "sd_m": 0.1460658961811078
+   },
+   "C_cont": {
+    "phi": 0.8,
+    "phi_ci95": [
+     -0.4,
+     0.975
+    ],
+    "ci_at_bound": false,
+    "loglik": 57.54138625501752,
+    "p_phi0": 0.10932143837116068,
+    "quarters_observed": 29,
+    "quarters_span": 32,
+    "median_noise_sd": 0.036208581278686744,
+    "sd_m": 0.04052733246633826
+   }
+  },
+  "공정": {
+   "class": "identity",
+   "axis_bacc_oof": 0.5057642746991061,
+   "B_pm1": {
+    "phi": 0.725,
+    "phi_ci95": [
+     0.35,
+     0.9
+    ],
+    "ci_at_bound": false,
+    "loglik": 32.60204812555257,
+    "p_phi0": 0.008979725630854437,
+    "quarters_observed": 33,
+    "quarters_span": 33,
+    "median_noise_sd": 0.07803546755293883,
+    "sd_m": 0.11386995520155334
+   },
+   "C_cont": {
+    "phi": 0.625,
+    "phi_ci95": [
+     -0.675,
+     0.875
+    ],
+    "ci_at_bound": false,
+    "loglik": 71.76282232792617,
+    "p_phi0": 0.154731405126992,
+    "quarters_observed": 33,
+    "quarters_span": 33,
+    "median_noise_sd": 0.022813861830077952,
+    "sd_m": 0.03341729171853823
+   }
+  },
+  "불공정": {
+   "class": "identity",
+   "axis_bacc_oof": 0.58801934582405,
+   "B_pm1": {
+    "phi": -0.425,
+    "phi_ci95": [
+     -0.75,
+     0.075
+    ],
+    "ci_at_bound": false,
+    "loglik": 10.716975423648277,
+    "p_phi0": 0.0894331676166411,
+    "quarters_observed": 31,
+    "quarters_span": 32,
+    "median_noise_sd": 0.14889307501652563,
+    "sd_m": 0.2344159703417968
+   },
+   "C_cont": {
+    "phi": -0.475,
+    "phi_ci95": [
+     -0.8,
+     -0.025
+    ],
+    "ci_at_bound": false,
+    "loglik": 23.574907282639252,
+    "p_phi0": 0.04314853783016367,
+    "quarters_observed": 31,
+    "quarters_span": 32,
+    "median_noise_sd": 0.09644123722540777,
+    "sd_m": 0.14536918805217372
+   }
+  },
+  "자유": {
+   "class": "identity",
+   "axis_bacc_oof": 0.526076821825364,
+   "B_pm1": {
+    "phi": 0.475,
+    "phi_ci95": [
+     -0.7,
+     0.95
+    ],
+    "ci_at_bound": false,
+    "loglik": 27.151812626722283,
+    "p_phi0": 0.5419592389289438,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.08006386695607037,
+    "sd_m": 0.09604345065710469
+   },
+   "C_cont": {
+    "phi": 0.75,
+    "phi_ci95": [
+     0.25,
+     0.925
+    ],
+    "ci_at_bound": false,
+    "loglik": 59.58710066880332,
+    "p_phi0": 0.016765451156224246,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.0336900741652458,
+    "sd_m": 0.03940213623490798
+   }
+  },
+  "복지": {
+   "class": "identity",
+   "axis_bacc_oof": 0.5160768702054792,
+   "B_pm1": {
+    "phi": -0.15,
+    "phi_ci95": [
+     -0.95,
+     0.7
+    ],
+    "ci_at_bound": true,
+    "loglik": 30.493245502166683,
+    "p_phi0": 0.729618903259811,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.08661360335125176,
+    "sd_m": 0.09615107326721518
+   },
+   "C_cont": {
+    "phi": -0.15,
+    "phi_ci95": [
+     -0.95,
+     0.55
+    ],
+    "ci_at_bound": true,
+    "loglik": 64.96630275586726,
+    "p_phi0": 0.6701074508043013,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.025494420711423032,
+    "sd_m": 0.03290365349788836
+   }
+  },
+  "성장": {
+   "class": "identity",
+   "axis_bacc_oof": 0.5669805183866311,
+   "B_pm1": {
+    "phi": 0.5,
+    "phi_ci95": [
+     0.05,
+     0.825
+    ],
+    "ci_at_bound": false,
+    "loglik": 15.6735731812489,
+    "p_phi0": 0.034905761738761754,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.08166230717129921,
+    "sd_m": 0.17624141508889138
+   },
+   "C_cont": {
+    "phi": 0.775,
+    "phi_ci95": [
+     0.5,
+     0.9
+    ],
+    "ci_at_bound": false,
+    "loglik": 50.555428584957845,
+    "p_phi0": 8.128709131887829e-05,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.03153126793608986,
+    "sd_m": 0.08344978827177099
+   }
+  },
+  "개혁": {
+   "class": "identity",
+   "axis_bacc_oof": 0.5869638309864011,
+   "B_pm1": {
+    "phi": 0.1,
+    "phi_ci95": [
+     -0.525,
+     0.7
+    ],
+    "ci_at_bound": false,
+    "loglik": 26.6804384526074,
+    "p_phi0": 0.7571544859294268,
+    "quarters_observed": 32,
+    "quarters_span": 33,
+    "median_noise_sd": 0.09015195848275055,
+    "sd_m": 0.12771445214647986
+   },
+   "C_cont": {
+    "phi": 0.375,
+    "phi_ci95": [
+     -0.1,
+     0.7
+    ],
+    "ci_at_bound": false,
+    "loglik": 50.22511553152249,
+    "p_phi0": 0.11959045641895474,
+    "quarters_observed": 32,
+    "quarters_span": 33,
+    "median_noise_sd": 0.04666648357836155,
+    "sd_m": 0.06993398594732222
+   }
+  },
+  "노동": {
+   "class": "identity",
+   "axis_bacc_oof": 0.5542140434073597,
+   "B_pm1": {
+    "phi": 0.475,
+    "phi_ci95": [
+     -0.35,
+     0.875
+    ],
+    "ci_at_bound": false,
+    "loglik": 19.004992211337836,
+    "p_phi0": 0.21534453974713424,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.10796106623630586,
+    "sd_m": 0.1482621010233311
+   },
+   "C_cont": {
+    "phi": 0.925,
+    "phi_ci95": [
+     0.175,
+     1.05
+    ],
+    "ci_at_bound": false,
+    "loglik": 40.82551444427281,
+    "p_phi0": 0.025919691345063847,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.05960136994025418,
+    "sd_m": 0.07759717419721418
+   }
+  },
+  "인권": {
+   "class": "identity",
+   "axis_bacc_oof": 0.6238768390108194,
+   "B_pm1": {
+    "phi": -0.25,
+    "phi_ci95": [
+     -0.9,
+     0.95
+    ],
+    "ci_at_bound": false,
+    "loglik": 29.491505657000115,
+    "p_phi0": 0.604519106145521,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.09358939207812399,
+    "sd_m": 0.10700548740093777
+   },
+   "C_cont": {
+    "phi": -0.45,
+    "phi_ci95": [
+     -0.825,
+     0.675
+    ],
+    "ci_at_bound": false,
+    "loglik": 38.34789938657033,
+    "p_phi0": 0.18955806642275008,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.060137679063715095,
+    "sd_m": 0.082832994728969
+   }
+  },
+  "평등": {
+   "class": "identity",
+   "axis_bacc_oof": 0.6101266593593959,
+   "B_pm1": {
+    "phi": -0.175,
+    "phi_ci95": [
+     -0.95,
+     0.6
+    ],
+    "ci_at_bound": true,
+    "loglik": 4.537784515508521,
+    "p_phi0": 0.6605765233650114,
+    "quarters_observed": 29,
+    "quarters_span": 32,
+    "median_noise_sd": 0.1560810609815854,
+    "sd_m": 0.21559500127912468
+   },
+   "C_cont": {
+    "phi": 0.625,
+    "phi_ci95": [
+     0.225,
+     0.8
+    ],
+    "ci_at_bound": false,
+    "loglik": 25.9903735483259,
+    "p_phi0": 0.020181319634254055,
+    "quarters_observed": 29,
+    "quarters_span": 32,
+    "median_noise_sd": 0.08341458729324724,
+    "sd_m": 0.12257793878870946
+   }
+  },
+  "분배": {
+   "class": "identity",
+   "axis_bacc_oof": 0.6098406845364723,
+   "B_pm1": {
+    "phi": -0.35,
+    "phi_ci95": [
+     -0.95,
+     0.95
+    ],
+    "ci_at_bound": true,
+    "loglik": 7.328476001787114,
+    "p_phi0": 0.6428427885734014,
+    "quarters_observed": 25,
+    "quarters_span": 31,
+    "median_noise_sd": 0.19843279446963516,
+    "sd_m": 0.17962754625375907
+   },
+   "C_cont": {
+    "phi": 0.15,
+    "phi_ci95": [
+     -0.875,
+     0.9
+    ],
+    "ci_at_bound": false,
+    "loglik": 17.98052537318982,
+    "p_phi0": 0.7308792365007946,
+    "quarters_observed": 25,
+    "quarters_span": 31,
+    "median_noise_sd": 0.1193364950745283,
+    "sd_m": 0.1205008881114116
+   }
+  },
+  "규제": {
+   "class": "identity",
+   "axis_bacc_oof": 0.5552302175567165,
+   "B_pm1": {
+    "phi": -0.3,
+    "phi_ci95": [
+     -0.95,
+     0.95
+    ],
+    "ci_at_bound": true,
+    "loglik": 34.16020290767118,
+    "p_phi0": 0.539659315158298,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.07385835494688638,
+    "sd_m": 0.08885598152982502
+   },
+   "C_cont": {
+    "phi": 0.9,
+    "phi_ci95": [
+     -0.95,
+     1.05
+    ],
+    "ci_at_bound": true,
+    "loglik": 64.0808161329848,
+    "p_phi0": 0.6223278016012546,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.02985623107458723,
+    "sd_m": 0.03411310392354203
+   }
+  },
+  "민주주의": {
+   "class": "identity",
+   "axis_bacc_oof": 0.5903006530626487,
+   "B_pm1": {
+    "phi": 0.6,
+    "phi_ci95": [
+     -0.25,
+     0.85
+    ],
+    "ci_at_bound": false,
+    "loglik": 23.122880504577,
+    "p_phi0": 0.10740790010360167,
+    "quarters_observed": 31,
+    "quarters_span": 32,
+    "median_noise_sd": 0.11587099702919551,
+    "sd_m": 0.14137062569531794
+   },
+   "C_cont": {
+    "phi": 0.65,
+    "phi_ci95": [
+     -0.1,
+     0.825
+    ],
+    "ci_at_bound": false,
+    "loglik": 42.441552958479065,
+    "p_phi0": 0.06220741294806017,
+    "quarters_observed": 31,
+    "quarters_span": 32,
+    "median_noise_sd": 0.06982172158167255,
+    "sd_m": 0.07256029993096146
+   }
+  },
+  "안보": {
+   "class": "identity_security",
+   "axis_bacc_oof": 0.535583117532143,
+   "B_pm1": {
+    "phi": 0.45,
+    "phi_ci95": [
+     -0.875,
+     0.7
+    ],
+    "ci_at_bound": false,
+    "loglik": 23.16523255020919,
+    "p_phi0": 0.0010059743241323039,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.10038980933072914,
+    "sd_m": 0.11891135710703106
+   },
+   "C_cont": {
+    "phi": 0.375,
+    "phi_ci95": [
+     -0.85,
+     0.75
+    ],
+    "ci_at_bound": false,
+    "loglik": 58.78264651294902,
+    "p_phi0": 0.2582134908815106,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.03119649767421871,
+    "sd_m": 0.036123740875265396
+   }
+  },
+  "평화": {
+   "class": "identity_security",
+   "axis_bacc_oof": 0.6153055866462159,
+   "B_pm1": {
+    "phi": 0.275,
+    "phi_ci95": [
+     -0.05,
+     0.575
+    ],
+    "ci_at_bound": false,
+    "loglik": 27.681204329405602,
+    "p_phi0": 0.11657594767683316,
+    "quarters_observed": 31,
+    "quarters_span": 32,
+    "median_noise_sd": 0.11602755962810718,
+    "sd_m": 0.16776832695153734
+   },
+   "C_cont": {
+    "phi": 0.1,
+    "phi_ci95": [
+     -0.275,
+     0.5
+    ],
+    "ci_at_bound": false,
+    "loglik": 34.52837230509639,
+    "p_phi0": 0.6597084131761375,
+    "quarters_observed": 31,
+    "quarters_span": 32,
+    "median_noise_sd": 0.08524281194355236,
+    "sd_m": 0.13492135309002593
+   }
+  },
+  "동맹": {
+   "class": "identity_security",
+   "axis_bacc_oof": 0.5430102742231545,
+   "B_pm1": {
+    "phi": -0.55,
+    "phi_ci95": [
+     -0.95,
+     -0.125
+    ],
+    "ci_at_bound": true,
+    "loglik": 12.953074391467192,
+    "p_phi0": 0.03348687968262921,
+    "quarters_observed": 30,
+    "quarters_span": 32,
+    "median_noise_sd": 0.1469828073634472,
+    "sd_m": 0.19125502665982613
+   },
+   "C_cont": {
+    "phi": -0.8,
+    "phi_ci95": [
+     -0.95,
+     -0.4
+    ],
+    "ci_at_bound": true,
+    "loglik": 41.95215420643547,
+    "p_phi0": 0.005831183944792109,
+    "quarters_observed": 30,
+    "quarters_span": 32,
+    "median_noise_sd": 0.05198127581430424,
+    "sd_m": 0.07228367378397621
+   }
+  },
+  "국방": {
+   "class": "identity_security",
+   "axis_bacc_oof": 0.4955510374396914,
+   "B_pm1": {
+    "phi": -0.3,
+    "phi_ci95": [
+     -0.875,
+     0.525
+    ],
+    "ci_at_bound": false,
+    "loglik": 19.58988358945942,
+    "p_phi0": 0.5643398781994597,
+    "quarters_observed": 29,
+    "quarters_span": 31,
+    "median_noise_sd": 0.12713694348756038,
+    "sd_m": 0.1425184862262278
+   },
+   "C_cont": {
+    "phi": -0.05,
+    "phi_ci95": [
+     -0.725,
+     0.45
+    ],
+    "ci_at_bound": false,
+    "loglik": 60.689901660109264,
+    "p_phi0": 0.8304502387526874,
+    "quarters_observed": 29,
+    "quarters_span": 31,
+    "median_noise_sd": 0.030035141222726307,
+    "sd_m": 0.04012168141673666
+   }
+  },
+  "북한": {
+   "class": "identity_security",
+   "axis_bacc_oof": 0.5658182708197852,
+   "B_pm1": {
+    "phi": -0.35,
+    "phi_ci95": [
+     -0.825,
+     0.35
+    ],
+    "ci_at_bound": false,
+    "loglik": 19.855993887456712,
+    "p_phi0": 0.3449930595748092,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.08688875294086976,
+    "sd_m": 0.14688904953929216
+   },
+   "C_cont": {
+    "phi": -0.625,
+    "phi_ci95": [
+     -0.925,
+     0.1
+    ],
+    "ci_at_bound": false,
+    "loglik": 45.48103080190493,
+    "p_phi0": 0.08262836482485011,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.047804819967489295,
+    "sd_m": 0.07248415502699732
+   }
+  },
+  "도발": {
+   "class": "identity_security",
+   "axis_bacc_oof": 0.5288763693270735,
+   "B_pm1": {
+    "phi": 0.475,
+    "phi_ci95": [
+     -0.025,
+     0.925
+    ],
+    "ci_at_bound": false,
+    "loglik": 10.48749257324334,
+    "p_phi0": 0.06213870446421964,
+    "quarters_observed": 27,
+    "quarters_span": 31,
+    "median_noise_sd": 0.17095493331749517,
+    "sd_m": 0.19425151357958878
+   },
+   "C_cont": {
+    "phi": 0.2,
+    "phi_ci95": [
+     -0.625,
+     0.975
+    ],
+    "ci_at_bound": false,
+    "loglik": 39.55376363432052,
+    "p_phi0": 0.49968264072561486,
+    "quarters_observed": 27,
+    "quarters_span": 31,
+    "median_noise_sd": 0.05476037850007077,
+    "sd_m": 0.06551651230376292
+   }
+  },
+  "예산": {
+   "class": "control",
+   "axis_bacc_oof": 0.5446806150815203,
+   "B_pm1": {
+    "phi": 0.7,
+    "phi_ci95": [
+     0.225,
+     0.85
+    ],
+    "ci_at_bound": false,
+    "loglik": 49.67738906002946,
+    "p_phi0": 0.02719488458006844,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.0564569907849167,
+    "sd_m": 0.06940853710533994
+   },
+   "C_cont": {
+    "phi": 0.625,
+    "phi_ci95": [
+     0.35,
+     0.8
+    ],
+    "ci_at_bound": false,
+    "loglik": 88.03299010563818,
+    "p_phi0": 0.0035766228641778562,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.014449535263891145,
+    "sd_m": 0.023895956003570334
+   }
+  },
+  "도로": {
+   "class": "control",
+   "axis_bacc_oof": 0.4836303560417228,
+   "B_pm1": {
+    "phi": 0.3,
+    "phi_ci95": [
+     -0.325,
+     0.975
+    ],
+    "ci_at_bound": false,
+    "loglik": 26.481695663716017,
+    "p_phi0": 0.30559702995230364,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.10758614022379069,
+    "sd_m": 0.135483105795946
+   },
+   "C_cont": {
+    "phi": 0.25,
+    "phi_ci95": [
+     -0.95,
+     1.05
+    ],
+    "ci_at_bound": true,
+    "loglik": 69.7222173000733,
+    "p_phi0": 0.6239267767004468,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.027274249367566197,
+    "sd_m": 0.026308304768022515
+   }
+  },
+  "교육": {
+   "class": "control",
+   "axis_bacc_oof": 0.5068193577524429,
+   "B_pm1": {
+    "phi": 0.1,
+    "phi_ci95": [
+     -0.95,
+     1.025
+    ],
+    "ci_at_bound": true,
+    "loglik": 38.51977027674178,
+    "p_phi0": 0.8923957986534208,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.07496682820638495,
+    "sd_m": 0.07636222030776706
+   },
+   "C_cont": {
+    "phi": -0.25,
+    "phi_ci95": [
+     -0.95,
+     0.8
+    ],
+    "ci_at_bound": true,
+    "loglik": 73.63379026202796,
+    "p_phi0": 0.496824122954172,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.02445099030981575,
+    "sd_m": 0.026344285091865337
+   }
+  },
+  "통계": {
+   "class": "control",
+   "axis_bacc_oof": 0.5653346638485934,
+   "B_pm1": {
+    "phi": 0.625,
+    "phi_ci95": [
+     -0.3,
+     0.925
+    ],
+    "ci_at_bound": false,
+    "loglik": 25.803007940625672,
+    "p_phi0": 0.14246345438551272,
+    "quarters_observed": 31,
+    "quarters_span": 32,
+    "median_noise_sd": 0.0851057568176351,
+    "sd_m": 0.16108603757273876
+   },
+   "C_cont": {
+    "phi": 0.525,
+    "phi_ci95": [
+     -0.25,
+     0.875
+    ],
+    "ci_at_bound": false,
+    "loglik": 50.41524140466371,
+    "p_phi0": 0.15610927957941798,
+    "quarters_observed": 31,
+    "quarters_span": 32,
+    "median_noise_sd": 0.0317995945768726,
+    "sd_m": 0.06538335654326471
+   }
+  },
+  "대상": {
+   "class": "control",
+   "axis_bacc_oof": 0.5204539762887731,
+   "B_pm1": {
+    "phi": -0.075,
+    "phi_ci95": [
+     -0.575,
+     0.525
+    ],
+    "ci_at_bound": false,
+    "loglik": 47.86773713423138,
+    "p_phi0": 0.7950347499159314,
+    "quarters_observed": 33,
+    "quarters_span": 33,
+    "median_noise_sd": 0.05782385997413179,
+    "sd_m": 0.06737507124715059
+   },
+   "C_cont": {
+    "phi": 0.025,
+    "phi_ci95": [
+     -0.5,
+     0.525
+    ],
+    "ci_at_bound": false,
+    "loglik": 100.6585047802957,
+    "p_phi0": 0.9235102838805633,
+    "quarters_observed": 33,
+    "quarters_span": 33,
+    "median_noise_sd": 0.010379497060980505,
+    "sd_m": 0.013640111479815236
+   }
+  },
+  "사례": {
+   "class": "control",
+   "axis_bacc_oof": 0.5425092198290078,
+   "B_pm1": {
+    "phi": -0.45,
+    "phi_ci95": [
+     -0.775,
+     0.725
+    ],
+    "ci_at_bound": false,
+    "loglik": 38.48348687074145,
+    "p_phi0": 0.2123883362653895,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.06075334180439291,
+    "sd_m": 0.08455115678627191
+   },
+   "C_cont": {
+    "phi": 0.6,
+    "phi_ci95": [
+     -0.15,
+     0.8
+    ],
+    "ci_at_bound": false,
+    "loglik": 80.62133844177221,
+    "p_phi0": 0.07911326540650396,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.01565549236232727,
+    "sd_m": 0.0228318022281285
+   }
+  },
+  "기존": {
+   "class": "control",
+   "axis_bacc_oof": 0.5453657098288238,
+   "B_pm1": {
+    "phi": -0.625,
+    "phi_ci95": [
+     -0.95,
+     0.875
+    ],
+    "ci_at_bound": true,
+    "loglik": 44.55922332253164,
+    "p_phi0": 0.564668535008664,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.06520874331562801,
+    "sd_m": 0.06612525725197778
+   },
+   "C_cont": {
+    "phi": 0.375,
+    "phi_ci95": [
+     -0.775,
+     0.9
+    ],
+    "ci_at_bound": false,
+    "loglik": 79.84900426713425,
+    "p_phi0": 0.3064064457264578,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.019564729206546946,
+    "sd_m": 0.025257463728343126
+   }
+  },
+  "대부분": {
+   "class": "control",
+   "axis_bacc_oof": 0.5148866005388572,
+   "B_pm1": {
+    "phi": -0.425,
+    "phi_ci95": [
+     -0.8,
+     0.0
+    ],
+    "ci_at_bound": false,
+    "loglik": 42.99242108433582,
+    "p_phi0": 0.05993614923794899,
+    "quarters_observed": 33,
+    "quarters_span": 33,
+    "median_noise_sd": 0.07211359526108553,
+    "sd_m": 0.08478425465486451
+   },
+   "C_cont": {
+    "phi": -0.35,
+    "phi_ci95": [
+     -0.775,
+     0.25
+    ],
+    "ci_at_bound": false,
+    "loglik": 90.69269024345387,
+    "p_phi0": 0.20922798121861227,
+    "quarters_observed": 33,
+    "quarters_span": 33,
+    "median_noise_sd": 0.014432338217073635,
+    "sd_m": 0.018475151592709453
+   }
+  },
+  "개정안": {
+   "class": "control",
+   "axis_bacc_oof": 0.5438020976430993,
+   "B_pm1": {
+    "phi": -0.2,
+    "phi_ci95": [
+     -0.575,
+     0.7
+    ],
+    "ci_at_bound": false,
+    "loglik": 31.050157784905625,
+    "p_phi0": 0.39536783757156313,
+    "quarters_observed": 33,
+    "quarters_span": 33,
+    "median_noise_sd": 0.07215153273461304,
+    "sd_m": 0.12568232033967922
+   },
+   "C_cont": {
+    "phi": -0.2,
+    "phi_ci95": [
+     -0.7,
+     0.75
+    ],
+    "ci_at_bound": false,
+    "loglik": 70.57206235306396,
+    "p_phi0": 0.5178673515879668,
+    "quarters_observed": 33,
+    "quarters_span": 33,
+    "median_noise_sd": 0.020840713866407075,
+    "sd_m": 0.029872285240207096
+   }
+  },
+  "찬성": {
+   "class": "control",
+   "axis_bacc_oof": 0.4471112122979296,
+   "B_pm1": {
+    "phi": 0.275,
+    "phi_ci95": [
+     -0.95,
+     0.95
+    ],
+    "ci_at_bound": true,
+    "loglik": 30.449645696084207,
+    "p_phi0": 0.5469482770314011,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.08664981287337825,
+    "sd_m": 0.09904280494025176
+   },
+   "C_cont": {
+    "phi": 0.025,
+    "phi_ci95": [
+     -0.95,
+     0.85
+    ],
+    "ci_at_bound": true,
+    "loglik": 62.93858548180142,
+    "p_phi0": 0.9613618082254048,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.029921708226853402,
+    "sd_m": 0.036512015040219295
+   }
+  },
+  "형태": {
+   "class": "control",
+   "axis_bacc_oof": 0.5338540150453271,
+   "B_pm1": {
+    "phi": 0.05,
+    "phi_ci95": [
+     -0.95,
+     0.675
+    ],
+    "ci_at_bound": true,
+    "loglik": 31.492466201107376,
+    "p_phi0": 0.9406763350691955,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.08160805479524592,
+    "sd_m": 0.11230260416874205
+   },
+   "C_cont": {
+    "phi": 0.15,
+    "phi_ci95": [
+     -0.95,
+     0.725
+    ],
+    "ci_at_bound": true,
+    "loglik": 67.78031651106372,
+    "p_phi0": 0.7292448559743654,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.02892877514781739,
+    "sd_m": 0.03411898092107649
+   }
+  },
+  "시기": {
+   "class": "control",
+   "axis_bacc_oof": 0.5282713226177366,
+   "B_pm1": {
+    "phi": 0.75,
+    "phi_ci95": [
+     -0.05,
+     0.875
+    ],
+    "ci_at_bound": false,
+    "loglik": 28.192365277137927,
+    "p_phi0": 0.07499974910222872,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.07320289855936772,
+    "sd_m": 0.13044931815999813
+   },
+   "C_cont": {
+    "phi": 0.7,
+    "phi_ci95": [
+     0.05,
+     0.875
+    ],
+    "ci_at_bound": false,
+    "loglik": 75.63109082861725,
+    "p_phi0": 0.043835502033355594,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.019113353707623133,
+    "sd_m": 0.029897073558269
+   }
+  },
+  "외국": {
+   "class": "control",
+   "axis_bacc_oof": 0.5331381999495142,
+   "B_pm1": {
+    "phi": 0.825,
+    "phi_ci95": [
+     -0.9,
+     1.025
+    ],
+    "ci_at_bound": false,
+    "loglik": 30.186945365953616,
+    "p_phi0": 0.25630515037700424,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.09243931205061684,
+    "sd_m": 0.10843223571338977
+   },
+   "C_cont": {
+    "phi": 0.775,
+    "phi_ci95": [
+     -0.95,
+     1.05
+    ],
+    "ci_at_bound": true,
+    "loglik": 61.58767280221153,
+    "p_phi0": 0.3062354487071784,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.02527440428751744,
+    "sd_m": 0.03763720706103461
+   }
+  },
+  "기사": {
+   "class": "control",
+   "axis_bacc_oof": 0.5151582629097782,
+   "B_pm1": {
+    "phi": -0.05,
+    "phi_ci95": [
+     -0.75,
+     0.975
+    ],
+    "ci_at_bound": false,
+    "loglik": 20.641878380703428,
+    "p_phi0": 0.9090178709914736,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.09760387785676072,
+    "sd_m": 0.14764550257596148
+   },
+   "C_cont": {
+    "phi": 0.45,
+    "phi_ci95": [
+     -0.475,
+     0.85
+    ],
+    "ci_at_bound": false,
+    "loglik": 69.5562993811498,
+    "p_phi0": 0.3567611340064092,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.023379671142457856,
+    "sd_m": 0.03839243431997266
+   }
+  },
+  "등급": {
+   "class": "control",
+   "axis_bacc_oof": 0.5124297750534481,
+   "B_pm1": {
+    "phi": 0.4,
+    "phi_ci95": [
+     -0.95,
+     0.975
+    ],
+    "ci_at_bound": true,
+    "loglik": 21.682248962410185,
+    "p_phi0": 0.53850523555992,
+    "quarters_observed": 29,
+    "quarters_span": 31,
+    "median_noise_sd": 0.1390137933948591,
+    "sd_m": 0.12360697416380459
+   },
+   "C_cont": {
+    "phi": 0.35,
+    "phi_ci95": [
+     -0.95,
+     0.9
+    ],
+    "ci_at_bound": true,
+    "loglik": 57.77669067604859,
+    "p_phi0": 0.451813413794798,
+    "quarters_observed": 29,
+    "quarters_span": 31,
+    "median_noise_sd": 0.03795072198773298,
+    "sd_m": 0.04291407704694635
+   }
+  },
+  "해수부": {
+   "class": "control",
+   "axis_bacc_oof": 0.5452924541878894,
+   "B_pm1": {
+    "phi": -0.75,
+    "phi_ci95": [
+     -0.95,
+     0.2
+    ],
+    "ci_at_bound": true,
+    "loglik": 21.64024012294917,
+    "p_phi0": 0.08136636999388958,
+    "quarters_observed": 30,
+    "quarters_span": 32,
+    "median_noise_sd": 0.12581553297677994,
+    "sd_m": 0.13737200575785985
+   },
+   "C_cont": {
+    "phi": -0.75,
+    "phi_ci95": [
+     -0.925,
+     0.45
+    ],
+    "ci_at_bound": false,
+    "loglik": 39.124563167484325,
+    "p_phi0": 0.17833008224896207,
+    "quarters_observed": 30,
+    "quarters_span": 32,
+    "median_noise_sd": 0.05150935865479386,
+    "sd_m": 0.07176138523539828
+   }
+  },
+  "특혜": {
+   "class": "control",
+   "axis_bacc_oof": 0.5547861099648623,
+   "B_pm1": {
+    "phi": 0.675,
+    "phi_ci95": [
+     -0.95,
+     0.9
+    ],
+    "ci_at_bound": true,
+    "loglik": 14.989934590982081,
+    "p_phi0": 0.07665758132000343,
+    "quarters_observed": 30,
+    "quarters_span": 32,
+    "median_noise_sd": 0.12331501584261842,
+    "sd_m": 0.14573143568539385
+   },
+   "C_cont": {
+    "phi": 0.0,
+    "phi_ci95": [
+     -0.95,
+     0.8
+    ],
+    "ci_at_bound": true,
+    "loglik": 45.53162684327391,
+    "p_phi0": 1.0,
+    "quarters_observed": 30,
+    "quarters_span": 32,
+    "median_noise_sd": 0.03982306150717324,
+    "sd_m": 0.05612932255159006
+   }
+  },
+  "미만": {
+   "class": "control",
+   "axis_bacc_oof": 0.4898685091783874,
+   "B_pm1": {
+    "phi": 0.4,
+    "phi_ci95": [
+     -0.95,
+     0.775
+    ],
+    "ci_at_bound": true,
+    "loglik": 17.562958598813132,
+    "p_phi0": 0.2930208953019886,
+    "quarters_observed": 31,
+    "quarters_span": 31,
+    "median_noise_sd": 0.12248354577532565,
+    "sd_m": 0.17581608758919212
+   },
+   "C_cont": {
+    "phi": -0.65,
+    "phi_ci95": [
+     -0.95,
+     0.025
+    ],
+    "ci_at_bound": true,
+    "loglik": 59.87737888837485,
+    "p_phi0": 0.054040698709720406,
+    "quarters_observed": 31,
+    "quarters_span": 31,
+    "median_noise_sd": 0.03195298137503822,
+    "sd_m": 0.04455436327486949
+   }
+  },
+  "문건": {
+   "class": "control",
+   "axis_bacc_oof": 0.5312052608993101,
+   "B_pm1": {
+    "phi": 0.075,
+    "phi_ci95": [
+     -0.95,
+     0.925
+    ],
+    "ci_at_bound": true,
+    "loglik": 10.264065091561589,
+    "p_phi0": 0.9070726344017318,
+    "quarters_observed": 28,
+    "quarters_span": 30,
+    "median_noise_sd": 0.150481224834643,
+    "sd_m": 0.16641357943108878
+   },
+   "C_cont": {
+    "phi": 0.05,
+    "phi_ci95": [
+     -0.95,
+     0.825
+    ],
+    "ci_at_bound": true,
+    "loglik": 35.8780633032608,
+    "p_phi0": 0.9493099537975497,
+    "quarters_observed": 28,
+    "quarters_span": 30,
+    "median_noise_sd": 0.057761414833277826,
+    "sd_m": 0.06051615630861737
+   }
+  },
+  "해경": {
+   "class": "control",
+   "axis_bacc_oof": 0.5319451405123526,
+   "B_pm1": {
+    "phi": 0.825,
+    "phi_ci95": [
+     -0.7,
+     1.0
+    ],
+    "ci_at_bound": false,
+    "loglik": 13.097400344757087,
+    "p_phi0": 0.15724837064015912,
+    "quarters_observed": 21,
+    "quarters_span": 31,
+    "median_noise_sd": 0.15368414384583537,
+    "sd_m": 0.12983924471941183
+   },
+   "C_cont": {
+    "phi": 0.85,
+    "phi_ci95": [
+     0.275,
+     1.0
+    ],
+    "ci_at_bound": false,
+    "loglik": 31.607769956160894,
+    "p_phi0": 0.031585542850758624,
+    "quarters_observed": 21,
+    "quarters_span": 31,
+    "median_noise_sd": 0.05412397534372033,
+    "sd_m": 0.049986549790181155
+   }
+  },
+  "결의안": {
+   "class": "control",
+   "axis_bacc_oof": 0.5898027438442669,
+   "B_pm1": {
+    "phi": -0.35,
+    "phi_ci95": [
+     -0.925,
+     0.575
+    ],
+    "ci_at_bound": false,
+    "loglik": 9.058952690140949,
+    "p_phi0": 0.2557512434012587,
+    "quarters_observed": 28,
+    "quarters_span": 31,
+    "median_noise_sd": 0.14444468381131223,
+    "sd_m": 0.18081778529267614
+   },
+   "C_cont": {
+    "phi": -0.425,
+    "phi_ci95": [
+     -0.95,
+     0.15
+    ],
+    "ci_at_bound": true,
+    "loglik": 15.646217534578703,
+    "p_phi0": 0.14252052371850144,
+    "quarters_observed": 28,
+    "quarters_span": 31,
+    "median_noise_sd": 0.08964454151370896,
+    "sd_m": 0.1414531144248875
+   }
+  },
+  "특성": {
+   "class": "control",
+   "axis_bacc_oof": 0.5223702660713861,
+   "B_pm1": {
+    "phi": 0.5,
+    "phi_ci95": [
+     -0.575,
+     0.825
+    ],
+    "ci_at_bound": false,
+    "loglik": 21.927386884601717,
+    "p_phi0": 0.28944603380798795,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.12943530017489005,
+    "sd_m": 0.15707716079957817
+   },
+   "C_cont": {
+    "phi": 0.025,
+    "phi_ci95": [
+     -0.575,
+     0.95
+    ],
+    "ci_at_bound": false,
+    "loglik": 62.90283469006594,
+    "p_phi0": 0.920083006355267,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.036791416466760936,
+    "sd_m": 0.04660459064441903
+   }
+  },
+  "위주": {
+   "class": "control",
+   "axis_bacc_oof": 0.5028020658777017,
+   "B_pm1": {
+    "phi": 0.075,
+    "phi_ci95": [
+     -0.9,
+     0.525
+    ],
+    "ci_at_bound": false,
+    "loglik": 18.079447722970325,
+    "p_phi0": 0.763006962313873,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.12400079994631419,
+    "sd_m": 0.14968846798272226
+   },
+   "C_cont": {
+    "phi": -0.575,
+    "phi_ci95": [
+     -0.9,
+     1.0
+    ],
+    "ci_at_bound": false,
+    "loglik": 58.71277691418325,
+    "p_phi0": 0.3621236756942662,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.03262085824449059,
+    "sd_m": 0.043489109414991595
+   }
+  },
+  "장소": {
+   "class": "control",
+   "axis_bacc_oof": 0.542194613186733,
+   "B_pm1": {
+    "phi": -0.95,
+    "phi_ci95": [
+     -0.95,
+     0.925
+    ],
+    "ci_at_bound": true,
+    "loglik": 18.390919636001648,
+    "p_phi0": 0.4966517050572693,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.1371441734035565,
+    "sd_m": 0.16146617501413021
+   },
+   "C_cont": {
+    "phi": -0.2,
+    "phi_ci95": [
+     -0.9,
+     0.875
+    ],
+    "ci_at_bound": false,
+    "loglik": 53.763949732854684,
+    "p_phi0": 0.2716324860414193,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.046206852480059235,
+    "sd_m": 0.05535968516229888
+   }
+  },
+  "모델": {
+   "class": "control",
+   "axis_bacc_oof": 0.5229407789173773,
+   "B_pm1": {
+    "phi": 0.025,
+    "phi_ci95": [
+     -0.75,
+     0.675
+    ],
+    "ci_at_bound": false,
+    "loglik": 19.007232321830216,
+    "p_phi0": 0.9616365513592147,
+    "quarters_observed": 29,
+    "quarters_span": 32,
+    "median_noise_sd": 0.17160430919405747,
+    "sd_m": 0.14093775200406783
+   },
+   "C_cont": {
+    "phi": -0.075,
+    "phi_ci95": [
+     -0.575,
+     0.65
+    ],
+    "ci_at_bound": false,
+    "loglik": 47.89172479462565,
+    "p_phi0": 0.8786970595816266,
+    "quarters_observed": 29,
+    "quarters_span": 32,
+    "median_noise_sd": 0.0564887518661678,
+    "sd_m": 0.06017232730779786
+   }
+  },
+  "모양": {
+   "class": "control",
+   "axis_bacc_oof": 0.546314367770492,
+   "B_pm1": {
+    "phi": -0.2,
+    "phi_ci95": [
+     -0.675,
+     0.375
+    ],
+    "ci_at_bound": false,
+    "loglik": 2.188919805242596,
+    "p_phi0": 0.49366492341594137,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.15304266219841237,
+    "sd_m": 0.20901508648606126
+   },
+   "C_cont": {
+    "phi": -0.075,
+    "phi_ci95": [
+     -0.925,
+     0.7
+    ],
+    "ci_at_bound": false,
+    "loglik": 44.846004842151586,
+    "p_phi0": 0.8571683611660817,
+    "quarters_observed": 32,
+    "quarters_span": 32,
+    "median_noise_sd": 0.047546384786700244,
+    "sd_m": 0.06898894833796826
+   }
+  },
+  "단서": {
+   "class": "control",
+   "axis_bacc_oof": 0.5153737647682284,
+   "B_pm1": {
+    "phi": -0.35,
+    "phi_ci95": [
+     -0.875,
+     0.4
+    ],
+    "ci_at_bound": false,
+    "loglik": 15.025055791191217,
+    "p_phi0": 0.28056299290326814,
+    "quarters_observed": 30,
+    "quarters_span": 31,
+    "median_noise_sd": 0.14265012962636409,
+    "sd_m": 0.14134441508899726
+   },
+   "C_cont": {
+    "phi": 0.9,
+    "phi_ci95": [
+     0.15,
+     1.025
+    ],
+    "ci_at_bound": false,
+    "loglik": 48.5823688173981,
+    "p_phi0": 0.04266660348001256,
+    "quarters_observed": 30,
+    "quarters_span": 31,
+    "median_noise_sd": 0.0457419385071375,
+    "sd_m": 0.04599320443832221
+   }
+  },
+  "언론사": {
+   "class": "control",
+   "axis_bacc_oof": 0.4966752085135554,
+   "B_pm1": {
+    "phi": 0.125,
+    "phi_ci95": [
+     -0.5,
+     0.675
+    ],
+    "ci_at_bound": false,
+    "loglik": 0.6072243897752008,
+    "p_phi0": 0.7322826842646848,
+    "quarters_observed": 26,
+    "quarters_span": 31,
+    "median_noise_sd": 0.15931398523706422,
+    "sd_m": 0.24591701882188413
+   },
+   "C_cont": {
+    "phi": 0.05,
+    "phi_ci95": [
+     -0.75,
+     0.775
+    ],
+    "ci_at_bound": false,
+    "loglik": 43.41138306558468,
+    "p_phi0": 0.9299944534291742,
+    "quarters_observed": 26,
+    "quarters_span": 31,
+    "median_noise_sd": 0.04561270089209778,
+    "sd_m": 0.05376316377431878
+   }
+  },
+  "효력": {
+   "class": "control",
+   "axis_bacc_oof": 0.49566432070429634,
+   "B_pm1": {
+    "phi": -0.7,
+    "phi_ci95": [
+     -0.95,
+     0.2
+    ],
+    "ci_at_bound": true,
+    "loglik": 3.0396822324896116,
+    "p_phi0": 0.09945212637795856,
+    "quarters_observed": 27,
+    "quarters_span": 31,
+    "median_noise_sd": 0.1614580874329771,
+    "sd_m": 0.23410607165743058
+   },
+   "C_cont": {
+    "phi": -0.95,
+    "phi_ci95": [
+     -0.95,
+     -0.15
+    ],
+    "ci_at_bound": true,
+    "loglik": 39.702567378862206,
+    "p_phi0": 0.030944519657863576,
+    "quarters_observed": 27,
+    "quarters_span": 31,
+    "median_noise_sd": 0.044227782428936595,
+    "sd_m": 0.06196349122015289
+   }
+  },
+  "결의": {
+   "class": "control",
+   "axis_bacc_oof": 0.5883958025625109,
+   "B_pm1": {
+    "phi": -0.35,
+    "phi_ci95": [
+     -0.9,
+     0.775
+    ],
+    "ci_at_bound": false,
+    "loglik": 9.435815733649058,
+    "p_phi0": 0.6266122703472895,
+    "quarters_observed": 30,
+    "quarters_span": 31,
+    "median_noise_sd": 0.17477534232197572,
+    "sd_m": 0.18196153803658005
+   },
+   "C_cont": {
+    "phi": -0.175,
+    "phi_ci95": [
+     -0.95,
+     0.75
+    ],
+    "ci_at_bound": true,
+    "loglik": 30.143067702869942,
+    "p_phi0": 0.7037861016706495,
+    "quarters_observed": 30,
+    "quarters_span": 31,
+    "median_noise_sd": 0.08465462507237995,
+    "sd_m": 0.08863928712177263
+   }
+  },
+  "무효": {
+   "class": "control",
+   "axis_bacc_oof": 0.606626286849253,
+   "B_pm1": {
+    "phi": 0.1,
+    "phi_ci95": [
+     -0.675,
+     0.925
+    ],
+    "ci_at_bound": false,
+    "loglik": 5.913837188060799,
+    "p_phi0": 0.8434707746042162,
+    "quarters_observed": 29,
+    "quarters_span": 32,
+    "median_noise_sd": 0.20254981084886434,
+    "sd_m": 0.22292378219313033
+   },
+   "C_cont": {
+    "phi": -0.275,
+    "phi_ci95": [
+     -0.8,
+     0.65
+    ],
+    "ci_at_bound": false,
+    "loglik": 22.28535938627226,
+    "p_phi0": 0.35629368409644324,
+    "quarters_observed": 29,
+    "quarters_span": 32,
+    "median_noise_sd": 0.11046595709561953,
+    "sd_m": 0.1287892771414741
+   }
+  },
+  "신뢰도": {
+   "class": "control",
+   "axis_bacc_oof": 0.5704355434571262,
+   "B_pm1": {
+    "phi": 0.0,
+    "phi_ci95": [
+     -0.7,
+     0.9
+    ],
+    "ci_at_bound": false,
+    "loglik": 5.272784665426718,
+    "p_phi0": 1.0,
+    "quarters_observed": 25,
+    "quarters_span": 31,
+    "median_noise_sd": 0.18599261804774397,
+    "sd_m": 0.20500086596447056
+   },
+   "C_cont": {
+    "phi": 0.875,
+    "phi_ci95": [
+     -0.825,
+     1.0
+    ],
+    "ci_at_bound": false,
+    "loglik": 33.48349646880805,
+    "p_phi0": 0.5490847614739438,
+    "quarters_observed": 25,
+    "quarters_span": 31,
+    "median_noise_sd": 0.08021846740166486,
+    "sd_m": 0.06838352649293056
+   }
+  },
+  "사무처": {
+   "class": "control",
+   "axis_bacc_oof": 0.4952545721316589,
+   "B_pm1": {
+    "phi": 0.1,
+    "phi_ci95": [
+     -0.65,
+     0.75
+    ],
+    "ci_at_bound": false,
+    "loglik": 4.507941178042959,
+    "p_phi0": 0.772949517972762,
+    "quarters_observed": 24,
+    "quarters_span": 30,
+    "median_noise_sd": 0.20041278702779525,
+    "sd_m": 0.22405020248749463
+   },
+   "C_cont": {
+    "phi": 0.1,
+    "phi_ci95": [
+     -0.675,
+     0.875
+    ],
+    "ci_at_bound": false,
+    "loglik": 26.44295240322009,
+    "p_phi0": 0.8085938783581723,
+    "quarters_observed": 24,
+    "quarters_span": 30,
+    "median_noise_sd": 0.07466392261239753,
+    "sd_m": 0.08473868517646603
+   }
+  },
+  "지난주": {
+   "class": "control",
+   "axis_bacc_oof": 0.4810502506326924,
+   "B_pm1": {
+    "phi": -0.25,
+    "phi_ci95": [
+     -0.95,
+     0.775
+    ],
+    "ci_at_bound": true,
+    "loglik": 9.96069142382305,
+    "p_phi0": 0.5474536278389548,
+    "quarters_observed": 27,
+    "quarters_span": 31,
+    "median_noise_sd": 0.17399165089792526,
+    "sd_m": 0.19215555502734769
+   },
+   "C_cont": {
+    "phi": -0.275,
+    "phi_ci95": [
+     -0.95,
+     0.875
+    ],
+    "ci_at_bound": true,
+    "loglik": 53.52211264587047,
+    "p_phi0": 0.45726632012237267,
+    "quarters_observed": 27,
+    "quarters_span": 31,
+    "median_noise_sd": 0.03330254038226805,
+    "sd_m": 0.03611625063834389
+   }
+  }
+ },
+ "pooled": {
+  "B_pm1|concepts": {
+   "n": 18,
+   "phi": 0.21312163972871484,
+   "se": 0.09822222271957376,
+   "ci95": [
+    0.020606083198350278,
+    0.4056371962590794
+   ],
+   "tau2": 0.08409021472690946,
+   "excluded_at_bound": 5
+  },
+  "B_pm1|controls": {
+   "n": 22,
+   "phi": 0.11858140977643854,
+   "se": 0.10161062949549077,
+   "ci95": [
+    -0.08057542403472336,
+    0.31773824358760044
+   ],
+   "tau2": 0.11480269198072734,
+   "excluded_at_bound": 12
+  },
+  "B_pm1|concepts_minus_controls": {
+   "diff": 0.0945402299522763,
+   "z": 0.6689633751563078,
+   "p_two_sided": 0.5035188412811407
+  },
+  "C_cont|concepts": {
+   "n": 19,
+   "phi": 0.30983795562563315,
+   "se": 0.1136258609744333,
+   "ci95": [
+    0.0871312681157439,
+    0.5325446431355224
+   ],
+   "tau2": 0.1657596859146433,
+   "excluded_at_bound": 4
+  },
+  "C_cont|controls": {
+   "n": 21,
+   "phi": 0.23191865430458677,
+   "se": 0.10845239300873491,
+   "ci95": [
+    0.01935196400746636,
+    0.4444853446017072
+   ],
+   "tau2": 0.1431048790957003,
+   "excluded_at_bound": 13
+  },
+  "C_cont|concepts_minus_controls": {
+   "diff": 0.07791930132104638,
+   "z": 0.49606227614279497,
+   "p_two_sided": 0.619850473645498
+  }
+ },
+ "seconds": 525
+}
