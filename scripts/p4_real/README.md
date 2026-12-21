@@ -24,6 +24,8 @@ python scripts/p4_real/p2_sensitivity.py --s1                           # 민감
 python scripts/p4_real/p3_events.py --variant volume                    # P3 사후 변형(E3 사건 전 창을 발언량으로 맞춤)
 python scripts/p4_real/coupling_test.py                                 # 결합 항(계획 8.1절) → results/real/coupling.json
 python scripts/p4_real/coupling_reliability.py                          # 분기별 m_s 반분 신뢰도(사후 진단)
+python scripts/p4_real/coupling_power.py; python scripts/p4_real/coupling_ss.py   # 8.2절: 검정력, 상태공간
+bash scripts/p4_real/run_turns.sh                                       # (외부, GPU) 8.3절: 모든 출현 임베딩 → 회의 안 발언 순서 결합
 ```
 
 | 파일 | 내용 |
@@ -36,6 +38,8 @@ python scripts/p4_real/coupling_reliability.py                          # 분기
 | `p2_sensitivity.py` | 민감도 S1(넓은 진영), S2(당적 변경 의원 제외): 실제 교체 적합과 주 검정 표 |
 | `p3_events.py` | P3: E2·E3 앞뒤 Δm_s, 거울상 TOST |
 | `coupling_test.py`, `coupling_reliability.py` | 진영 단위 결합 λ = J + K(`src/assembly/coupling.py`)와 그 식별 가능성 진단 |
+| `coupling_power.py`, `coupling_ss.py` | 결합 검정력 모의, 상태공간 AR(1)과 단어 통합(8.2절) |
+| `turn_coupling.py`, `run_turns.sh` | 회의 안 앞뒤 출현 비교로 결합 식별(8.3절, `src/assembly/turns.py`) |
 | `run_real_extra.sh` | `embed_real.py --set p3`, `--set wide`를 묶은 외부 실행 스크립트 |
 
 `data/lm/real/`(가중치, 임베딩)은 커밋하지 않는다.

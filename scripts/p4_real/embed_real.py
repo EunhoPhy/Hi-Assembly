@@ -5,6 +5,7 @@ Runs in the `lm` environment, in an external terminal (Kiwi on many speeches + G
 
     python scripts/p4_real/embed_real.py [--workers 8]            # main sample → data/lm/real/
     python scripts/p4_real/embed_real.py --set wide                # S1: wide camps (con vs pro) → data/lm/real/wide/
+    python scripts/p4_real/embed_real.py --set all                 # §8.3: every occurrence of the 57 words → data/lm/real/all/
     python scripts/p4_real/embed_real.py --set p3                  # P3: every occurrence of the identity words
                                                                    #     around E2 and E3 → data/lm/real/p3/
 
@@ -111,7 +112,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--model", default=str(OUT / "dapt"))
-    ap.add_argument("--set", choices=["main", "wide", "p3"], default="main")
+    ap.add_argument("--set", choices=["main", "wide", "p3", "all"], default="main")
     a = ap.parse_args()
     t0 = time.time()
     meta, ids, offsets, itos = tokcache.load()
@@ -125,6 +126,9 @@ def main():
         if a.set == "wide":
             out_dir, camp_col = OUT / "wide", "camp_wide"
             occ, counts = sample(meta, ids, offsets, itos, wlist, camp_col="camp_wide", camps=("con", "pro"))
+        elif a.set == "all":
+            out_dir = OUT / "all"
+            occ, counts = sample(meta, ids, offsets, itos, wlist, cap=None)
         else:
             occ, counts = sample(meta, ids, offsets, itos, wlist)
     del ids
@@ -160,7 +164,7 @@ def main():
     torch.cuda.empty_cache()
     print(f"embedded {len(emb):,}; {time.time() - t0:.0f}s", flush=True)
 
-    m = meta.loc[occ.row.to_numpy(), ["date", camp_col, "naas_cd", "stratum", "dae"]].reset_index(drop=True)
+    m = meta.loc[occ.row.to_numpy(), ["date", camp_col, "naas_cd", "stratum", "dae", "conf", "seq"]].reset_index(drop=True)
     m = m.rename(columns={camp_col: "camp"})
     m["camp"] = m.camp.replace({"pro": "dem"})                  # S1: the wide progressive camp takes the dem slot
     occ = pd.concat([occ.drop(columns="span"), m], axis=1)
@@ -168,7 +172,7 @@ def main():
     np.save(out_dir / "emb_last.npy", emb)
     occ.to_csv(out_dir / "occ.csv.gz", index=False)
     res = {"plan": "docs/ANALYSIS_PLAN.md §6.1", "set": a.set, "model": a.model,
-           "cap_per_camp_month": None if a.set == "p3" else P.OCC_CAP_PER_MONTH,
+           "cap_per_camp_month": None if a.set in ("p3", "all") else P.OCC_CAP_PER_MONTH,
            "seed": P.P2_SEED, "occurrences": int(len(occ)), "spans_not_found": missing, "words": counts,
            "seconds": round(time.time() - t0)}
     (ROOT / "results" / "real").mkdir(parents=True, exist_ok=True)
