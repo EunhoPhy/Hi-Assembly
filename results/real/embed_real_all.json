@@ -1,0 +1,240 @@
+{
+ "plan": "docs/ANALYSIS_PLAN.md §6.1",
+ "set": "all",
+ "model": "C:\\InML\\Sillok\\Sillok\\data\\lm\\real\\dapt",
+ "cap_per_camp_month": null,
+ "seed": 20261220,
+ "occurrences": 802626,
+ "spans_not_found": 43,
+ "words": {
+  "책임": {
+   "in_camps": 43059,
+   "sampled": 43059
+  },
+  "민생": {
+   "in_camps": 5127,
+   "sampled": 5127
+  },
+  "견제": {
+   "in_camps": 3399,
+   "sampled": 3399
+  },
+  "협치": {
+   "in_camps": 1736,
+   "sampled": 1736
+  },
+  "정쟁": {
+   "in_camps": 2463,
+   "sampled": 2463
+  },
+  "공정": {
+   "in_camps": 21971,
+   "sampled": 21971
+  },
+  "불공정": {
+   "in_camps": 3539,
+   "sampled": 3539
+  },
+  "자유": {
+   "in_camps": 14986,
+   "sampled": 14986
+  },
+  "복지": {
+   "in_camps": 18473,
+   "sampled": 18473
+  },
+  "성장": {
+   "in_camps": 18074,
+   "sampled": 18074
+  },
+  "개혁": {
+   "in_camps": 18938,
+   "sampled": 18938
+  },
+  "노동": {
+   "in_camps": 14734,
+   "sampled": 14734
+  },
+  "인권": {
+   "in_camps": 19131,
+   "sampled": 19131
+  },
+  "평등": {
+   "in_camps": 2992,
+   "sampled": 2992
+  },
+  "분배": {
+   "in_camps": 1466,
+   "sampled": 1466
+  },
+  "규제": {
+   "in_camps": 25154,
+   "sampled": 25154
+  },
+  "민주주의": {
+   "in_camps": 6521,
+   "sampled": 6521
+  },
+  "안보": {
+   "in_camps": 12040,
+   "sampled": 12040
+  },
+  "평화": {
+   "in_camps": 8495,
+   "sampled": 8495
+  },
+  "동맹": {
+   "in_camps": 3862,
+   "sampled": 3862
+  },
+  "국방": {
+   "in_camps": 8694,
+   "sampled": 8694
+  },
+  "북한": {
+   "in_camps": 43909,
+   "sampled": 43909
+  },
+  "도발": {
+   "in_camps": 2902,
+   "sampled": 2902
+  },
+  "예산": {
+   "in_camps": 155554,
+   "sampled": 155554
+  },
+  "도로": {
+   "in_camps": 13087,
+   "sampled": 13087
+  },
+  "교육": {
+   "in_camps": 55233,
+   "sampled": 55233
+  },
+  "통계": {
+   "in_camps": 19064,
+   "sampled": 19064
+  },
+  "대상": {
+   "in_camps": 36202,
+   "sampled": 36202
+  },
+  "사례": {
+   "in_camps": 28789,
+   "sampled": 28789
+  },
+  "기존": {
+   "in_camps": 21364,
+   "sampled": 21364
+  },
+  "대부분": {
+   "in_camps": 17242,
+   "sampled": 17242
+  },
+  "개정안": {
+   "in_camps": 16561,
+   "sampled": 16561
+  },
+  "찬성": {
+   "in_camps": 11264,
+   "sampled": 11264
+  },
+  "형태": {
+   "in_camps": 13972,
+   "sampled": 13972
+  },
+  "시기": {
+   "in_camps": 13487,
+   "sampled": 13487
+  },
+  "외국": {
+   "in_camps": 10651,
+   "sampled": 10651
+  },
+  "기사": {
+   "in_camps": 10388,
+   "sampled": 10388
+  },
+  "등급": {
+   "in_camps": 7843,
+   "sampled": 7843
+  },
+  "해수부": {
+   "in_camps": 7276,
+   "sampled": 7276
+  },
+  "특혜": {
+   "in_camps": 5843,
+   "sampled": 5843
+  },
+  "미만": {
+   "in_camps": 5634,
+   "sampled": 5634
+  },
+  "문건": {
+   "in_camps": 5443,
+   "sampled": 5443
+  },
+  "해경": {
+   "in_camps": 4942,
+   "sampled": 4942
+  },
+  "결의안": {
+   "in_camps": 4466,
+   "sampled": 4466
+  },
+  "특성": {
+   "in_camps": 4510,
+   "sampled": 4510
+  },
+  "위주": {
+   "in_camps": 4186,
+   "sampled": 4186
+  },
+  "장소": {
+   "in_camps": 4362,
+   "sampled": 4362
+  },
+  "모델": {
+   "in_camps": 4034,
+   "sampled": 4034
+  },
+  "모양": {
+   "in_camps": 3363,
+   "sampled": 3363
+  },
+  "단서": {
+   "in_camps": 2821,
+   "sampled": 2821
+  },
+  "언론사": {
+   "in_camps": 2737,
+   "sampled": 2737
+  },
+  "효력": {
+   "in_camps": 2108,
+   "sampled": 2108
+  },
+  "결의": {
+   "in_camps": 1849,
+   "sampled": 1849
+  },
+  "무효": {
+   "in_camps": 1881,
+   "sampled": 1881
+  },
+  "신뢰도": {
+   "in_camps": 1704,
+   "sampled": 1704
+  },
+  "사무처": {
+   "in_camps": 1665,
+   "sampled": 1665
+  },
+  "지난주": {
+   "in_camps": 1479,
+   "sampled": 1479
+  }
+ },
+ "seconds": 3052
+}
