@@ -290,11 +290,11 @@ def _boot_ms(d, rng, n_boot):
     return (bc - bm) / 2
 
 
-def event_delta(d, X, event, n_boot=P.P3_BOOT, seed=P.P2_SEED):
+def event_delta(d, X, event, n_boot=P.P3_BOOT, seed=P.P2_SEED, windows=None, min_speakers=0):
     """d: one word's rows (date, camp, naas_cd), X their vectors. Camp axis learned on [axis_start, pre_start)
     (out of fold there, unused), event rows scored by the mean of the fold models. Δm_s = m_s(after) − m_s(before)
     with a speaker-block bootstrap. Returns (summary dict, bootstrap Δ array)."""
-    a0, pre, post = P.event_windows(event)
+    a0, pre, post = windows or P.event_windows(event)
     sel = (d.date >= a0) & (d.date < post)
     t = d[sel].copy()
     t["post"] = (t.date >= pre).astype(int)                     # 'post' = the scored rows (event windows)
@@ -302,6 +302,10 @@ def event_delta(d, X, event, n_boot=P.P3_BOOT, seed=P.P2_SEED):
     t["s"] = s
     before = t[(t.date >= pre) & (t.date < event)]
     after = t[t.date >= event]
+    for part in (before, after):
+        n = part.groupby("camp").naas_cd.nunique()
+        if min(n.get("con", 0), n.get("dem", 0)) < max(min_speakers, 1):
+            raise ValueError(f"fewer than {max(min_speakers, 1)} speakers of a camp in an event window")
     rng = np.random.default_rng([seed, int(event.replace("-", ""))])
     boot = _boot_ms(after, rng, n_boot) - _boot_ms(before, rng, n_boot)
     out = {"axis": info, "m_s_before": speaker_ms(before), "m_s_after": speaker_ms(after),
