@@ -65,3 +65,36 @@ def test_null_coverage():
         r = C.fit_word(C.add_lag(simulate(0.0, seed=seed, shock=0.1)))
         cover += r["lambda_ci95"][0] < 0 < r["lambda_ci95"][1]
     assert cover >= 8
+
+
+# ------------------------------------------------------------------ §8.2
+def _ar1_series(phi, n=32, noise=0.05, seed=0):
+    rng = np.random.default_rng(seed)
+    th, m = 0.1, []
+    for _ in range(n):
+        th = 0.05 + phi * th + rng.normal(0, 0.08)
+        m.append(th + rng.normal(0, noise))
+    q = np.arange(8065, 8065 + n)
+    return pd.DataFrame({"q": q, "m": m, "v": noise ** 2, "g": C.quarter_g(q)})
+
+
+def test_kalman_recovers_phi_under_noise():
+    cover = pos = 0
+    for seed in range(5):
+        r = C.kalman_ar1(_ar1_series(0.7, n=120, noise=0.08, seed=seed))
+        cover += r["phi_ci95"][0] < 0.7 < r["phi_ci95"][1]
+        pos += r["phi_ci95"][0] > 0
+    assert cover >= 4 and pos >= 4
+    r0 = C.kalman_ar1(_ar1_series(0.0, n=120, noise=0.08, seed=7))
+    assert r0["phi_ci95"][0] < 0 < r0["phi_ci95"][1], r0
+
+
+def test_quarterly_series_variance():
+    d = simulate(0.0, seed=4)
+    s = C.quarterly_series(d)
+    assert len(s) == 32 and (s.v > 0).all() and s.m.abs().max() < 1
+
+
+def test_pool_dl():
+    mu, se, tau2 = C.pool_dl([0.1, 0.3, 0.2], [0.1, 0.1, 0.1])
+    assert np.isclose(mu, 0.2) and tau2 == 0.0 and np.isclose(se, 0.1 / np.sqrt(3))

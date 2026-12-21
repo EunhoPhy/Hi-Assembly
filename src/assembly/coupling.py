@@ -22,7 +22,7 @@ from .glmm import logit
 MIN_SPK = 3
 
 
-def axis_oof_all(d, X, seed=P.P2_SEED, dim=P.PCA_DIM):
+def axis_oof_all(d, X, seed=P.P2_SEED, dim=P.PCA_DIM, return_score=False):
     """s = ±1 from a con-vs-dem logistic axis on PCA(dim) of the L2-normalised vectors, every row scored by the
     fold model that did not see its speaker (GroupKFold(CLF_FOLDS) by speaker). Returns (s, OOF balanced acc)."""
     from sklearn.decomposition import PCA
@@ -38,6 +38,8 @@ def axis_oof_all(d, X, seed=P.P2_SEED, dim=P.PCA_DIM):
         m = LogisticRegression(C=P.CLF_C, class_weight="balanced", max_iter=3000).fit(Z[tr], y[tr])
         f[te] = m.decision_function(Z[te])
     s = np.where(f > 0, 1, -1)
+    if return_score:
+        return s, float(balanced_accuracy_score(y, s > 0)), f
     return s, float(balanced_accuracy_score(y, s > 0))
 
 
@@ -141,3 +143,90 @@ def fit_word(d, folds=P.CLF_FOLDS):
             "beta2_camp": float(b1[1]), "alpha2_camp_x_g": float(b1[2]),
             "delta_elpd": delpd, "se_delta_elpd": se_elpd,
             "coupling": bool(delpd > 2 * se_elpd and gam > 0)}
+
+
+# ------------------------------------------------------------------ §8.2 state-space AR(1) with known noise
+def quarter_g(q):
+    """g(t) at the middle of quarter id q (year·4 + quarter index)."""
+    q = np.asarray(q)
+    return government([f"{y:04d}-{m:02d}-15" for y, m in zip(q // 4, 3 * (q % 4) + 2)])
+
+
+def quarterly_series(d, col="s", min_spk=MIN_SPK):
+    """Per quarter: m = (mean over con speakers − mean over dem speakers)/2 of the speaker means of ``col``, and
+    its sampling variance v = (var_con/n_con + var_dem/n_dem)/4 (speaker means). Quarters with < min_spk speakers
+    in a camp are left out."""
+    t = d.assign(q=quarter_id(d.date))
+    sp = t.groupby(["q", "camp", "naas_cd"])[col].mean()
+    g = sp.groupby(["q", "camp"]).agg(["mean", "var", "size"]).unstack("camp")
+    ok = (g["size"]["con"] >= min_spk) & (g["size"]["dem"] >= min_spk)
+    g = g[ok.fillna(False)]
+    m = ((g["mean"]["con"] - g["mean"]["dem"]) / 2).to_numpy()
+    v = ((g["var"]["con"] / g["size"]["con"] + g["var"]["dem"] / g["size"]["dem"]) / 4).to_numpy()
+    q = g.index.to_numpy()
+    return pd.DataFrame({"q": q, "m": m, "v": np.maximum(v, 1e-6), "g": quarter_g(q)})
+
+
+def _kalman_ll(params, q, m, v, gq):
+    """Exact Gaussian log-likelihood of θ_t = c_g + φ θ_{t−1} + w (sd σ_w), y_t = θ_t + e_t (var v_t), over the
+    consecutive quarters q[0] … q[-1] (missing quarters predicted, not updated)."""
+    cp, cm, phi, lsw = params
+    sw2 = np.exp(2 * lsw)
+    obs = dict(zip(q, zip(m, v)))
+    th, P_ = m[0], v[0] + sw2                       # start at the first observation
+    ll = 0.0
+    for t in range(q[0] + 1, q[-1] + 1):
+        c = cp if gq(t) > 0 else cm
+        th, P_ = c + phi * th, phi * phi * P_ + sw2
+        if t in obs:
+            y, vt = obs[t]
+            S = P_ + vt
+            ll += -0.5 * (np.log(2 * np.pi * S) + (y - th) ** 2 / S)
+            K = P_ / S
+            th, P_ = th + K * (y - th), (1 - K) * P_
+    return ll
+
+
+def kalman_ar1(series, phi_grid=np.round(np.arange(-0.95, 1.5001, 0.025), 3)):
+    """MLE of (c_+, c_−, φ, σ_w) and the profile-likelihood 95% interval of φ (2ΔlogL < 3.84 on phi_grid)."""
+    from scipy.optimize import minimize
+    q, m, v = series.q.to_numpy(), series.m.to_numpy(), series.v.to_numpy()
+    gmap = dict(zip(range(q[0], q[-1] + 1), quarter_g(np.arange(q[0], q[-1] + 1))))
+    gq = gmap.get
+    start = np.array([m.mean() * 0.5, m.mean() * 0.5, np.log(max(m.std(), 1e-3))])
+
+    def prof(phi, x0):
+        f = lambda x: -_kalman_ll((x[0], x[1], phi, x[2]), q, m, v, gq)  # noqa: E731
+        r = minimize(f, x0, method="Nelder-Mead", options={"xatol": 1e-5, "fatol": 1e-6, "maxiter": 2000})
+        return -r.fun, r.x
+    pl, x = [], start
+    for phi in phi_grid:
+        ll, x = prof(phi, x)
+        pl.append(ll)
+    pl = np.array(pl)
+    # second pass from the other end, keep the better profile value (Nelder–Mead warm starts can stick)
+    x = start
+    for j in range(len(phi_grid) - 1, -1, -1):
+        ll, x = prof(phi_grid[j], x)
+        pl[j] = max(pl[j], ll)
+    k = int(np.argmax(pl))
+    inside = phi_grid[pl >= pl[k] - 3.84 / 2]
+    j0 = int(np.argmin(np.abs(phi_grid)))
+    from scipy.stats import chi2
+    return {"phi": float(phi_grid[k]), "phi_ci95": [float(inside.min()), float(inside.max())],
+            "ci_at_bound": bool(inside.min() <= phi_grid[0] or inside.max() >= phi_grid[-1]),
+            "loglik": float(pl[k]), "p_phi0": float(chi2.sf(2 * (pl[k] - pl[j0]), 1)),
+            "quarters_observed": int(len(q)), "quarters_span": int(q[-1] - q[0] + 1),
+            "median_noise_sd": float(np.median(np.sqrt(v))), "sd_m": float(m.std())}
+
+
+def pool_dl(est, se):
+    """DerSimonian–Laird random-effects pooling → (mean, se, tau²)."""
+    est, se = np.asarray(est, float), np.asarray(se, float)
+    w = 1 / se ** 2
+    fe = np.sum(w * est) / w.sum()
+    Q = np.sum(w * (est - fe) ** 2)
+    tau2 = max(0.0, (Q - (len(est) - 1)) / (w.sum() - np.sum(w ** 2) / w.sum()))
+    w2 = 1 / (se ** 2 + tau2)
+    mu = np.sum(w2 * est) / w2.sum()
+    return float(mu), float(np.sqrt(1 / w2.sum())), float(tau2)
